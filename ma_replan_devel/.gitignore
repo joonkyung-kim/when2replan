@@ -1,0 +1,10 @@
+# the paper's PDF is not ours to redistribute, get it from the DOI in docs/dma_rrt_overview.md
+*.pdf
+
+# outputs: only the result YAMLs are in git (videos, figures, CSVs and the visualizer's pkl files stay local)
+outputs/**
+!outputs/**/
+!outputs/**/*.yaml
+outputs/hydra/
+
+__pycache__/
