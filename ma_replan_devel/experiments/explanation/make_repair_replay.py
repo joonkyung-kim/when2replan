@@ -12,8 +12,14 @@
     Everything is drawn from the recorded run (experiments/explanation/record.py), and the conflicts recomputed here
     are checked against the recorded ones.
 
+    With --timing tracker (the run of experiments/token_replan.py --timing tracker), the times along the paths are those
+    of the unicycle tracker (ma_replan/unicycle_tracker.py) instead of SPEED: the others along the timetables of their
+    shared paths, the robot along the rollout of the tracker from its state at the replan.
+
     python3 -m experiments.explanation.make_repair_replay --tie_break distance
     -> video/explanation/repair_replay_merit_shared_seed0_tiedistance.mp4
+    python3 -m experiments.explanation.make_repair_replay --tie_break order --timing tracker
+    -> video/explanation/repair_replay_merit_shared_seed0_timingtracker.mp4
 """
 
 from __future__ import annotations
@@ -31,7 +37,8 @@ import pygame  # noqa: E402
 from ma_replan import pygame_visualizer as pv  # noqa: E402
 from ma_replan import shared_plans as shared  # noqa: E402
 from ma_replan.paths import DEVEL_DIR, OUTPUT_DIR  # noqa: E402
-from experiments.explanation.record import CACHE_DIR, point_at_time  # noqa: E402
+from ma_replan import unicycle_tracker as ut  # noqa: E402
+from experiments.explanation.record import CACHE_DIR  # noqa: E402
 
 VARIANT = "merit_shared"
 NUM_ROBOTS = 4
@@ -74,17 +81,24 @@ def m(length: float) -> int:
 # ---------------------------------------------------------------- data
 
 class Run:
-    def __init__(self, tie_break: str) -> None:
+    def __init__(self, tie_break: str, timing: str = "speed") -> None:
         import navigation_stack_py.gym_env  # noqa: F401, the pickled frames refer to navigation_stack_py.common
 
-        suffix = "" if tie_break == "order" else f"_tie{tie_break}"
+        suffix = run_suffix(tie_break, timing)
         replay = OUTPUT_DIR / "token_replan" / f"{NUM_ROBOTS}robot{suffix}" / "replay"
         with open(replay / f"{VARIANT}_seed0_data.pkl", "rb") as f:
             self.frames = pickle.load(f)
         with open(replay / f"{VARIANT}_seed0_map.pkl", "rb") as f:
             self.polygons = pickle.load(f)
-        self.rec = load_record(tie_break)
+        self.rec = load_record(tie_break, timing)
         self.tie_break = tie_break
+        self.timing = timing
+        self.states = []  # per frame: robot -> AgentState
+        for frame in self.frames:
+            states = {0: frame["robot_state"]}
+            for other in frame["other_robots"]:
+                states[other["robot_id"]] = other["robot_state"]
+            self.states.append(states)
         self.positions = []  # per frame: robot -> position
         for frame in self.frames:
             pos = {0: np.array(frame["robot_state"].pos[:2], dtype=float)}
@@ -111,7 +125,8 @@ class Run:
 
     def predict(self, robot: int, step: int, t: float) -> np.ndarray:
         """
-        PlanBoard.predict with SPEED: where the others see robot at time t (>= now) at this step
+        PlanBoard.predict: where the others see robot at time t (>= now) at this step, along the timetable of the
+        shared path with --timing tracker, at SPEED otherwise
         """
         seen = self.positions[step - 1][robot]
         post = self.visible_post(robot, step)
@@ -120,17 +135,25 @@ class Run:
         path = post["path"]
         cum = shared.arc_length(path)
         nearest = int(np.argmin(np.linalg.norm(path - seen, axis=1)))
+        if self.timing == "tracker":
+            times = post["times"]
+            q = np.clip(times[nearest] + max(t, step * DT) - step * DT, times[nearest], times[-1])
+            return np.array([np.interp(q, times, path[:, 0]), np.interp(q, times, path[:, 1])])
         s = np.clip(cum[nearest] + shared.SPEED * (max(t, step * DT) - step * DT), cum[nearest], cum[-1])
         return np.array([np.interp(s, cum, path[:, 0]), np.interp(s, cum, path[:, 1])])
 
 
-def load_record(tie_break: str) -> dict:
-    name = f"{VARIANT}_seed0.pkl" if tie_break == "order" else f"{VARIANT}_seed0_tie{tie_break}.pkl"
+def run_suffix(tie_break: str, timing: str) -> str:
+    return ("" if tie_break == "order" else f"_tie{tie_break}") + ("" if timing == "speed" else f"_timing{timing}")
+
+
+def load_record(tie_break: str, timing: str = "speed") -> dict:
+    name = f"{VARIANT}_seed0{run_suffix(tie_break, timing)}.pkl"
     path = CACHE_DIR / name
     if not path.exists():
         from experiments.explanation.record import record
 
-        data = record(VARIANT, 0, NUM_ROBOTS, tie_break=tie_break)
+        data = record(VARIANT, 0, NUM_ROBOTS, tie_break=tie_break, timing=None if timing == "speed" else timing)
         os.makedirs(CACHE_DIR, exist_ok=True)
         with open(path, "wb") as f:
             pickle.dump(data, f)
@@ -149,6 +172,7 @@ class Replan:
         self.step = rep["step"]
         self.t0 = self.step * DT
         self.others = [r for r in range(NUM_ROBOTS) if r != self.robot]
+        self._times = {}  # id of a path -> times along it from path[0]
         self.tried = [np.asarray(p) for p in rep["tried"]]
         self.recorded = rep["conflicts"]
         self.discs = [[]] + [[np.asarray(c) for c in d] for d in rep.get("discs_per_try", [])]
@@ -164,9 +188,28 @@ class Replan:
                                                                               and abs(mine[1] - theirs[1]) < 1e-6)), \
                 f"robot {self.robot} step {self.step} try {i}: recomputed {mine}, recorded {theirs}"
 
+    def path_times(self, path: np.ndarray) -> np.ndarray:
+        """
+        Times along this robot's path from path[0], as shared.first_conflict uses them: at SPEED, or with --timing
+        tracker the rollout of the tracker from the robot's state at the replan (shared.own_times)
+        """
+        key = id(path)
+        if key not in self._times:
+            if self.run.timing == "tracker":
+                state = self.run.states[self.step - 1][self.robot]
+                self._times[key] = ut.track_times(path, float(state.yaw), max(float(state.linear_vel[0]), 0.0),
+                                                  float(state.angular_vel), max_time=shared.HORIZON + shared.TIME_WINDOW,
+                                                  fallback_speed=shared.SPEED)
+            else:
+                self._times[key] = shared.arc_length(path) / shared.SPEED
+        return self._times[key]
+
+    def point_at(self, path: np.ndarray, t: float) -> np.ndarray:
+        times = self.t0 + self.path_times(path)
+        return np.array([np.interp(t, times, path[:, 0]), np.interp(t, times, path[:, 1])])
+
     def times(self, path: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
-        cum = shared.arc_length(path)
-        t = self.t0 + cum / shared.SPEED
+        t = self.t0 + self.path_times(path)
         mask = t <= self.t0 + shared.HORIZON
         return path[mask][::3], t[mask][::3]
 
@@ -220,7 +263,7 @@ class Replan:
         return "out_of_repairs" if len(self.tried) == shared.MAX_REPAIRS + 1 else "no_discs"
 
     def path_end_time(self, i: int) -> float:
-        return self.t0 + shared.arc_length(self.tried[i])[-1] / shared.SPEED
+        return self.t0 + self.path_times(self.tried[i])[-1]
 
 
 # ---------------------------------------------------------------- drawing
@@ -360,10 +403,10 @@ def _draw_overlay(layer: pygame.Surface, fonts: Fonts, s: Scene) -> None:
         # end of the checked part (15 s)
         points, times = r.times(path)
         if r.path_end_time(s.i) > r.t0 + shared.HORIZON:
-            end = point_at_time(path, r.t0, r.t0 + shared.HORIZON)
+            end = r.point_at(path, r.t0 + shared.HORIZON)
             pygame.draw.circle(layer, INK + (255,), px(end), 8)
             label(layer, fonts.small, "15 s", (px(end)[0] + 12, px(end)[1]), INK)
-        own = point_at_time(path, r.t0, s.tau)
+        own = r.point_at(path, s.tau)
         for o in r.others:
             band = np.array([run.predict(o, r.step, t) for t in np.arange(s.tau - 1.0, s.tau + 1.0 + 1e-9, 0.1)])
             polyline(layer, color_of(o) + (170,), band, 14)
@@ -395,7 +438,8 @@ def draw_panel(win: pygame.Surface, fonts: Fonts, run: Run, frame: int, scene: O
     pygame.draw.line(win, (210, 214, 222), (x0, 0), (x0, HEIGHT), 2)
     x = x0 + 36
     y = 30
-    win.blit(fonts.title.render("merit_shared · 4대 · seed 0", True, INK), (x, y))
+    title = "merit_shared · 4대 · seed 0" + (" · tracker 시각" if run.timing == "tracker" else "")
+    win.blit(fonts.title.render(title, True, INK), (x, y))
     y += 52
     rule = "가장 가까운 로봇" if run.tie_break == "distance" else "로봇 번호 순"
     win.blit(fonts.text.render(f"같은 시각에 여러 대와 겹치면: {rule}", True, MUTED), (x, y))
@@ -423,7 +467,7 @@ def draw_panel(win: pygame.Surface, fonts: Fonts, run: Run, frame: int, scene: O
     for line, col in detail_lines(scene):
         win.blit(fonts.text.render(line, True, col), (x, y))
         y += 36
-    draw_legend(win, fonts, x, HEIGHT - 450)
+    draw_legend(win, fonts, x, HEIGHT - 450, run.timing)
 
 
 def detail_lines(s: Optional[Scene]) -> List[Tuple[str, Tuple[int, int, int]]]:
@@ -459,7 +503,8 @@ def detail_lines(s: Optional[Scene]) -> List[Tuple[str, Tuple[int, int, int]]]:
                   ("시도 1은 원 없이, 이후는 쌓인 원을 피해서", MUTED)]
     if s.phase >= 2 and s.tau is not None:
         lines += [(f"τ = {s.tau:5.2f} s", INK),
-                  ("모두 공유 경로를 1.6 m/s로 간다고 가정", MUTED),
+                  ("모두 시각표(tracker)대로 간다고 가정" if r.run.timing == "tracker"
+                   else "모두 공유 경로를 1.6 m/s로 간다고 가정", MUTED),
                   ("상대의 τ−1 s ~ τ+1 s 위치가 회색 원(2.3 m) 안이면 겹침", MUTED)]
     if s.show_hit and check is not None:
         hits = sorted(check["hits"].items(), key=lambda x: x[1][0])
@@ -480,7 +525,7 @@ def detail_lines(s: Optional[Scene]) -> List[Tuple[str, Tuple[int, int, int]]]:
     return lines
 
 
-def draw_legend(win, fonts: Fonts, x: int, y: int) -> None:
+def draw_legend(win, fonts: Fonts, x: int, y: int, timing: str = "speed") -> None:
     win.blit(fonts.bold.render("기호", True, INK), (x, y))
     y += 44
     s = pygame.Surface((90, 40), pygame.SRCALPHA)
@@ -501,7 +546,7 @@ def draw_legend(win, fonts: Fonts, x: int, y: int) -> None:
                    pygame.draw.circle(d, (255, 255, 255), (72, 20), 14), pygame.draw.circle(d, (20, 20, 20), (72, 20), 14, 4),
                    pygame.draw.circle(d, (20, 20, 20), (72, 20), 5)),
         "요청 위치 ○ → 0.9 s 주행 → 출발점 ◉")
-    row(lambda d: pygame.draw.circle(d, (120, 120, 120, 150), (45, 20), 17), "τ에서 나의 위치 (1.6 m/s)")
+    row(lambda d: pygame.draw.circle(d, (120, 120, 120, 150), (45, 20), 17), "τ에서 나의 위치 (" + ("tracker 시각표" if timing == "tracker" else "1.6 m/s") + ")")
     row(lambda d: (pygame.draw.line(d, (120, 120, 120, 170), (4, 20), (86, 20), 12),
                    dashed_circle(d, (60, 60, 60, 255), (45, 20), 17, 3, 16)), "τ에서 상대의 예측 위치와 ±1 s 띠")
     row(lambda d: dashed_circle(d, CHECK_GREY + (255,), (45, 20), 19, 3, 20), "겹침 검사 거리 2.3 m")
@@ -534,8 +579,8 @@ def scenes_of(r: Replan) -> List[Tuple[Scene, int]]:
     return out
 
 
-def make(tie_break: str, out_path: str) -> None:
-    run = Run(tie_break)
+def make(tie_break: str, out_path: str, timing: str = "speed") -> None:
+    run = Run(tie_break, timing)
     pygame.init()
     fonts = Fonts()
     win = pygame.Surface((WIDTH, HEIGHT))
@@ -569,11 +614,11 @@ def make(tie_break: str, out_path: str) -> None:
     print(f"Saved {out_path}: {len(run.frames)} replay frames, {replans} replans")
 
 
-def stills(tie_break: str, out_dir: str, frame_times: List[float]) -> None:
+def stills(tie_break: str, out_dir: str, frame_times: List[float], timing: str = "speed") -> None:
     """
     A few frames as png to check the drawing: the first replan at its main moments
     """
-    run = Run(tie_break)
+    run = Run(tie_break, timing)
     pygame.init()
     fonts = Fonts()
     win = pygame.Surface((WIDTH, HEIGHT))
@@ -602,14 +647,16 @@ def stills(tie_break: str, out_dir: str, frame_times: List[float]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tie_break", type=str, default="distance", choices=("order", "distance"))
+    parser.add_argument("--timing", type=str, default="speed", choices=("speed", "tracker"),
+                        help="the run of token_replan --timing (outputs/token_replan/4robot[_tie<rule>]_timing<T>)")
     parser.add_argument("--stills", type=str, default=None, help="only save the frames of the first replan here")
     args = parser.parse_args()
     if args.stills:
-        stills(args.tie_break, args.stills, [])
+        stills(args.tie_break, args.stills, [], args.timing)
         return
-    suffix = "" if args.tie_break == "order" else f"_tie{args.tie_break}"
+    suffix = run_suffix(args.tie_break, args.timing)
     os.makedirs(OUT_DIR, exist_ok=True)
-    make(args.tie_break, str(OUT_DIR / f"repair_replay_{VARIANT}_seed0{suffix}.mp4"))
+    make(args.tie_break, str(OUT_DIR / f"repair_replay_{VARIANT}_seed0{suffix}.mp4"), args.timing)
 
 
 if __name__ == "__main__":
