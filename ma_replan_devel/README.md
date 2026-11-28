@@ -49,6 +49,7 @@ ma_replan_devel/
 │   ├── token_replan.py             다중 로봇: time_* / merit_* / rr_* 변형
 │   ├── sparsify_path.py            sparse 경로 분석 그림
 │   ├── sparse_tracking.py          촘촘한 경로와 sparse 경로 추종 비교 영상
+│   ├── explanation/                committed vs shared 설명 영상 (record.py: 내부 정보 기록, make_video.py: 렌더링)
 │   └── dma_rrt_study/              DMA-RRT 재현용 demo_* / compare_*
 ├── dma_rrt/                        DMA-RRT 재구현 패키지 (CL-RRT, Team, AsyncTeam, Cooperative, ...)
 ├── maps/dma_rrt/                   논문 Fig. 4, 7의 맵 (open_40, hallway, four_agents)
@@ -59,11 +60,13 @@ ma_replan_devel/
 │   ├── run_token_replan.sh
 │   ├── run_sparse_path.sh
 │   ├── run_dma_rrt_study.sh
+│   ├── make_explanation_video.sh   → video/explanation/
 │   └── replay.sh                   저장된 pkl을 다시 렌더링
 ├── docs/
 │   ├── dma_rrt_study_notes.md      DMA-RRT 구현 노트 전체 (steps 0-11, 논문과의 차이, 결과표). 명령은 새 구조로 수정함
 │   ├── dma_rrt_overview.md         DMA-RRT 개요와 진행표
 │   └── paper/                      DMA-RRT 논문 PDF (git에는 올리지 않음)
+├── video/explanation/             committed vs shared 설명 영상과 단계별 설명 README
 └── outputs/                        모든 결과 (아래 4절)
 ```
 
