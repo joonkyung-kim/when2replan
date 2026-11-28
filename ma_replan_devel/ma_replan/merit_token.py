@@ -95,9 +95,13 @@ class PostingPlanner(CommittedStartPlanner):
         self._clock = clock
 
     def make_plan(self, start_pos: np.ndarray, goal_pos: np.ndarray):
+        num_committed = self.num_committed
         indices, path = super().make_plan(start_pos, goal_pos)
         if path is not None and len(indices) > 1:
-            self._board.post(self._robot_id, self._clock[0], np.array(path[0]))
+            shared_path = np.array(path[0])
+            committed_steps = self._latency_steps if self.num_committed > num_committed else 0
+            times = shared.shared_times(self._planner._env, shared_path, committed_steps)  # None with TIMING = "speed"
+            self._board.post(self._robot_id, self._clock[0], shared_path, times)
         return indices, path
 
 
@@ -122,7 +126,8 @@ def compute_bid(env, recorder: LocalPlannerRecorder, planner: CommittedStartPlan
         seen = shared.seen_robots(env, robot_id, num_robots)
         tracker = planner._planner.tracker
         speeds = tracker.speeds(seen) if tracker is not None else None
-        is_conflict = shared.first_conflict(board, remaining, step * board.dt, seen, step, speeds) is not None
+        is_conflict = shared.first_conflict(board, remaining, step * board.dt, seen, step, speeds,
+                                            shared.own_times(env, remaining)) is not None
         cost_current += shared.CONFLICT_PENALTY if is_conflict else 0.0
 
     start = pos

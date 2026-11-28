@@ -84,9 +84,9 @@ def install(rec: Recorder) -> None:
                 rec.repairs.append(context)
         return indices, path
 
-    def post(self, robot_id, step, path):
-        rec.posts.append(dict(robot=robot_id, step=step, path=np.array(path)))
-        return original_post(self, robot_id, step, path)
+    def post(self, robot_id, step, path, times=None):
+        rec.posts.append(dict(robot=robot_id, step=step, path=np.array(path), times=times))
+        return original_post(self, robot_id, step, path, times)
 
     def timed_make_plan(self, start_pos, goal_pos, t0=None):
         context = rec._context.get(self._robot_id)
@@ -100,8 +100,8 @@ def install(rec: Recorder) -> None:
             if context is None:
                 rec._context.pop(self._robot_id)
 
-    def first_conflict(board, path, t0, seen, step, speeds=None):
-        result = original_first_conflict(board, path, t0, seen, step, speeds)
+    def first_conflict(board, path, t0, seen, step, speeds=None, path_times=None):
+        result = original_first_conflict(board, path, t0, seen, step, speeds, path_times)
         current = getattr(rec, "_current", None)
         context = rec._context.get(current[0]) if current else None
         if context is None:

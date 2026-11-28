@@ -17,6 +17,12 @@
     The speed of the others is SPEED, or with a SpeedTracker in "measured" mode, the speed each robot sees for each
     other robot over the last second. The tracker also measures the error of the predictions 1 s and 3 s ahead.
 
+    With TIMING = "tracker", the times along the paths come from a rollout of a unicycle tracking the path
+    (ma_replan/unicycle_tracker.py) instead of SPEED: the sender attaches the times to its shared path (the committed
+    part keeps DWA's 0.1 s steps), the receivers move along it by those times from the point nearest to where the
+    robot is seen, and each robot times its own paths the same way in the conflict checks. A measured speed is then
+    not used for the shared paths.
+
     Unlike DMA-RRT this is no guarantee: the speed is a guess, Dijkstra cannot plan to wait, and DWA still decides
     every step on its own.
 """
@@ -44,6 +50,8 @@ CONFLICT_PENALTY = 50.0  # [m] cost of a path in conflict with a shared plan, us
 # which conflict first_conflict returns when several robots conflict at the same (earliest) time:
 # "order": the first robot in the order of the robot ids, "distance": the robot that comes closest at that time
 TIE_BREAK = "order"
+# times along the paths: "speed": at SPEED (or the measured speed), "tracker": from the rollout of a unicycle tracker
+TIMING = "speed"
 
 
 def arc_length(path: np.ndarray) -> np.ndarray:
@@ -57,23 +65,26 @@ class PlanBoard:
 
     def __init__(self, num_robots: int, dt: float) -> None:
         self.dt = dt
-        self.posts: Dict[int, List[Tuple[int, np.ndarray, np.ndarray]]] = {r: [] for r in range(num_robots)}
+        # robot -> (step, path, arc length, times from path[0] or None)
+        self.posts: Dict[int, List[Tuple[int, np.ndarray, np.ndarray, Optional[np.ndarray]]]] = {
+            r: [] for r in range(num_robots)}
         self.done_step: Dict[int, int] = {}
         self.num_messages = 0
         self.num_floats = 0  # size of the messages: start time + path points
 
-    def post(self, robot_id: int, step: int, path: np.ndarray) -> None:
+    def post(self, robot_id: int, step: int, path: np.ndarray, times: Optional[np.ndarray] = None) -> None:
         """
         :param step: simulator step of the sender, the start time is step * dt
+        :param times: time [s] at each point of the path from path[0], with TIMING = "tracker"
         """
-        self.posts[robot_id].append((step, path, arc_length(path)))
+        self.posts[robot_id].append((step, path, arc_length(path), times))
         self.num_messages += 1
-        self.num_floats += 1 + path.size
+        self.num_floats += 1 + path.size + (0 if times is None else times.size)
 
     def visible(self, robot_id: int, step: int):
-        for post_step, path, cum in reversed(self.posts[robot_id]):
+        for post_step, path, cum, times in reversed(self.posts[robot_id]):
             if post_step < step:
-                return path, cum
+                return path, cum, times
         return None
 
     def predict(
@@ -81,7 +92,7 @@ class PlanBoard:
     ) -> np.ndarray:
         """
         Where robot_id is at the given times, as known at this step
-        :param speed: speed along the path, SPEED if None
+        :param speed: speed along the path, SPEED if None, not used for a path with times
         :return: positions size: (len(times), 2)
         """
         speed = SPEED if speed is None else speed
@@ -89,8 +100,12 @@ class PlanBoard:
         post = self.visible(robot_id, step)
         if post is None or self.done_step.get(robot_id, np.inf) < step:
             return np.repeat(np.asarray(seen_pos, dtype=float)[np.newaxis], len(times), axis=0)
-        path, cum = post
+        path, cum, path_times = post
         nearest = int(np.argmin(np.linalg.norm(path - seen_pos, axis=1)))
+        if path_times is not None:
+            # the time along the path of the nearest point is now
+            t = np.clip(path_times[nearest] + times - step * self.dt, path_times[nearest], path_times[-1])
+            return np.stack((np.interp(t, path_times, path[:, 0]), np.interp(t, path_times, path[:, 1])), axis=1)
         s = np.clip(cum[nearest] + speed * (times - step * self.dt), cum[nearest], cum[-1])
         return np.stack((np.interp(s, cum, path[:, 0]), np.interp(s, cum, path[:, 1])), axis=1)
 
@@ -152,16 +167,54 @@ class SpeedTracker:
                 pending.append((step + int(round(horizon / self._board.dt)), other_id, predicted))
 
 
-def first_conflict(board: PlanBoard, path: np.ndarray, t0: float, seen: Dict[int, np.ndarray], step: int,
-                   speeds: Optional[Dict[int, float]] = None):
+def tracker_state(env):
     """
-    First time a path followed at SPEED from t0 comes within CONFLICT_DIST of another robot's shared plan
+    Heading, forward speed and turn rate of the robot of env now
+    """
+    state = env._simulator._robot_state
+    return float(state.yaw), float(max(state.linear_vel[0], 0.0)), float(state.angular_vel)
+
+
+def own_times(env, path: np.ndarray) -> Optional[np.ndarray]:
+    """
+    Times along this robot's own path from path[0], from the tracker started with the robot's state now
+    (only an estimate for a path that starts ahead of the robot, at p_hat); None with TIMING = "speed"
+    """
+    if TIMING != "tracker":
+        return None
+    from ma_replan.unicycle_tracker import track_times
+
+    yaw, speed, turn_rate = tracker_state(env)
+    return track_times(path, yaw, speed, turn_rate, max_time=HORIZON + TIME_WINDOW, fallback_speed=SPEED)
+
+
+def shared_times(env, path: np.ndarray, committed_steps: int) -> Optional[np.ndarray]:
+    """
+    Times the sender attaches to its shared path, None with TIMING = "speed"
+    :param committed_steps: the path starts with p(t) and DWA's prediction for this many steps (0 if not committed),
+                            which keep DWA's 0.1 s steps; the tracker times the rest from the last of them with the
+                            robot's state now, at the switch
+    """
+    if TIMING != "tracker":
+        return None
+    from ma_replan.unicycle_tracker import DT, track_times
+
+    yaw, speed, turn_rate = tracker_state(env)
+    rest = track_times(path[committed_steps:], yaw, speed, turn_rate, fallback_speed=SPEED)
+    return np.concatenate((DT * np.arange(committed_steps), committed_steps * DT + rest))
+
+
+def first_conflict(board: PlanBoard, path: np.ndarray, t0: float, seen: Dict[int, np.ndarray], step: int,
+                   speeds: Optional[Dict[int, float]] = None, path_times: Optional[np.ndarray] = None):
+    """
+    First time a path followed from t0 comes within CONFLICT_DIST of another robot's shared plan
     Robots in conflict at the same earliest time are told apart by TIE_BREAK
     :param speeds: speed of each other robot, SPEED if None
+    :param path_times: times along the path from path[0] (own_times), at SPEED if None
     :return: (time, robot id) or None
     """
     cum = arc_length(path)
-    times = t0 + cum / SPEED
+    times = t0 + (cum / SPEED if path_times is None else path_times)
     mask = times <= t0 + HORIZON
     points, times = path[mask][::3], times[mask][::3]
     best = None  # (time, distance, robot id)
@@ -241,7 +294,7 @@ class TimedDijkstra:
             if path is None or len(indices) <= 1:
                 break  # the discs closed the way, keep the last path
             last = (indices, path)
-            conflict = first_conflict(self._board, path[0], t0, seen, step, speeds)
+            conflict = first_conflict(self._board, path[0], t0, seen, step, speeds, own_times(self._env, path[0]))
             if conflict is None:
                 return last
             t_conflict, other_id = conflict

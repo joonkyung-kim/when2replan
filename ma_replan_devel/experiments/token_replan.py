@@ -20,7 +20,10 @@
                         goes to the next active robot in a fixed order, whatever the bids. The holder still replans only
                         if its bid is above 0
 
-    Outputs: outputs/token_replan/<N>robot[_speed<S>]/{results,videos,token,grid,replay}/
+    --timing tracker: the times along the shared paths and the own paths come from a rollout of a unicycle
+    tracker (ma_replan/unicycle_tracker.py) instead of SPEED
+
+    Outputs: outputs/token_replan/<N>robot[_speed<S>][_tie<rule>][_timing<T>]/{results,videos,token,grid,replay}/
 
     Run from ma_replan_devel (or scripts/run_token_replan.sh):
     python3 -m experiments.token_replan
@@ -110,11 +113,15 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
 
 
 def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, video: bool = True,
-                speed: Optional[float] = None, tie_break: Optional[str] = None) -> Optional[str]:
+                speed: Optional[float] = None, tie_break: Optional[str] = None,
+                timing: Optional[str] = None) -> Optional[str]:
     """
     :param speed: assumed speed along the shared paths instead of shared.SPEED, for this robot's own path too
     :param tie_break: shared.TIE_BREAK instead of the default
+    :param timing: shared.TIMING instead of the default ("tracker": times from ma_replan/unicycle_tracker.py)
     """
+    if timing is not None:
+        shared.TIMING = timing
     if speed is not None:
         shared.SPEED = speed
     if tie_break is not None:
@@ -288,6 +295,8 @@ def main() -> None:
                         help=f"assumed speed along the shared paths [m/s], default {shared.SPEED}")
     parser.add_argument("--tie_break", type=str, default=None, choices=("order", "distance"),
                         help=f"conflicts at the same time in TimedDijkstra, default {shared.TIE_BREAK}")
+    parser.add_argument("--timing", type=str, default=None, choices=("speed", "tracker"),
+                        help=f"times along the shared and own paths, default {shared.TIMING}")
     args = parser.parse_args()
     if args.out_dir is None:
         args.out_dir = os.path.join(OUTPUT_DIR, "token_replan", f"{args.robots}robot")
@@ -295,12 +304,14 @@ def main() -> None:
             args.out_dir += f"_speed{args.speed:g}"
         if args.tie_break is not None and args.tie_break != "order":
             args.out_dir += f"_tie{args.tie_break}"
+        if args.timing is not None and args.timing != "speed":
+            args.out_dir += f"_timing{args.timing}"
 
     # one process per variant: the robots of a run share threads and the numpy global random state
     with multiprocessing.get_context("spawn").Pool(len(args.variants)) as pool:
         videos = pool.starmap(
             run_variant,
-            [(v, args.seed, args.out_dir, args.robots, not args.no_video, args.speed, args.tie_break)
+            [(v, args.seed, args.out_dir, args.robots, not args.no_video, args.speed, args.tie_break, args.timing)
              for v in args.variants],
         )
     if not args.no_video and len(videos) in (3, 4):
