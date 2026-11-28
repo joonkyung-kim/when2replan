@@ -41,6 +41,9 @@ MAX_REPAIRS = 8
 DWA_DIST = 2.2  # [m]
 DWA_PENALTY = 1000.0
 CONFLICT_PENALTY = 50.0  # [m] cost of a path in conflict with a shared plan, used in the bids
+# which conflict first_conflict returns when several robots conflict at the same (earliest) time:
+# "order": the first robot in the order of the robot ids, "distance": the robot that comes closest at that time
+TIE_BREAK = "order"
 
 
 def arc_length(path: np.ndarray) -> np.ndarray:
@@ -153,6 +156,7 @@ def first_conflict(board: PlanBoard, path: np.ndarray, t0: float, seen: Dict[int
                    speeds: Optional[Dict[int, float]] = None):
     """
     First time a path followed at SPEED from t0 comes within CONFLICT_DIST of another robot's shared plan
+    Robots in conflict at the same earliest time are told apart by TIE_BREAK
     :param speeds: speed of each other robot, SPEED if None
     :return: (time, robot id) or None
     """
@@ -160,15 +164,19 @@ def first_conflict(board: PlanBoard, path: np.ndarray, t0: float, seen: Dict[int
     times = t0 + cum / SPEED
     mask = times <= t0 + HORIZON
     points, times = path[mask][::3], times[mask][::3]
-    best = None
+    best = None  # (time, distance, robot id)
     for other_id, pos in seen.items():
         for shift in (-TIME_WINDOW, 0.0, TIME_WINDOW):
             speed = None if speeds is None else speeds.get(other_id)
             other = board.predict(other_id, pos, step, np.maximum(times + shift, step * board.dt), speed)
-            hits = np.flatnonzero(np.linalg.norm(points - other, axis=1) < CONFLICT_DIST)
-            if len(hits) > 0 and (best is None or times[hits[0]] < best[0]):
-                best = (float(times[hits[0]]), other_id)
-    return best
+            dists = np.linalg.norm(points - other, axis=1)
+            hits = np.flatnonzero(dists < CONFLICT_DIST)
+            if len(hits) == 0:
+                continue
+            hit = (float(times[hits[0]]), float(dists[hits[0]]), other_id)
+            if best is None or hit[0] < best[0] or (TIE_BREAK == "distance" and hit[0] == best[0] and hit[1] < best[1]):
+                best = hit
+    return None if best is None else (best[0], best[2])
 
 
 def add_discs(cost_map, centers: List[np.ndarray], radius: float):

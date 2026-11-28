@@ -11,5 +11,5 @@ __pycache__/
 
 # explanation video: the mp4, its stills and the recorded runs stay local (scripts/make_explanation_video.sh)
 video/**/*.mp4
-video/**/stills/
+video/**/stills*/
 video/**/cache/

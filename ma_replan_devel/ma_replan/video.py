@@ -40,11 +40,11 @@ def video_duration(path: str) -> float:
 
 def grid_video(videos: List[str], labels: List[str], save_path: str) -> None:
     """
-    The variants next to each other (3) or in a 2 x 2 grid (4) with their names, the shorter videos hold their
+    The variants next to each other (2, 3) or in a 2 x 2 grid (4) with their names, the shorter videos hold their
     last frame
     """
     ffmpeg = shutil.which("ffmpeg")
-    if ffmpeg is None or len(videos) not in (3, 4):
+    if ffmpeg is None or len(videos) not in (2, 3, 4):
         return
     inputs = []
     for video in videos:
@@ -61,7 +61,8 @@ def grid_video(videos: List[str], labels: List[str], save_path: str) -> None:
     if len(videos) == 4:
         filter_graph = ";".join(parts) + ";[v0][v1][v2][v3]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0"
     else:
-        filter_graph = ";".join(parts) + ";[v0][v1][v2]hstack=inputs=3"
+        stack = "".join(f"[v{i}]" for i in range(len(videos)))
+        filter_graph = ";".join(parts) + f";{stack}hstack=inputs={len(videos)}"
     subprocess.run(
         [ffmpeg, "-y", "-loglevel", "error", *inputs, "-filter_complex", filter_graph, "-t", str(max(durations)),
          "-c:v", "libx264", "-pix_fmt", "yuv420p", save_path],

@@ -110,12 +110,15 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
 
 
 def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, video: bool = True,
-                speed: Optional[float] = None) -> Optional[str]:
+                speed: Optional[float] = None, tie_break: Optional[str] = None) -> Optional[str]:
     """
     :param speed: assumed speed along the shared paths instead of shared.SPEED, for this robot's own path too
+    :param tie_break: shared.TIE_BREAK instead of the default
     """
     if speed is not None:
         shared.SPEED = speed
+    if tie_break is not None:
+        shared.TIE_BREAK = tie_break
     from ma_replan import multi_robot as mr
     from ma_replan import pygame_visualizer
     from stable_baselines3.common.utils import set_random_seed
@@ -283,17 +286,22 @@ def main() -> None:
     parser.add_argument("--no_video", action="store_true", help="only the results, faster")
     parser.add_argument("--speed", type=float, default=None,
                         help=f"assumed speed along the shared paths [m/s], default {shared.SPEED}")
+    parser.add_argument("--tie_break", type=str, default=None, choices=("order", "distance"),
+                        help=f"conflicts at the same time in TimedDijkstra, default {shared.TIE_BREAK}")
     args = parser.parse_args()
     if args.out_dir is None:
         args.out_dir = os.path.join(OUTPUT_DIR, "token_replan", f"{args.robots}robot")
         if args.speed is not None:
             args.out_dir += f"_speed{args.speed:g}"
+        if args.tie_break is not None and args.tie_break != "order":
+            args.out_dir += f"_tie{args.tie_break}"
 
     # one process per variant: the robots of a run share threads and the numpy global random state
     with multiprocessing.get_context("spawn").Pool(len(args.variants)) as pool:
         videos = pool.starmap(
             run_variant,
-            [(v, args.seed, args.out_dir, args.robots, not args.no_video, args.speed) for v in args.variants],
+            [(v, args.seed, args.out_dir, args.robots, not args.no_video, args.speed, args.tie_break)
+             for v in args.variants],
         )
     if not args.no_video and len(videos) in (3, 4):
         save_path = output_file(args.out_dir, "grid", f"grid_{'_'.join(args.variants)}_seed{args.seed}.mp4"

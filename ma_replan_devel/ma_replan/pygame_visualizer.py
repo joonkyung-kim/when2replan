@@ -295,121 +295,83 @@ def draw_paths(
         )
 
 
-def main(
-    traj_data_pkl: str, map_pkl: str = None, save_path: str = None, headless: bool = False
-) -> None:
+# simulation settings
+ROBOT_RADIUS = 1.0  # meters
+LINE_WIDTH = 10  # robot line width
+GOAL_RADIUS = 1.0  # meters
+CONTROL_TIME_INTERVAL = 0.1  # seconds
+
+# Window settings
+WINDOW_WIDTH = 1400  # pixels
+WINDOW_HEIGHT = 1400  # pixels
+CENTER = (150, 150)
+SCALE = 45  # pixels per meter
+RENDER_FPS = 10  # frames per second
+FONT_SIZE = 100  # pixels
+FONT_LOCATION = (20, 20)  # pixels
+
+# colors
+BLACK = [20, 20, 40]
+LIGHTBLUE = [0, 120, 255]
+DARKBLUE = [0, 40, 160]
+RED = [255, 0, 0]  # robot in collision
+AMBER = [255, 190, 0]  # replan marker around robot
+WHITE = [255, 255, 255]
+LIGHTGREY = [230, 230, 230]
+
+# tableu colors
+GREEN = [44, 150, 44]
+LIGHTGREEN = [152, 223, 138]
+DARKGREEN = [20, 90, 20]
+ORANGE = [255, 127, 14]
+OLIVE = [188, 189, 34]
+BLUE = [31, 119, 180]
+# other robots in multi robot run (robot, local path candidates, best local path), indexed by robot id
+OTHER_ROBOT_COLORS = [
+    ([148, 103, 189], [197, 176, 213], [90, 50, 130]),  # purple
+    ([140, 86, 75], [196, 156, 148], [85, 50, 40]),  # brown
+    ([227, 119, 194], [247, 182, 210], [160, 50, 130]),  # pink
+    ([23, 190, 207], [158, 218, 229], [10, 115, 130]),  # cyan
+    ([40, 40, 140], [160, 160, 220], [20, 20, 80]),  # navy
+    ([0, 128, 110], [130, 200, 190], [0, 75, 65]),  # teal
+    ([110, 110, 110], [190, 190, 190], [55, 55, 55]),  # grey
+    ([140, 20, 80], [215, 150, 180], [80, 10, 45]),  # wine
+]
+
+
+class Replay:
     """
-    headless: render without opening a window and as fast as possible (for saving the video only)
+    Draws the frames of one logged run in order (the trajectories are accumulated over the frames)
     """
-    if headless:
-        os.environ["SDL_VIDEODRIVER"] = "dummy"
 
-    # simulation settings
-    robot_radius = 1.0  # meters
-    line_width = 10  # robot line width
-    goal_radius = 1.0  # meters
-    control_time_interval = 0.1  # seconds
+    def __init__(self, traj_data: list, map_polygons: List[np.ndarray]) -> None:
+        self.traj_data = traj_data
+        self.map_polygons = map_polygons
+        self.map_layer = render_static_map(
+            map_polygons, (WINDOW_WIDTH, WINDOW_HEIGHT), SCALE, CENTER, BLACK
+        )
+        self.robot_traj = []
+        self.replan_history = []
+        # trajectories of the other robots (multi robot run), indexed by the order in data["other_robots"]
+        self.other_robot_trajs = defaultdict(list)
+        self.other_replan_histories = defaultdict(list)
 
-    # Window settings
-    window_width = 1400  # pixels
-    window_height = 1400  # pixels
-    center = (150, 150)
-    scale = 45  # pixels per meter
-    render_fps = 10  # frames per second
-    font_size = 100  # pixels
-    font_location = (20, 20)  # pixels
+    def draw(self, canvas: pygame.Surface, i: int) -> None:
+        """
+        Draw frame i on the canvas, the frames must be drawn in order
+        """
+        robot_radius, line_width, goal_radius = ROBOT_RADIUS, LINE_WIDTH, GOAL_RADIUS
+        scale, center = SCALE, CENTER
+        canvas.fill(WHITE)
 
-    # colors
-    black = [20, 20, 40]
-    lightblue = [0, 120, 255]
-    darkblue = [0, 40, 160]
-    red = [255, 0, 0]  # robot in collision
-    amber = [255, 190, 0]  # replan marker around robot
-    # orange = [255, 100, 0]
-    white = [255, 255, 255]
-    # blue = [0, 0, 255]
-    lightgrey = [230, 230, 230]
-
-    # tableu colors
-    green = [44, 150, 44]
-    lightgreen = [152, 223, 138]
-    darkgreen = [20, 90, 20]
-    orange = [255, 127, 14]
-    olive = [188, 189, 34]
-    blue = [31, 119, 180]
-    # other robots in multi robot run (robot, local path candidates, best local path), indexed by robot id
-    other_robot_colors = [
-        ([148, 103, 189], [197, 176, 213], [90, 50, 130]),  # purple
-        ([140, 86, 75], [196, 156, 148], [85, 50, 40]),  # brown
-        ([227, 119, 194], [247, 182, 210], [160, 50, 130]),  # pink
-        ([23, 190, 207], [158, 218, 229], [10, 115, 130]),  # cyan
-        ([40, 40, 140], [160, 160, 220], [20, 20, 80]),  # navy
-        ([0, 128, 110], [130, 200, 190], [0, 75, 65]),  # teal
-        ([110, 110, 110], [190, 190, 190], [55, 55, 55]),  # grey
-        ([140, 20, 80], [215, 150, 180], [80, 10, 45]),  # wine
-    ]
-
-    # get directory path of traj_data_pkl
-    dir = os.path.dirname(traj_data_pkl)
-    name = os.path.basename(traj_data_pkl)
-
-    if map_pkl is None:
-        map_pkl = os.path.join(dir, "map.pkl")
-
-    if save_path is None:
-        save_path = os.path.join(dir, name.replace(".pkl", ".mp4"))
-
-    # Prepare video writer: pipe raw frames to ffmpeg to encode H.264 (opencv-python has no H.264 encoder)
-    out = subprocess.Popen(
-        [
-            "ffmpeg", "-y", "-loglevel", "error",
-            "-f", "rawvideo", "-pix_fmt", "rgb24",
-            "-s", "{}x{}".format(window_width, window_height),
-            "-r", str(render_fps), "-i", "-",
-            "-c:v", "libx264", "-pix_fmt", "yuv420p", save_path,
-        ],
-        stdin=subprocess.PIPE,
-    )
-
-    with open(traj_data_pkl, "rb") as f:
-        # load data
-        traj_data = pickle.load(f)
-
-    with open(map_pkl, "rb") as f:
-        # load map as list of polygon
-        map_polygons = pickle.load(f)
-
-    pygame.init()
-    pygame.display.set_caption("Navigation")
-    pygame.display.init()
-    window = pygame.display.set_mode((window_width, window_height))
-    font = pygame.font.Font(None, font_size)
-
-    clock = pygame.time.Clock()
-    canvas = pygame.Surface((window_width, window_height))
-    canvas.fill(white)
-    map_layer = render_static_map(
-        map_polygons, (window_width, window_height), scale, center, black
-    )
-
-    robot_traj = []
-    replan_history = []
-    # trajectories of the other robots (multi robot run), indexed by the order in data["other_robots"]
-    other_robot_trajs = defaultdict(list)
-    other_replan_histories = defaultdict(list)
-
-    length = len(traj_data)
-    for i in range(length):
-        canvas.fill(white)
-
-        data = traj_data[i]
+        data = self.traj_data[i]
 
         scan = data["scan"]
         # inflation area for scans
         for point in scan:
             pygame.draw.circle(
                 surface=canvas,
-                color=lightgrey,
+                color=LIGHTGREY,
                 center=(
                     rhu(point[0] * scale + center[0]),
                     rhu(point[1] * scale + center[1]),
@@ -418,7 +380,7 @@ def main(
                 width=0,
             )
         # inflation area for static map
-        for polygon in map_polygons:
+        for polygon in self.map_polygons:
             # edge
             edges = [
                 (polygon[i], polygon[(i + 1) % len(polygon)])
@@ -432,7 +394,7 @@ def main(
             for point in interpolated_points:
                 pygame.draw.circle(
                     surface=canvas,
-                    color=lightgrey,
+                    color=LIGHTGREY,
                     center=(
                         rhu(point[0] * scale + center[0]),
                         rhu(point[1] * scale + center[1]),
@@ -442,39 +404,39 @@ def main(
                 )
 
         # goal
-        draw_goal(canvas, data["goal"], green, goal_radius, scale, center)
+        draw_goal(canvas, data["goal"], GREEN, goal_radius, scale, center)
         for j, other_robot in enumerate(data.get("other_robots", [])):
-            robot_color = other_robot_colors[other_robot.get("robot_id", j)][0]
+            robot_color = OTHER_ROBOT_COLORS[other_robot.get("robot_id", j)][0]
             draw_goal(canvas, other_robot["goal"], robot_color, goal_radius, scale, center)
 
         # draw map
-        canvas.blit(map_layer, (0, 0))
+        canvas.blit(self.map_layer, (0, 0))
 
         robot = data["robot_state"]
-        robot_traj.append(robot.pos)
+        self.robot_traj.append(robot.pos)
         if data["is_replan"]:
-            replan_history.append(True)
+            self.replan_history.append(True)
         else:
-            replan_history.append(False)
+            self.replan_history.append(False)
 
         # draw robot trajectory
-        draw_trajectory(canvas, robot_traj, replan_history, lightblue, green, scale, center)
+        draw_trajectory(canvas, self.robot_traj, self.replan_history, LIGHTBLUE, GREEN, scale, center)
 
         # draw robot, red if in collision
-        ego_color = red if data.get("is_collision", False) else green
+        ego_color = RED if data.get("is_collision", False) else GREEN
         draw_robot(canvas, robot, ego_color, robot_radius, line_width, scale, center)
 
         # if replan, draw amber circle
         if data["is_replan"]:
-            draw_replan_marker(canvas, robot, amber, robot_radius, line_width, scale, center)
+            draw_replan_marker(canvas, robot, AMBER, robot_radius, line_width, scale, center)
 
         # draw obstacles
         for obstacle in data["obstacles"]:
             pos = obstacle.pos
             if obstacle.motion_model == MotionModel.POINT_MASS_MODEL:
-                color = blue
+                color = BLUE
             else:
-                color = orange
+                color = ORANGE
             pygame.draw.circle(
                 surface=canvas,
                 color=color,
@@ -488,15 +450,15 @@ def main(
 
         # draw other robots in the same way as the robot (multi robot run)
         for j, other_robot in enumerate(data.get("other_robots", [])):
-            robot_color, local_path_color, best_path_color = other_robot_colors[
+            robot_color, local_path_color, best_path_color = OTHER_ROBOT_COLORS[
                 other_robot.get("robot_id", j)
             ]
-            other_robot_trajs[j].append(other_robot["robot_state"].pos)
-            other_replan_histories[j].append(other_robot["is_replan"])
+            self.other_robot_trajs[j].append(other_robot["robot_state"].pos)
+            self.other_replan_histories[j].append(other_robot["is_replan"])
             draw_trajectory(
                 canvas,
-                other_robot_trajs[j],
-                other_replan_histories[j],
+                self.other_robot_trajs[j],
+                self.other_replan_histories[j],
                 robot_color,
                 robot_color,
                 scale,
@@ -516,7 +478,7 @@ def main(
             draw_robot(
                 canvas,
                 other_robot["robot_state"],
-                red if other_robot.get("is_collision", False) else robot_color,
+                RED if other_robot.get("is_collision", False) else robot_color,
                 robot_radius,
                 line_width,
                 scale,
@@ -526,7 +488,7 @@ def main(
                 draw_replan_marker(
                     canvas,
                     other_robot["robot_state"],
-                    amber,
+                    AMBER,
                     robot_radius,
                     line_width,
                     scale,
@@ -537,7 +499,7 @@ def main(
         for point in scan:
             pygame.draw.circle(
                 surface=canvas,
-                color=olive,
+                color=OLIVE,
                 center=(
                     rhu(point[0] * scale + center[0]),
                     rhu(point[1] * scale + center[1]),
@@ -552,30 +514,92 @@ def main(
             data["global_path"],
             data["local_path_list"],
             data["local_path_best_index"],
-            green,
-            lightgreen,
-            darkgreen,
+            GREEN,
+            LIGHTGREEN,
+            DARKGREEN,
             scale,
             center,
         )
 
+
+def open_video_writer(save_path: str, width: int, height: int, fps: int) -> subprocess.Popen:
+    """
+    Pipe raw frames to ffmpeg to encode H.264 (opencv-python has no H.264 encoder)
+    """
+    return subprocess.Popen(
+        [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-f", "rawvideo", "-pix_fmt", "rgb24",
+            "-s", "{}x{}".format(width, height),
+            "-r", str(fps), "-i", "-",
+            "-c:v", "libx264", "-pix_fmt", "yuv420p", save_path,
+        ],
+        stdin=subprocess.PIPE,
+    )
+
+
+def write_frame(out: subprocess.Popen, surface: pygame.Surface) -> None:
+    screen_array = pygame.surfarray.array3d(surface)
+    screen_array = screen_array.transpose([1, 0, 2])
+    out.stdin.write(np.ascontiguousarray(screen_array).tobytes())
+
+
+def main(
+    traj_data_pkl: str, map_pkl: str = None, save_path: str = None, headless: bool = False
+) -> None:
+    """
+    headless: render without opening a window and as fast as possible (for saving the video only)
+    """
+    if headless:
+        os.environ["SDL_VIDEODRIVER"] = "dummy"
+
+    # get directory path of traj_data_pkl
+    dir = os.path.dirname(traj_data_pkl)
+    name = os.path.basename(traj_data_pkl)
+
+    if map_pkl is None:
+        map_pkl = os.path.join(dir, "map.pkl")
+
+    if save_path is None:
+        save_path = os.path.join(dir, name.replace(".pkl", ".mp4"))
+
+    out = open_video_writer(save_path, WINDOW_WIDTH, WINDOW_HEIGHT, RENDER_FPS)
+
+    with open(traj_data_pkl, "rb") as f:
+        # load data
+        traj_data = pickle.load(f)
+
+    with open(map_pkl, "rb") as f:
+        # load map as list of polygon
+        map_polygons = pickle.load(f)
+
+    pygame.init()
+    pygame.display.set_caption("Navigation")
+    pygame.display.init()
+    window = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
+    font = pygame.font.Font(None, FONT_SIZE)
+
+    clock = pygame.time.Clock()
+    canvas = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT))
+    replay = Replay(traj_data, map_polygons)
+
+    for i in range(len(traj_data)):
+        replay.draw(canvas, i)
         window.blit(canvas, (0, 0))
 
         # time stamp
-        time = i * control_time_interval
+        time = i * CONTROL_TIME_INTERVAL
         text = font.render("Time: " + str(round(time, 1)) + " s", True, (0, 0, 0))
-        window.blit(text, font_location)
+        window.blit(text, FONT_LOCATION)
 
         pygame.event.pump()
         pygame.display.update()
 
         # save image
-        screen_array = pygame.surfarray.array3d(window)
-        screen_array = screen_array.transpose([1, 0, 2])
-        out.stdin.write(np.ascontiguousarray(screen_array).tobytes())
+        write_frame(out, window)
 
         if not headless:
-            clock.tick(render_fps)
+            clock.tick(RENDER_FPS)
 
     out.stdin.close()
     if out.wait() != 0:

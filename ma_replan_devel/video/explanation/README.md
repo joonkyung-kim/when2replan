@@ -1,7 +1,19 @@
-# committed vs shared: 단계별 설명
+# 설명 영상
 
-영상: `committed_vs_shared_explained.mp4` (약 3분). 장면별 그림은 `stills/`에 있습니다.
-다시 만들려면 `scripts/make_explanation_video.sh --stills`를 실행하세요.
+| 영상 | 내용 | 다시 만들기 | 장면별 그림 |
+|---|---|---|---|
+| `committed_vs_shared_explained.mp4` (약 3분) | committed와 shared의 차이 (이 README의 ①-⑩) | `scripts/make_explanation_video.sh --stills` | `stills/` |
+| `red_discs_explained.mp4` (약 3분) | 공유 데이터(PlanBoard), 예측 방법, TimedDijkstra가 빨간 원을 넣고 다시 계획하는 과정, 최대 8번 반복과 실패 처리 | `scripts/make_explanation_video.sh red_discs --stills` | `stills_red_discs/` |
+| `repair_replay_merit_shared_seed0_tiedistance.mp4` (약 4.7분) | 실제 실행 리플레이(pygame 스타일). 로봇이 재계획할 때마다 멈추고 공유 경로 받기 → rollout 겹침 검사 → 빨간 원 추가 → 재계획 → 채택을 보여줌. 같은 시각 겹침 동률은 가장 가까운 로봇(`--tie_break distance`) | `scripts/make_explanation_video.sh repair_replay --tie_break distance` | `--stills <dir>` (첫 재계획만) |
+| `dwa_explained.mp4` (약 2.5분) | DWA가 0.1초마다 하는 일, 비용, 1초를 내다보는 이유, committed의 충돌, shared의 penalty와 그 부작용 | `scripts/make_explanation_video.sh dwa --stills` | `stills_dwa/` |
+
+`red_discs`는 `experiments/explanation/record.py`의 기록을, `dwa`는 `experiments/explanation/record_dwa.py`의 기록을 씁니다.
+`record_dwa.py`는 DWA가 매 스텝 평가한 후보 120개, 각 후보의 비용(penalty 전후), 다른 로봇의 예측 위치, 충돌 검사 지도를 기록합니다.
+4대 `merit_committed`, `merit_shared`와 8대 `merit_shared`, `merit_measured`를 다시 돌리고, 결과가 `outputs/token_replan/`과 같은지 확인합니다(모두 같음).
+
+---
+
+# committed vs shared: 단계별 설명
 
 영상의 모든 그림은 **실제 실행 기록**으로 그렸습니다. 사용한 실행은 `experiments/token_replan.py`의
 4대, seed 0, `merit_committed`와 `merit_shared`입니다.
@@ -76,7 +88,8 @@ shared 쪽 코드는 `ma_replan/shared_plans.py`에 있습니다.
 - 토큰을 받는 순서대로 한 대씩 경로를 바꿉니다(robot 0 → 2 → 1 → 3 → 1).
   바꾼 경로는 다시 방송되므로 다른 로봇의 예측도 함께 바뀝니다.
 - 충돌 예측이 사라지면 bid가 0이 되고, 더 이상 경로를 바꾸지 않습니다.
-- 로봇끼리 가까워져도 DWA가 예측 위치에서 2.2 m 이상 떨어지는 속도를 고릅니다.
+- DWA의 예측 위치 penalty(2.2 m)는 이 실행에서 **한 번도 쓰이지 않았습니다.** 후보 궤적이 예측 위치에 가장 가까이 간 거리가 3.26 m였습니다.
+  Dijkstra가 경로부터 떨어뜨려 놓았기 때문입니다(`dwa_explained.mp4` ⑤).
 - **결과:** 4/4 도착(20.2–27.7 s), 충돌 없음, 로봇 간 최소 거리 3.93 m.
 
 ## ⑨ 같은 시각(t = 8.1 s) 비교
@@ -92,8 +105,10 @@ shared 쪽 코드는 `ma_replan/shared_plans.py`에 있습니다.
 - **shared:** 바꾼 경로를 시각과 함께 공유해서 미래 위치를 예측합니다. 충돌을 미리 알고, 다음 세 가지로 피합니다.
   - bid에 +50이 붙어 먼저 경로를 바꿉니다.
   - Dijkstra가 예측 위치를 피합니다.
-  - DWA가 거리를 유지합니다.
+  - DWA도 예측 위치에서 2.2 m 안으로 가는 속도에 penalty를 줍니다. 단, 이 4대 실행에서는 한 번도 쓰이지 않았습니다.
 - **한계:** DMA-RRT와 달리 충돌이 없다는 보장은 없습니다.
-  - 속도 1.6 m/s라는 가정이 틀리면 예측도 틀립니다. 8대에서는 이 때문에 timeout이 났고, 속도를 측정하는 `*_measured` 변형으로 해결했습니다.
+  - 속도 1.6 m/s라는 가정이 틀리면 예측도 틀립니다. 8대 `merit_shared`에서는 멈춘 로봇도 1.6 m/s로 움직인다고 예측해서,
+    로봇 0, 3, 6이 서로의 DWA penalty에 막혀 멈췄고 timeout이 났습니다(`dwa_explained.mp4` ⑦).
+    속도를 측정하는 `*_measured` 변형으로 해결했습니다.
   - Dijkstra는 기다리는 경로를 만들 수 없습니다.
   - DWA는 매 스텝 혼자 판단합니다.

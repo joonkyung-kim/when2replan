@@ -49,7 +49,7 @@ ma_replan_devel/
 │   ├── token_replan.py             다중 로봇: time_* / merit_* / rr_* 변형
 │   ├── sparsify_path.py            sparse 경로 분석 그림
 │   ├── sparse_tracking.py          촘촘한 경로와 sparse 경로 추종 비교 영상
-│   ├── explanation/                committed vs shared 설명 영상 (record.py: 내부 정보 기록, make_video.py: 렌더링)
+│   ├── explanation/                설명 영상 3개 (record*.py: 내부 정보 기록, make_*video.py: 렌더링)
 │   └── dma_rrt_study/              DMA-RRT 재현용 demo_* / compare_*
 ├── dma_rrt/                        DMA-RRT 재구현 패키지 (CL-RRT, Team, AsyncTeam, Cooperative, ...)
 ├── maps/dma_rrt/                   논문 Fig. 4, 7의 맵 (open_40, hallway, four_agents)
@@ -66,7 +66,7 @@ ma_replan_devel/
 │   ├── dma_rrt_study_notes.md      DMA-RRT 구현 노트 전체 (steps 0-11, 논문과의 차이, 결과표). 명령은 새 구조로 수정함
 │   ├── dma_rrt_overview.md         DMA-RRT 개요와 진행표
 │   └── paper/                      DMA-RRT 논문 PDF (git에는 올리지 않음)
-├── video/explanation/             committed vs shared 설명 영상과 단계별 설명 README
+├── video/explanation/             설명 영상(committed vs shared, 빨간 원, DWA)과 단계별 설명 README
 └── outputs/                        모든 결과 (아래 4절)
 ```
 
@@ -189,5 +189,6 @@ round_robin 대비 merit의 개선은 논문이 +21%, 우리 트리가 +16%입�
 - **남은 일:**
   - seed를 늘려 통계를 냅니다(현재는 seed 1-2개).
   - 30 seed로 committed_start 결과를 다시 만듭니다.
-  - 8대, 고정 속도로 공유할 때 생기는 timeout의 원인을 찾습니다.
+  - 8대, 고정 속도로 공유할 때 생기는 timeout: seed 0에서는 멈춘 로봇을 1.6 m/s로 움직인다고 예측해서 로봇 0, 3, 6이
+    서로의 DWA penalty에 막혀 멈춘 것이 원인입니다(`video/explanation/dwa_explained.mp4` ⑦). 다른 seed는 확인하지 않았습니다.
   - RL(DQN)이 재계획 여부를 정하는 방식과 토큰, 공유 계획을 결합합니다.
