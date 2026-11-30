@@ -1,4 +1,5 @@
-- robots: 4
+- positions: exact
+  robots: 4
   method: merit
   timing: speed1.6
   seeds:
@@ -62,7 +63,8 @@
       reached: 4
       last_arrival: 27.0
       err1: 0.558
-- robots: 4
+- positions: exact
+  robots: 4
   method: merit
   timing: speed2.0
   seeds:
@@ -126,7 +128,8 @@
       reached: 4
       last_arrival: 24.900000000000002
       err1: 0.421
-- robots: 4
+- positions: exact
+  robots: 4
   method: merit
   timing: measured
   seeds:
@@ -190,7 +193,8 @@
       reached: 4
       last_arrival: 26.1
       err1: 0.477
-- robots: 4
+- positions: exact
+  robots: 4
   method: merit
   timing: tracker
   seeds:
@@ -254,7 +258,8 @@
       reached: 4
       last_arrival: 25.5
       err1: 0.422
-- robots: 4
+- positions: exact
+  robots: 4
   method: rr
   timing: speed1.6
   seeds:
@@ -318,7 +323,8 @@
       reached: 4
       last_arrival: 22.6
       err1: 0.546
-- robots: 4
+- positions: exact
+  robots: 4
   method: rr
   timing: speed2.0
   seeds:
@@ -382,7 +388,8 @@
       reached: 4
       last_arrival: 22.6
       err1: 0.348
-- robots: 4
+- positions: exact
+  robots: 4
   method: rr
   timing: measured
   seeds:
@@ -446,7 +453,8 @@
       reached: 4
       last_arrival: 33.6
       err1: 0.381
-- robots: 4
+- positions: exact
+  robots: 4
   method: rr
   timing: tracker
   seeds:
@@ -510,7 +518,8 @@
       reached: 4
       last_arrival: 22.6
       err1: 0.358
-- robots: 6
+- positions: exact
+  robots: 6
   method: merit
   timing: speed1.6
   seeds:
@@ -574,7 +583,8 @@
       reached: 6
       last_arrival: 29.900000000000002
       err1: 0.673
-- robots: 6
+- positions: exact
+  robots: 6
   method: merit
   timing: speed2.0
   seeds:
@@ -638,7 +648,8 @@
       reached: 6
       last_arrival: 36.800000000000004
       err1: 0.695
-- robots: 6
+- positions: exact
+  robots: 6
   method: merit
   timing: measured
   seeds:
@@ -702,7 +713,8 @@
       reached: 6
       last_arrival: 32.1
       err1: 0.441
-- robots: 6
+- positions: exact
+  robots: 6
   method: merit
   timing: tracker
   seeds:
@@ -766,7 +778,8 @@
       reached: 6
       last_arrival: 38.400000000000006
       err1: 0.559
-- robots: 6
+- positions: exact
+  robots: 6
   method: rr
   timing: speed1.6
   seeds:
@@ -830,7 +843,8 @@
       reached: 5
       last_arrival: null
       err1: 0.777
-- robots: 6
+- positions: exact
+  robots: 6
   method: rr
   timing: speed2.0
   seeds:
@@ -894,7 +908,8 @@
       reached: 6
       last_arrival: 34.9
       err1: 0.584
-- robots: 6
+- positions: exact
+  robots: 6
   method: rr
   timing: measured
   seeds:
@@ -958,7 +973,8 @@
       reached: 6
       last_arrival: 36.0
       err1: 0.426
-- robots: 6
+- positions: exact
+  robots: 6
   method: rr
   timing: tracker
   seeds:
@@ -1022,7 +1038,8 @@
       reached: 6
       last_arrival: 31.8
       err1: 0.438
-- robots: 8
+- positions: exact
+  robots: 8
   method: merit
   timing: speed1.6
   seeds:
@@ -1086,7 +1103,8 @@
       reached: 5
       last_arrival: null
       err1: 0.899
-- robots: 8
+- positions: exact
+  robots: 8
   method: merit
   timing: speed2.0
   seeds:
@@ -1150,7 +1168,8 @@
       reached: 8
       last_arrival: 48.7
       err1: 0.881
-- robots: 8
+- positions: exact
+  robots: 8
   method: merit
   timing: measured
   seeds:
@@ -1214,7 +1233,8 @@
       reached: 8
       last_arrival: 39.900000000000006
       err1: 0.493
-- robots: 8
+- positions: exact
+  robots: 8
   method: merit
   timing: tracker
   seeds:
@@ -1278,7 +1298,8 @@
       reached: 8
       last_arrival: 41.5
       err1: 0.863
-- robots: 8
+- positions: exact
+  robots: 8
   method: rr
   timing: speed1.6
   seeds:
@@ -1342,7 +1363,8 @@
       reached: 8
       last_arrival: 46.300000000000004
       err1: 0.761
-- robots: 8
+- positions: exact
+  robots: 8
   method: rr
   timing: speed2.0
   seeds:
@@ -1406,7 +1428,8 @@
       reached: 5
       last_arrival: null
       err1: 0.939
-- robots: 8
+- positions: exact
+  robots: 8
   method: rr
   timing: measured
   seeds:
@@ -1470,7 +1493,8 @@
       reached: 8
       last_arrival: 41.1
       err1: 0.43
-- robots: 8
+- positions: exact
+  robots: 8
   method: rr
   timing: tracker
   seeds:
@@ -1534,3 +1558,1173 @@
       reached: 6
       last_arrival: null
       err1: 0.848
+- positions: none
+  robots: 4
+  method: merit
+  timing: speed1.6
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 9
+  reached: 39/40
+  collisions: 0
+  mean_time: 24.46
+  last_arrival_of_complete_runs: 30.6
+  replans: 19.9
+  err1: 1.912
+  err3: 2.677
+  min_dist: 1.99
+  per_seed:
+    0:
+      reached: 4
+      last_arrival: 25.0
+      err1: 1.911
+    1:
+      reached: 4
+      last_arrival: 24.900000000000002
+      err1: 2.268
+    2:
+      reached: 4
+      last_arrival: 25.400000000000002
+      err1: 1.576
+    3:
+      reached: 3
+      last_arrival: null
+      err1: 2.18
+    4:
+      reached: 4
+      last_arrival: 31.3
+      err1: 1.711
+    5:
+      reached: 4
+      last_arrival: 31.8
+      err1: 1.865
+    6:
+      reached: 4
+      last_arrival: 34.800000000000004
+      err1: 2.029
+    7:
+      reached: 4
+      last_arrival: 34.9
+      err1: 1.746
+    8:
+      reached: 4
+      last_arrival: 33.5
+      err1: 2.126
+    9:
+      reached: 4
+      last_arrival: 33.800000000000004
+      err1: 1.71
+- positions: none
+  robots: 4
+  method: merit
+  timing: speed2.0
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 10
+  reached: 40/40
+  collisions: 0
+  mean_time: 22.82
+  last_arrival_of_complete_runs: 26.48
+  replans: 19.0
+  err1: 1.19
+  err3: 1.731
+  min_dist: 2.78
+  per_seed:
+    0:
+      reached: 4
+      last_arrival: 25.0
+      err1: 0.984
+    1:
+      reached: 4
+      last_arrival: 25.400000000000002
+      err1: 0.973
+    2:
+      reached: 4
+      last_arrival: 25.700000000000003
+      err1: 1.04
+    3:
+      reached: 4
+      last_arrival: 32.800000000000004
+      err1: 1.672
+    4:
+      reached: 4
+      last_arrival: 26.700000000000003
+      err1: 1.29
+    5:
+      reached: 4
+      last_arrival: 25.8
+      err1: 1.121
+    6:
+      reached: 4
+      last_arrival: 25.1
+      err1: 1.3
+    7:
+      reached: 4
+      last_arrival: 26.6
+      err1: 1.247
+    8:
+      reached: 4
+      last_arrival: 25.900000000000002
+      err1: 1.216
+    9:
+      reached: 4
+      last_arrival: 25.8
+      err1: 1.056
+- positions: none
+  robots: 4
+  method: merit
+  timing: tracker
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 10
+  reached: 40/40
+  collisions: 0
+  mean_time: 22.88
+  last_arrival_of_complete_runs: 25.92
+  replans: 18.7
+  err1: 0.872
+  err3: 1.494
+  min_dist: 2.45
+  per_seed:
+    0:
+      reached: 4
+      last_arrival: 23.900000000000002
+      err1: 0.656
+    1:
+      reached: 4
+      last_arrival: 23.1
+      err1: 0.646
+    2:
+      reached: 4
+      last_arrival: 25.400000000000002
+      err1: 1.012
+    3:
+      reached: 4
+      last_arrival: 26.3
+      err1: 0.84
+    4:
+      reached: 4
+      last_arrival: 27.5
+      err1: 0.911
+    5:
+      reached: 4
+      last_arrival: 23.1
+      err1: 0.692
+    6:
+      reached: 4
+      last_arrival: 33.2
+      err1: 1.003
+    7:
+      reached: 4
+      last_arrival: 25.5
+      err1: 1.111
+    8:
+      reached: 4
+      last_arrival: 28.5
+      err1: 1.165
+    9:
+      reached: 4
+      last_arrival: 22.700000000000003
+      err1: 0.689
+- positions: none
+  robots: 4
+  method: rr
+  timing: speed1.6
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 10
+  reached: 40/40
+  collisions: 0
+  mean_time: 20.88
+  last_arrival_of_complete_runs: 22.88
+  replans: 13.5
+  err1: 2.238
+  err3: 2.955
+  min_dist: 2.93
+  per_seed:
+    0:
+      reached: 4
+      last_arrival: 22.700000000000003
+      err1: 2.219
+    1:
+      reached: 4
+      last_arrival: 22.700000000000003
+      err1: 2.158
+    2:
+      reached: 4
+      last_arrival: 23.1
+      err1: 2.011
+    3:
+      reached: 4
+      last_arrival: 22.700000000000003
+      err1: 2.146
+    4:
+      reached: 4
+      last_arrival: 22.6
+      err1: 2.203
+    5:
+      reached: 4
+      last_arrival: 23.8
+      err1: 2.333
+    6:
+      reached: 4
+      last_arrival: 22.3
+      err1: 2.58
+    7:
+      reached: 4
+      last_arrival: 22.8
+      err1: 2.324
+    8:
+      reached: 4
+      last_arrival: 23.400000000000002
+      err1: 2.228
+    9:
+      reached: 4
+      last_arrival: 22.700000000000003
+      err1: 2.18
+- positions: none
+  robots: 4
+  method: rr
+  timing: speed2.0
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 10
+  reached: 40/40
+  collisions: 0
+  mean_time: 20.4
+  last_arrival_of_complete_runs: 22.68
+  replans: 13.2
+  err1: 0.791
+  err3: 1.163
+  min_dist: 3.67
+  per_seed:
+    0:
+      reached: 4
+      last_arrival: 22.6
+      err1: 0.791
+    1:
+      reached: 4
+      last_arrival: 22.700000000000003
+      err1: 0.741
+    2:
+      reached: 4
+      last_arrival: 23.1
+      err1: 0.856
+    3:
+      reached: 4
+      last_arrival: 22.700000000000003
+      err1: 0.761
+    4:
+      reached: 4
+      last_arrival: 22.6
+      err1: 0.755
+    5:
+      reached: 4
+      last_arrival: 22.6
+      err1: 0.75
+    6:
+      reached: 4
+      last_arrival: 22.400000000000002
+      err1: 0.868
+    7:
+      reached: 4
+      last_arrival: 22.8
+      err1: 0.792
+    8:
+      reached: 4
+      last_arrival: 22.700000000000003
+      err1: 0.799
+    9:
+      reached: 4
+      last_arrival: 22.6
+      err1: 0.801
+- positions: none
+  robots: 4
+  method: rr
+  timing: tracker
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 10
+  reached: 40/40
+  collisions: 0
+  mean_time: 20.9
+  last_arrival_of_complete_runs: 22.89
+  replans: 12.8
+  err1: 0.792
+  err3: 1.194
+  min_dist: 3.75
+  per_seed:
+    0:
+      reached: 4
+      last_arrival: 22.900000000000002
+      err1: 0.84
+    1:
+      reached: 4
+      last_arrival: 23.200000000000003
+      err1: 0.815
+    2:
+      reached: 4
+      last_arrival: 23.1
+      err1: 0.762
+    3:
+      reached: 4
+      last_arrival: 22.700000000000003
+      err1: 0.818
+    4:
+      reached: 4
+      last_arrival: 22.6
+      err1: 0.737
+    5:
+      reached: 4
+      last_arrival: 23.1
+      err1: 0.815
+    6:
+      reached: 4
+      last_arrival: 22.6
+      err1: 0.797
+    7:
+      reached: 4
+      last_arrival: 22.700000000000003
+      err1: 0.704
+    8:
+      reached: 4
+      last_arrival: 23.0
+      err1: 0.82
+    9:
+      reached: 4
+      last_arrival: 23.0
+      err1: 0.812
+- positions: none
+  robots: 6
+  method: merit
+  timing: speed1.6
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 8
+  reached: 57/60
+  collisions: 3
+  mean_time: 27.33
+  last_arrival_of_complete_runs: 35.76
+  replans: 28.4
+  err1: 2.075
+  err3: 2.798
+  min_dist: 1.69
+  per_seed:
+    0:
+      reached: 6
+      last_arrival: 32.2
+      err1: 2.229
+    1:
+      reached: 6
+      last_arrival: 38.0
+      err1: 2.324
+    2:
+      reached: 5
+      last_arrival: null
+      err1: 1.752
+    3:
+      reached: 6
+      last_arrival: 27.8
+      err1: 1.789
+    4:
+      reached: 6
+      last_arrival: 40.0
+      err1: 2.559
+    5:
+      reached: 6
+      last_arrival: 45.300000000000004
+      err1: 1.848
+    6:
+      reached: 6
+      last_arrival: 40.6
+      err1: 1.74
+    7:
+      reached: 4
+      last_arrival: null
+      err1: 2.375
+    8:
+      reached: 6
+      last_arrival: 27.200000000000003
+      err1: 2.286
+    9:
+      reached: 6
+      last_arrival: 35.0
+      err1: 1.846
+- positions: none
+  robots: 6
+  method: merit
+  timing: speed2.0
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 7
+  reached: 54/60
+  collisions: 4
+  mean_time: 27.46
+  last_arrival_of_complete_runs: 36.66
+  replans: 25.4
+  err1: 1.848
+  err3: 2.487
+  min_dist: 1.61
+  per_seed:
+    0:
+      reached: 6
+      last_arrival: 46.0
+      err1: 2.224
+    1:
+      reached: 6
+      last_arrival: 33.1
+      err1: 1.537
+    2:
+      reached: 6
+      last_arrival: 37.7
+      err1: 2.164
+    3:
+      reached: 4
+      last_arrival: null
+      err1: 1.947
+    4:
+      reached: 6
+      last_arrival: 32.7
+      err1: 1.61
+    5:
+      reached: 6
+      last_arrival: 40.2
+      err1: 1.894
+    6:
+      reached: 4
+      last_arrival: null
+      err1: 1.392
+    7:
+      reached: 6
+      last_arrival: 34.7
+      err1: 2.076
+    8:
+      reached: 4
+      last_arrival: null
+      err1: 2.312
+    9:
+      reached: 6
+      last_arrival: 32.2
+      err1: 1.324
+- positions: none
+  robots: 6
+  method: merit
+  timing: tracker
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 9
+  reached: 58/60
+  collisions: 2
+  mean_time: 27.27
+  last_arrival_of_complete_runs: 34.02
+  replans: 27.4
+  err1: 1.564
+  err3: 2.497
+  min_dist: 1.57
+  per_seed:
+    0:
+      reached: 4
+      last_arrival: null
+      err1: 2.133
+    1:
+      reached: 6
+      last_arrival: 34.5
+      err1: 1.198
+    2:
+      reached: 6
+      last_arrival: 33.2
+      err1: 1.679
+    3:
+      reached: 6
+      last_arrival: 30.3
+      err1: 1.424
+    4:
+      reached: 6
+      last_arrival: 30.900000000000002
+      err1: 1.319
+    5:
+      reached: 6
+      last_arrival: 30.0
+      err1: 1.511
+    6:
+      reached: 6
+      last_arrival: 35.9
+      err1: 1.614
+    7:
+      reached: 6
+      last_arrival: 47.900000000000006
+      err1: 1.897
+    8:
+      reached: 6
+      last_arrival: 32.800000000000004
+      err1: 1.467
+    9:
+      reached: 6
+      last_arrival: 30.700000000000003
+      err1: 1.398
+- positions: none
+  robots: 6
+  method: rr
+  timing: speed1.6
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 10
+  reached: 60/60
+  collisions: 0
+  mean_time: 26.61
+  last_arrival_of_complete_runs: 36.4
+  replans: 24.1
+  err1: 2.327
+  err3: 2.89
+  min_dist: 1.9
+  per_seed:
+    0:
+      reached: 6
+      last_arrival: 39.7
+      err1: 2.31
+    1:
+      reached: 6
+      last_arrival: 35.0
+      err1: 2.728
+    2:
+      reached: 6
+      last_arrival: 45.5
+      err1: 2.814
+    3:
+      reached: 6
+      last_arrival: 34.9
+      err1: 2.112
+    4:
+      reached: 6
+      last_arrival: 33.1
+      err1: 1.974
+    5:
+      reached: 6
+      last_arrival: 39.6
+      err1: 2.571
+    6:
+      reached: 6
+      last_arrival: 41.6
+      err1: 1.929
+    7:
+      reached: 6
+      last_arrival: 28.900000000000002
+      err1: 2.196
+    8:
+      reached: 6
+      last_arrival: 36.9
+      err1: 2.288
+    9:
+      reached: 6
+      last_arrival: 28.8
+      err1: 2.347
+- positions: none
+  robots: 6
+  method: rr
+  timing: speed2.0
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 0
+  reached: 40/60
+  collisions: 20
+  mean_time: 33.84
+  last_arrival_of_complete_runs: null
+  replans: 18.3
+  err1: 2.364
+  err3: 3.149
+  min_dist: 1.59
+  per_seed:
+    0:
+      reached: 4
+      last_arrival: null
+      err1: 2.575
+    1:
+      reached: 4
+      last_arrival: null
+      err1: 2.193
+    2:
+      reached: 4
+      last_arrival: null
+      err1: 2.28
+    3:
+      reached: 4
+      last_arrival: null
+      err1: 2.639
+    4:
+      reached: 4
+      last_arrival: null
+      err1: 2.25
+    5:
+      reached: 4
+      last_arrival: null
+      err1: 2.111
+    6:
+      reached: 4
+      last_arrival: null
+      err1: 2.64
+    7:
+      reached: 4
+      last_arrival: null
+      err1: 2.236
+    8:
+      reached: 4
+      last_arrival: null
+      err1: 2.153
+    9:
+      reached: 4
+      last_arrival: null
+      err1: 2.559
+- positions: none
+  robots: 6
+  method: rr
+  timing: tracker
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 7
+  reached: 54/60
+  collisions: 6
+  mean_time: 27.63
+  last_arrival_of_complete_runs: 33.87
+  replans: 22.4
+  err1: 1.335
+  err3: 2.125
+  min_dist: 1.61
+  per_seed:
+    0:
+      reached: 4
+      last_arrival: null
+      err1: 1.318
+    1:
+      reached: 6
+      last_arrival: 32.5
+      err1: 1.148
+    2:
+      reached: 4
+      last_arrival: null
+      err1: 1.217
+    3:
+      reached: 6
+      last_arrival: 32.4
+      err1: 1.084
+    4:
+      reached: 6
+      last_arrival: 40.900000000000006
+      err1: 1.061
+    5:
+      reached: 6
+      last_arrival: 42.1
+      err1: 1.294
+    6:
+      reached: 4
+      last_arrival: null
+      err1: 2.019
+    7:
+      reached: 6
+      last_arrival: 25.0
+      err1: 1.543
+    8:
+      reached: 6
+      last_arrival: 25.0
+      err1: 1.42
+    9:
+      reached: 6
+      last_arrival: 39.2
+      err1: 1.246
+- positions: none
+  robots: 8
+  method: merit
+  timing: speed1.6
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 0
+  reached: 57/80
+  collisions: 22
+  mean_time: 36.97
+  last_arrival_of_complete_runs: null
+  replans: 36.1
+  err1: 2.107
+  err3: 2.819
+  min_dist: 1.5
+  per_seed:
+    0:
+      reached: 6
+      last_arrival: null
+      err1: 1.79
+    1:
+      reached: 4
+      last_arrival: null
+      err1: 2.135
+    2:
+      reached: 6
+      last_arrival: null
+      err1: 1.985
+    3:
+      reached: 5
+      last_arrival: null
+      err1: 2.113
+    4:
+      reached: 6
+      last_arrival: null
+      err1: 2.027
+    5:
+      reached: 6
+      last_arrival: null
+      err1: 2.163
+    6:
+      reached: 6
+      last_arrival: null
+      err1: 2.075
+    7:
+      reached: 6
+      last_arrival: null
+      err1: 2.203
+    8:
+      reached: 6
+      last_arrival: null
+      err1: 2.508
+    9:
+      reached: 6
+      last_arrival: null
+      err1: 2.069
+- positions: none
+  robots: 8
+  method: merit
+  timing: speed2.0
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 5
+  reached: 71/80
+  collisions: 5
+  mean_time: 32.76
+  last_arrival_of_complete_runs: 42.46
+  replans: 34.9
+  err1: 4.53
+  err3: 5.714
+  min_dist: 1.63
+  per_seed:
+    0:
+      reached: 5
+      last_arrival: null
+      err1: 5.438
+    1:
+      reached: 8
+      last_arrival: 49.0
+      err1: 4.234
+    2:
+      reached: 7
+      last_arrival: null
+      err1: 4.205
+    3:
+      reached: 7
+      last_arrival: null
+      err1: 4.644
+    4:
+      reached: 8
+      last_arrival: 39.5
+      err1: 5.086
+    5:
+      reached: 6
+      last_arrival: null
+      err1: 4.339
+    6:
+      reached: 6
+      last_arrival: null
+      err1: 4.445
+    7:
+      reached: 8
+      last_arrival: 45.2
+      err1: 4.188
+    8:
+      reached: 8
+      last_arrival: 40.1
+      err1: 4.295
+    9:
+      reached: 8
+      last_arrival: 38.5
+      err1: 4.43
+- positions: none
+  robots: 8
+  method: merit
+  timing: tracker
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 4
+  reached: 67/80
+  collisions: 8
+  mean_time: 34.67
+  last_arrival_of_complete_runs: 45.12
+  replans: 36.0
+  err1: 3.213
+  err3: 4.513
+  min_dist: 1.62
+  per_seed:
+    0:
+      reached: 8
+      last_arrival: 39.7
+      err1: 2.661
+    1:
+      reached: 7
+      last_arrival: null
+      err1: 3.362
+    2:
+      reached: 7
+      last_arrival: null
+      err1: 3.025
+    3:
+      reached: 8
+      last_arrival: 46.900000000000006
+      err1: 3.239
+    4:
+      reached: 4
+      last_arrival: null
+      err1: 3.605
+    5:
+      reached: 8
+      last_arrival: 46.400000000000006
+      err1: 3.177
+    6:
+      reached: 7
+      last_arrival: null
+      err1: 3.553
+    7:
+      reached: 8
+      last_arrival: 47.5
+      err1: 2.718
+    8:
+      reached: 3
+      last_arrival: null
+      err1: 3.345
+    9:
+      reached: 7
+      last_arrival: null
+      err1: 3.448
+- positions: none
+  robots: 8
+  method: rr
+  timing: speed1.6
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 1
+  reached: 61/80
+  collisions: 12
+  mean_time: 38.41
+  last_arrival_of_complete_runs: 49.3
+  replans: 36.2
+  err1: 2.618
+  err3: 3.531
+  min_dist: 1.58
+  per_seed:
+    0:
+      reached: 8
+      last_arrival: 49.300000000000004
+      err1: 2.248
+    1:
+      reached: 4
+      last_arrival: null
+      err1: 2.325
+    2:
+      reached: 7
+      last_arrival: null
+      err1: 2.709
+    3:
+      reached: 6
+      last_arrival: null
+      err1: 2.35
+    4:
+      reached: 6
+      last_arrival: null
+      err1: 2.25
+    5:
+      reached: 6
+      last_arrival: null
+      err1: 3.019
+    6:
+      reached: 7
+      last_arrival: null
+      err1: 2.25
+    7:
+      reached: 7
+      last_arrival: null
+      err1: 2.805
+    8:
+      reached: 6
+      last_arrival: null
+      err1: 3.451
+    9:
+      reached: 4
+      last_arrival: null
+      err1: 2.769
+- positions: none
+  robots: 8
+  method: rr
+  timing: speed2.0
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 7
+  reached: 73/80
+  collisions: 4
+  mean_time: 33.5
+  last_arrival_of_complete_runs: 47.33
+  replans: 33.4
+  err1: 4.616
+  err3: 5.897
+  min_dist: 1.57
+  per_seed:
+    0:
+      reached: 5
+      last_arrival: null
+      err1: 5.099
+    1:
+      reached: 8
+      last_arrival: 49.2
+      err1: 4.215
+    2:
+      reached: 8
+      last_arrival: 47.5
+      err1: 4.939
+    3:
+      reached: 8
+      last_arrival: 49.2
+      err1: 4.415
+    4:
+      reached: 8
+      last_arrival: 41.800000000000004
+      err1: 4.178
+    5:
+      reached: 8
+      last_arrival: 46.400000000000006
+      err1: 4.06
+    6:
+      reached: 6
+      last_arrival: null
+      err1: 4.795
+    7:
+      reached: 6
+      last_arrival: null
+      err1: 5.353
+    8:
+      reached: 8
+      last_arrival: 48.7
+      err1: 4.858
+    9:
+      reached: 8
+      last_arrival: 48.5
+      err1: 4.245
+- positions: none
+  robots: 8
+  method: rr
+  timing: tracker
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  runs_all_reached: 4
+  reached: 71/80
+  collisions: 2
+  mean_time: 35.9
+  last_arrival_of_complete_runs: 44.15
+  replans: 32.8
+  err1: 3.738
+  err3: 4.903
+  min_dist: 1.7
+  per_seed:
+    0:
+      reached: 8
+      last_arrival: 42.900000000000006
+      err1: 4.307
+    1:
+      reached: 8
+      last_arrival: 44.300000000000004
+      err1: 3.621
+    2:
+      reached: 8
+      last_arrival: 46.300000000000004
+      err1: 2.979
+    3:
+      reached: 6
+      last_arrival: null
+      err1: 4.213
+    4:
+      reached: 7
+      last_arrival: null
+      err1: 4.777
+    5:
+      reached: 8
+      last_arrival: 43.1
+      err1: 3.512
+    6:
+      reached: 7
+      last_arrival: null
+      err1: 4.171
+    7:
+      reached: 6
+      last_arrival: null
+      err1: 2.206
+    8:
+      reached: 7
+      last_arrival: null
+      err1: 3.493
+    9:
+      reached: 6
+      last_arrival: null
+      err1: 4.103

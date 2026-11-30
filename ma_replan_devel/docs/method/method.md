@@ -44,6 +44,11 @@ when2replan의 단일 로봇 내비게이션 스택(Dijkstra + DWA)은 그대로
 - $d_{\mathcal{M}}(q)$: 점 $q$에서 $\mathcal{M}$의 가장 가까운 장애물 셀까지의 거리.
 - $p_j(k)$: 다른 로봇 $j$의 현재 위치. 시뮬레이터의 실제 값을 쓴다. 즉 사거리나 가림과 무관하게 다른 로봇의
   위치를 정확히 안다고 가정한다.
+  - 2단계의 상태 교환(`RobotStateExchanger`)이 넣어 준 값을 매 step(0.1 s) 그대로 읽는다(`shared_plans.seen_robots`).
+    통신을 모델링한 것이 아니므로 지연, 잡음, 통신 범위, 가림이 없다.
+  - 이 값은 §5의 공유 변형만 쓴다. 공유 없는 변형(§7)은 다른 로봇을 $\mathcal{M}_i(k)$의 lidar 점으로만 본다.
+  - `--positions none`이면 공유 변형도 예측에 이 값을 쓰지 않는다(§5.2).
+  - lidar에 실제로 보인 경우는 4대에서 16%, 8대에서 35%다([timing_sweep.md](../results/timing_sweep.md) 5절).
 
 ### 1.3 충돌과 종료
 
@@ -215,16 +220,21 @@ $$
 로봇 $i$는 경로를 채택할 때마다 메시지를 게시한다. reset 때의 첫 경로와 성공한 모든 replan이 여기에 해당한다.
 
 $$
-\mu = \big(i,\; k^{\mathrm{post}},\; P\big), \qquad |\mu| = 1 + 2|P|\ \text{floats}
+\mu = \big(i,\; k^{\mathrm{post}},\; P,\; [T]\big), \qquad |\mu| = 1 + 2|P|\ (+\,|P|)\ \text{floats}
 $$
 
 - $P$는 §4의 committed 구간을 포함한 경로 전체이다.
+- $T$는 `TIMING = "tracker"`일 때만 붙는 각 점의 시각표다($T_0 = 0$, §5.7). 기본값(`"speed"`)에서는 없다.
 - $k^{\mathrm{post}}$는 계획한 시뮬레이터 step이다. replan에서는 $k+9$이다.
 - 메시지는 $k' > k^{\mathrm{post}}$인 step부터 보인다. 각 로봇에 대해 가장 최근의 보이는 메시지를 쓴다.
   그래서 스레드가 계산하는 순서와 무관하게 모든 로봇이 같은 정보를 본다.
 
-DMA-RRT의 계획에는 실제로 실행될 시각표가 붙어 있다. 여기서는 DWA가 시각표를 지키지 않으므로, 메시지에는 경로와
-게시 시각만 담고 각 점의 시각은 받는 쪽이 추정한다.
+DMA-RRT의 계획에는 실제로 실행될 시각표가 붙어 있다. 여기서는 DWA가 시각표를 지키지 않으므로, 기본값에서는
+메시지에 경로와 게시 시각만 담고 각 점의 시각은 받는 쪽이 추정한다(§5.2). tracker 시각표(§5.7)도 보내는 쪽의
+추정일 뿐, DWA가 그대로 따른다는 보장은 없다.
+
+$k^{\mathrm{post}}$와 경로의 첫 점(게시할 때의 위치)은 메시지에 들어 있지만, 지금 예측(§5.2)에서는 쓰지 않는다.
+예측은 매 step 읽는 실제 위치 $p_j(k)$에서 출발한다.
 
 ### 5.2 위치 예측
 
@@ -239,16 +249,52 @@ s_j(\tau) = \mathrm{clip}\Big(\sigma^j_{n^\star} + \bar v\,(\tau - t_k),\;\; \si
 $$
 
 - $P^j(\cdot)$는 호 길이에 대한 선형 보간이다.
-- 예측은 게시 시각이 아니라 **지금 보이는 위치**에서 출발한다. DWA가 시각표를 지키지 않아서, 게시 시각부터
-  계산하면 오차가 쌓이기 때문이다.
+- 예측은 게시 시각이 아니라 **지금의 실제 위치** $p_j(k)$에서 출발한다. lidar에 보이는지와는 상관없다(§1.2).
+  DWA가 시각표를 지키지 않아서, 게시 시각부터 계산하면 오차가 쌓이기 때문이다.
 - 경로 끝에 닿으면 그 자리에 머문다고 본다.
 - 보이는 메시지가 없거나 $j$가 이미 도착했으면 $\tilde p_j(\tau) = p_j(k)$이다.
 - $\bar v$는 이 실행에서 관찰한 DWA 평균 속도이다. 실제로 멈춰 있는 로봇도 $\bar v$로 움직인다고 예측하게 된다(§11).
 
+$\bar v$ 자리에 다른 값을 넣는 변형이 있다(§7). 비교 결과는 [timing_sweep.md](../results/timing_sweep.md)에 있다.
+
+| 변형 | 예측에 쓰는 것 |
+|---|---|
+| 기본 | $\bar v = 1.6\,\mathrm{m/s}$ |
+| `--speed 2.0` | $\bar v = 2.0\,\mathrm{m/s}$ (자기 경로 시각에도 적용) |
+| `*_measured` | 받는 로봇이 잰 $v_j = \mathrm{clip}(\lVert p_j(k) - p_j(k-10)\rVert / 1\,\mathrm{s},\, 0,\, 2.0)$. 처음 1 s는 $\bar v$ |
+| `--timing tracker` | 메시지의 시각표 $T^j$. $n^\star$의 시각을 지금으로 본다 |
+
+tracker 시각표가 있으면 호 길이 대신 시각으로 보간한다.
+
+$$
+t_j(\tau) = \mathrm{clip}\Big(T^j_{n^\star} + (\tau - t_k),\;\; T^j_{n^\star},\;\; T^j_{\mathrm{end}}\Big),
+\qquad
+\tilde p_j(\tau) = P^j\big(t_j(\tau)\big)
+$$
+
+여기서 $P^j(\cdot)$는 시각 $T^j$에 대한 선형 보간이다.
+
+**`--positions none`** (`shared_plans.POSITIONS`, 기본값 `"exact"`)이면 $p_j(k)$를 쓰지 않는다. DMA-RRT처럼
+메시지만으로 예측한다. 경로 첫 점의 시각 $t^j_0$(committed 경로이면 $k^{\mathrm{post}} - 9$ step)부터 흐른 시간만큼
+경로를 따라 이동했다고 본다.
+
+$$
+s_j(\tau) = \mathrm{clip}\big(\bar v\,(\tau - t^j_0),\; 0,\; \sigma^j_{\mathrm{end}}\big)
+\quad\text{또는}\quad
+t_j(\tau) = \mathrm{clip}\big(\tau - t^j_0,\; 0,\; T^j_{\mathrm{end}}\big)
+$$
+
+- 메시지가 아직 보이지 않을 때(reset 직후 1 step)와 도착한 뒤에는 예외로 $p_j(k)$를 쓴다.
+- `*_measured`와 함께 쓸 수 없다. 측정 속도는 위치가 필요하기 때문이다.
+- 결과는 [timing_sweep.md](../results/timing_sweep.md) 6절에 있다. 1 s 예측 오차가 2–6배로 커지고, 로봇끼리
+  충돌이 생긴다.
+
 ### 5.3 Conflict 판정
 
 로봇 $i$가 자기 경로 $P$를 시각 $t_0$부터 $\bar v$로 따라간다고 보고, 각 점에 시각 $t_n = t_0 + \sigma_n / \bar v$를
-붙인다. $t_n \le t_0 + T_{\mathrm{hor}}$인 점만 3개 간격으로 골라 쓴다($T_{\mathrm{hor}} = 15\,\mathrm{s}$).
+붙인다. `--timing tracker`에서는 $t_n = t_0 + T_n$이고, $T$는 로봇의 지금 상태(방향, 속도, 각속도)에서 시작한
+tracker rollout이다(§5.7, 최대 $T_{\mathrm{hor}} + W$). `*_measured`에서도 자기 경로에는 $\bar v$를 쓴다.
+$t_n \le t_0 + T_{\mathrm{hor}}$인 점만 3개 간격으로 골라 쓴다($T_{\mathrm{hor}} = 15\,\mathrm{s}$).
 
 속도 추정이 틀릴 수 있으므로 상대의 시각을 $\pm W$($W = 1\,\mathrm{s}$)만큼 어긋나게 해서도 비교한다.
 점 $n$에서 로봇 $j$와 conflict라는 것은 다음을 뜻한다.
@@ -259,7 +305,8 @@ $$
 $$
 
 $\mathrm{conflict}(P, t_0)$는 conflict인 점 가운데 가장 이른 시각 $t_c$와 상대 로봇 $j$를 돌려준다.
-conflict가 없으면 $\varnothing$이다.
+conflict가 없으면 $\varnothing$이다. 같은 시각에 여러 로봇과 conflict이면 `TIE_BREAK`로 고른다.
+기본값 `"order"`는 로봇 번호가 작은 쪽이고, `"distance"`(`--tie_break distance`)는 그 시각에 가장 가까운 쪽이다.
 
 ### 5.4 Bid에서의 conflict
 
@@ -316,6 +363,38 @@ $$
 §2.2의 lidar 충돌 검사($\infty$)는 그대로 남는다. penalty는 충돌하지 않는 후보들 사이의 순위만 바꾼다.
 즉 예측 위치에 가까워지는 후보는 다른 후보도 모두 penalty를 받을 때만 고른다.
 
+### 5.7 Tracker 시각표 (`--timing tracker`)
+
+CL-RRT/DMA-RRT의 closed-loop 예측처럼, 경로를 따라가는 unicycle을 rollout해서 각 점의 시각을 정한다
+([unicycle_tracker.py](../../ma_replan/unicycle_tracker.py)). 이 시각표는 시각을 정하는 데만 쓴다.
+로봇은 여전히 DWA로 움직인다.
+
+- **추종기**: 경로 위 앞보기 점 $\ell = 1.0\,\mathrm{m}$(로봇 반지름)를 향하는 pure pursuit이다.
+  - 곡률을 유지하면서 $|\omega| \le 2\,\mathrm{rad/s}$가 되도록 속도를 낮춘다.
+  - 경로 끝에서 멈출 수 있도록 감속한다($v \le \sqrt{2 a\, s_{\mathrm{remain}}}$).
+  - 앞보기 점이 뒤에 있으면 제자리에서 돈다(DWA에는 후진이 없다).
+- **한계**: DWA와 같다. $v \in [0, 2]\,\mathrm{m/s}$, $|\omega| \le 2\,\mathrm{rad/s}$, 가속도 2.5 m/s², 각가속도
+  4 rad/s², $\Delta t = 0.1\,\mathrm{s}$. 옆방향 속도($|v_y| \le 0.1$)는 무시한다.
+- **진행과 시각**: 매 step 앞보기 거리 안에서 가장 가까운 경로 점까지 진행한 것으로 보고, 그 사이 점들에는 호 길이
+  비율로 시각을 나눠 준다.
+- **대상**: 장애물과 다른 로봇은 보지 않는다. 즉 혼자 달릴 때의 시각이다. 60 s 안에 끝나지 않으면 나머지는
+  $\bar v$로 채운다.
+
+보내는 쪽(§5.1의 $T$):
+
+$$
+T = \big(0,\; \Delta t,\; \dots,\; 8\Delta t,\;\; 9\Delta t + \mathrm{track}(P_{9:},\, \theta_i, v_i, \omega_i)\big)
+$$
+
+- committed 구간(§4의 DWA 예측 9 step)은 DWA의 0.1 s 간격을 그대로 쓴다. 나머지는 게시할 때 로봇의 상태에서
+  시작한 rollout이다. committed가 아니면 경로 전체를 rollout한다.
+
+앞보기 $\ell$은 merit_shared(4대, seed 0)의 공유 경로에서 골랐다.
+- $\ell = 1.0$: rollout이 경로에서 최대 0.77 m 벗어나고, 중심이 기둥에서 0.92 m 이상 떨어진다(경로 자체는 0.97 m).
+- $\ell = 0.7$: 경로의 grid 계단에서 진동한다.
+- $\ell = 1.5$와 $2.0$: 코너를 더 깎아 기둥에 0.52 m, 0.27 m까지 다가간다.
+- DWA의 sub goal 거리($3v + 2$, 최대 8 m)를 쓰면 기둥을 가로질러 코너 점을 너무 일찍 지난다.
+
 ---
 
 ## 6. 전체 알고리즘
@@ -363,6 +442,10 @@ while not (도착 or 충돌 or k ≥ 500):
 | `merit_committed` | 공유 없음(§5 전체와 bid의 $\beta_C$ 항이 빠짐). Dijkstra $\mathcal{G}$를 그대로 씀 |
 | `merit_measured` | §5.2의 $\bar v$ 대신 측정 속도 $v_j = \mathrm{clip}(\lVert p_j(k) - p_j(k-10)\rVert / 1\,\mathrm{s},\, 0,\, 2.0)$. 자기 경로의 시각화(§5.3)에는 여전히 $\bar v$ |
 | `rr_shared` | 토큰을 bid와 무관하게 고정 순서로 넘김(DMA-RRT Sec. 7.2.1의 baseline). replan 여부는 여전히 $b_i > 0$ |
+| `--speed S` | $\bar v = S$ (예측과 자기 경로 시각 모두) |
+| `--timing tracker` | §5.7의 시각표를 메시지에 붙이고, 예측(§5.2)과 자기 경로 시각(§5.3)에 씀 |
+| `--tie_break distance` | 같은 시각의 conflict는 가장 가까운 로봇으로 고름(§5.3) |
+| `--positions none` | 예측에 다른 로봇의 위치를 쓰지 않고 경로 시작 시각부터 흐른 시간으로 예측(§5.2). `*_measured`와 함께 못 씀 |
 
 공유가 없는 변형에서 DWA는 when2replan DWA와 완전히 같다($J' = J$).
 
@@ -397,6 +480,9 @@ while not (도착 or 충돌 or k ≥ 500):
 | $R_{\max}$ | 8 | 최대 repair 횟수 | 설정 |
 | $d_D$ | 2.2 m | DWA penalty 거리($2\bar r$) | 유도 |
 | $\lambda$ | 1000 | DWA penalty 크기 | 설정 |
+| $\ell$ | 1.0 m | tracker 앞보기 거리(로봇 반지름, §5.7) | 설정 |
+| tracker 한계 | 2.0 m/s, 2 rad/s, 2.5 m/s², 4 rad/s² | DWA의 속도/가속 한계 | W2R |
+| 제자리 회전, 도착 | 0.5 s, 0.2 m | 앞보기 점을 향하는 시간, 끝점 허용 거리 | 설정 |
 
 ---
 
@@ -409,7 +495,8 @@ while not (도착 or 충돌 or k ≥ 500):
 | bid | 현재 계획 비용 − tree 최선 비용(추가 계획 없음) | $J^{\mathrm{cur}} - J^{\mathrm{new}}$. TimedDijkstra를 한 번 풀고 문턱 $\varepsilon$ 적용 |
 | token | 최고 bid, 직전 보유자 제외 | 같음(동률은 seed 난수) |
 | commit | 다음 $\Delta t$ 동안 실행할 구간 확정 | DWA의 9 step 예측을 경로 앞에 붙임 |
-| 공유 정보 | 시각이 붙은 실행 계획 | 경로 + 게시 시각. 시각은 받는 쪽이 $\bar v$로 추정 |
+| 공유 정보 | 시각이 붙은 실행 계획 | 경로 + 게시 시각. 시각은 받는 쪽이 $\bar v$로 추정(tracker: 보내는 쪽의 혼자 달릴 때 시각표) |
+| 다른 로봇 위치 | 쓰지 않음(계획을 그대로 실행하므로 계획에서 앎) | 모든 로봇의 실제 위치를 0.1 s마다 읽음(§1.2) |
 | 다른 로봇 회피 | 계획 전체 시각별 검사(horizon 없음). 끝 정지 상태는 영원히 장애물 | 15 s 안에서 $\pm W$ 검사 후 원판 repair, DWA에서 1 s penalty |
 | 안전 보장 | 있음 | 없음(§11) |
 
@@ -423,6 +510,8 @@ while not (도착 or 충돌 or k ≥ 500):
 | Bid, merit token, 메시지 게시 planner | [ma_replan/merit_token.py](../../ma_replan/merit_token.py) |
 | Committed start, DWA 예측 기록 | [ma_replan/committed_start.py](../../ma_replan/committed_start.py) |
 | PlanBoard, 위치 예측, conflict, TimedDijkstra, DWA penalty | [ma_replan/shared_plans.py](../../ma_replan/shared_plans.py) |
+| Tracker 시각표 | [ma_replan/unicycle_tracker.py](../../ma_replan/unicycle_tracker.py) |
+| 시각 가정 비교(seed × 로봇 수) | [experiments/token_sweep.py](../../experiments/token_sweep.py), [docs/results/timing_sweep.md](../results/timing_sweep.md) |
 | 동기화 multi-robot env, 상태 교환 | [ma_replan/multi_robot.py](../../ma_replan/multi_robot.py) |
 | 설정(navigation, DWA, Dijkstra) | [config/run/multi_robot.yaml](../../config/run/multi_robot.yaml) |
 | 시나리오(로봇 0–7) | [config/scenario/sixteen_pillar/multi_robot/](../../config/scenario/sixteen_pillar/multi_robot/) |
@@ -444,9 +533,16 @@ while not (도착 or 충돌 or k ≥ 500):
    - clearance 항이 없고, Fox et al. (1997)의 허용 속도(admissible velocity) 조건도 없다.
 3. **고정 속도 가정 때문에 deadlock이 생길 수 있다.** 멈춘 로봇도 $\bar v$로 움직인다고 예측한다.
    8대 seed 0에서는 이 예측 때문에 DWA penalty가 서로를 막아 deadlock이 생겼고, 3대가 timeout으로 끝났다.
-   `merit_measured`에서는 이 deadlock이 해소된다.
+   `merit_measured`에서는 이 deadlock이 해소된다. 다만 seed 10개로 보면 timeout은 측정 속도와 tracker를 포함한
+   모든 시각 가정에서 생긴다([timing_sweep.md](../results/timing_sweep.md) 3절).
 4. **다른 로봇의 위치를 완전히 안다고 가정한다.** 위치 예측과 conflict 판정은 사거리나 가림 없이 정확한 위치를
-   쓴다(§1.2).
+   0.1 s마다 쓴다(§1.2). 이 위치는 TimedDijkstra의 원판, bid, DWA penalty에 모두 들어간다.
+   - lidar로 알 수 있는 경우는 4대에서 16%, 8대에서 35%뿐이다.
+   - DMA-RRT는 공유한 계획만 쓰므로, 이 가정은 DMA-RRT보다 강하다.
+   - 공유 없는 변형에는 이 정보가 없으므로, 공유 변형과의 차이에는 경로 공유와 위치 정보의 효과가 섞여 있다.
+   - `*_measured`는 같은 로봇의 위치를 1 s 간격으로 두 번 써야 하므로, 이 가정에 가장 많이 기댄다.
+   - `--positions none`으로 이 가정을 빼면 예측 오차가 커지고 로봇끼리 충돌이 생긴다(seed 10개, 4/6/8대에서
+     충돌 로봇 86대, exact에서는 2대). 공유 변형이 충돌을 없앤 데에는 이 위치 정보의 역할이 컸다.
 5. **bid에 잡음이 있다.** $J^{\mathrm{cur}}$는 $p_i$에서 재고, $J^{\mathrm{new}}$는 $\hat p_i$까지의 직선 거리에 그 뒤
    경로 길이를 더해서 잰다. grid 경로 길이에도 잡음이 있다. 현재는 $\varepsilon$으로 이 잡음을 덮고 있다.
 6. **"설정" 상수가 많다.** §8에서 "설정"으로 분류한 상수들($\bar v$, $T_{\mathrm{hor}}$, $d_c$, $W$, $\rho$, $R_{\max}$,

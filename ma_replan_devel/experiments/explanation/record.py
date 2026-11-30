@@ -84,9 +84,9 @@ def install(rec: Recorder) -> None:
                 rec.repairs.append(context)
         return indices, path
 
-    def post(self, robot_id, step, path, times=None):
-        rec.posts.append(dict(robot=robot_id, step=step, path=np.array(path), times=times))
-        return original_post(self, robot_id, step, path, times)
+    def post(self, robot_id, step, path, times=None, start_step=None):
+        rec.posts.append(dict(robot=robot_id, step=step, path=np.array(path), times=times, start_step=start_step))
+        return original_post(self, robot_id, step, path, times, start_step)
 
     def timed_make_plan(self, start_pos, goal_pos, t0=None):
         context = rec._context.get(self._robot_id)

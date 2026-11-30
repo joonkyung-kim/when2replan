@@ -101,7 +101,9 @@ class PostingPlanner(CommittedStartPlanner):
             shared_path = np.array(path[0])
             committed_steps = self._latency_steps if self.num_committed > num_committed else 0
             times = shared.shared_times(self._planner._env, shared_path, committed_steps)  # None with TIMING = "speed"
-            self._board.post(self._robot_id, self._clock[0], shared_path, times)
+            # a committed path starts with the position at the request, committed_steps before now
+            self._board.post(self._robot_id, self._clock[0], shared_path, times,
+                             start_step=self._clock[0] - committed_steps)
         return indices, path
 
 

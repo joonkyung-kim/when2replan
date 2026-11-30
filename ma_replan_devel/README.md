@@ -18,7 +18,7 @@ when2replan 본체는 상위 repo에 두고 그대로 사용합니다. `navigati
 | 0 | when2replan의 방법들을 로봇 N대에 그대로 쓰면? (baseline) | `experiments/multi_robot_baseline.py` | `outputs/multi_robot_baseline/` |
 | 1 | 새 경로를 현재 위치가 아니라, 경로가 도착할 시점의 예측 위치에서 계획하면? (DMA-RRT의 committed start) | `ma_replan/committed_start.py`, `experiments/committed_start.py` | `outputs/committed_start/` |
 | 2 | 누가 재계획할지 토큰으로 정하면? (merit / round-robin) | `ma_replan/merit_token.py`, `experiments/token_replan.py` | `outputs/token_replan/` |
-| 3 | 재계획한 경로를 시간 정보와 함께 공유하면? (shared / measured) | `ma_replan/shared_plans.py`, `experiments/token_replan.py` | `outputs/token_replan/` |
+| 3 | 재계획한 경로를 시간 정보와 함께 공유하면? (shared / measured / tracker 시각표) | `ma_replan/shared_plans.py`, `ma_replan/unicycle_tracker.py`, `experiments/token_replan.py`, `experiments/token_sweep.py` | `outputs/token_replan/`, `docs/results/timing_sweep.md` |
 | 4 | Dijkstra 경로를 RRT처럼 sparse waypoint로 바꿔도 될까? | `ma_replan/sparse_path.py`, `experiments/sparsify_path.py`, `experiments/sparse_tracking.py` | `outputs/sparse_path/` |
 | ref | DMA-RRT 논문 자체의 재현 (steps 0-11) | `dma_rrt/`, `experiments/dma_rrt_study/` | `outputs/dma_rrt_study/` |
 
@@ -40,6 +40,7 @@ ma_replan_devel/
 │   ├── committed_start.py          LocalPlannerRecorder (DWA 예측 기록), CommittedStartPlanner
 │   ├── merit_token.py              MeritToken (merit / round robin), compute_bid (eq. 5), PostingPlanner
 │   ├── shared_plans.py             PlanBoard, SpeedTracker, TimedDijkstra, patch_dwa
+│   ├── unicycle_tracker.py         공유 경로의 시각표 (unicycle pure pursuit rollout, --timing tracker)
 │   ├── sparse_path.py              line_of_sight / RDP / resample / to_tree, SparseGlobalPlanner
 │   ├── video.py                    side_by_side, grid_video (ffmpeg)
 │   └── pygame_visualizer.py        when2replan 시각화 도구 사본 (다중 로봇 렌더링 포함)
@@ -47,9 +48,11 @@ ma_replan_devel/
 │   ├── multi_robot_baseline.py     (Hydra) 로봇마다 when2replan 방법: rl / time / stuck / distance / random / no
 │   ├── committed_start.py          단일 로봇: current와 committed 비교 (여러 seed 병렬 실행)
 │   ├── token_replan.py             다중 로봇: time_* / merit_* / rr_* 변형
+│   ├── token_sweep.py              공유 경로의 시각 가정 비교 (seed × 로봇 수 × 1.6 / 2.0 / 측정 속도 / tracker)
+│   ├── measure/                    lidar에 실제로 보인 비율 (visibility.py), 부분별 CPU 시간 (profile_variants.py)
 │   ├── sparsify_path.py            sparse 경로 분석 그림
 │   ├── sparse_tracking.py          촘촘한 경로와 sparse 경로 추종 비교 영상
-│   ├── explanation/                설명 영상 3개 (record*.py: 내부 정보 기록, make_*video.py: 렌더링)
+│   ├── explanation/                설명 영상 (record*.py: 내부 정보 기록, make_*video.py: 렌더링)
 │   └── dma_rrt_study/              DMA-RRT 재현용 demo_* / compare_*
 ├── dma_rrt/                        DMA-RRT 재구현 패키지 (CL-RRT, Team, AsyncTeam, Cooperative, ...)
 ├── maps/dma_rrt/                   논문 Fig. 4, 7의 맵 (open_40, hallway, four_agents)
@@ -65,6 +68,8 @@ ma_replan_devel/
 ├── docs/
 │   ├── dma_rrt_study_notes.md      DMA-RRT 구현 노트 전체 (steps 0-11, 논문과의 차이, 결과표). 명령은 새 구조로 수정함
 │   ├── dma_rrt_overview.md         DMA-RRT 개요와 진행표
+│   ├── method/method.md            merit_shared 방법 정리 (수식, 상수, 가정과 한계)
+│   ├── results/timing_sweep.md     공유 경로의 시각 가정 비교 결과 (seed 10개, 4/6/8대)
 │   └── paper/                      DMA-RRT 논문 PDF (git에는 올리지 않음)
 ├── video/explanation/             설명 영상(committed vs shared, 빨간 원, DWA)과 단계별 설명 README
 └── outputs/                        모든 결과 (아래 4절)
@@ -122,18 +127,19 @@ Python으로 직접 실행하려면 `ma_replan_devel/`에서 `python -m experime
 outputs/
 ├── multi_robot_baseline/<N>robot/<seed>/<method>/{csv, pkl, video}/
 ├── committed_start/{results.yaml, videos/, comparison/, replay/}
-├── token_replan/<N>robot[_speed<S>]/
+├── token_replan/<N>robot[_speed<S>][_tie<rule>][_timing<T>]/
 │   ├── results/<variant>_seed<k>.yaml   로봇별 outcome/time/replans/travel/min_dist, 사이클별 holder/bid, 예측 오차
 │   ├── videos/<variant>_seed<k>.mp4     robot 0 시점, 다른 로봇과 그 경로도 표시
 │   ├── token/<variant>_seed<k>_token.png 토큰 보유자, bid, 재계획 타임라인 (shared 변형만)
 │   ├── grid/                            변형 3-4개를 나란히 놓은 영상
 │   └── replay/                          시각화 도구용 pkl (git 제외)
+├── token_replan/sweep/<N>robot_<조건>/results/, summary.yaml   experiments/token_sweep.py
 ├── sparse_path/{figures, videos, replay}/
 ├── dma_rrt_study/<step folder>/
 └── hydra/                               Hydra 실행 로그 (git 제외)
 ```
 
-## 5. 현재 결과 요약 (16 pillar 맵, seed 0 또는 2, 실행 1-2회)
+## 5. 현재 결과 요약 (16 pillar 맵)
 
 **Baseline** (`multi_robot_baseline/4robot`, seed 0). when2replan의 방법을 그대로 쓰면 모든 방법에서 4대 중
 2대가 중앙에서 충돌합니다. `no_replan`은 2대 충돌, 2대 timeout입니다.
@@ -144,7 +150,7 @@ outputs/
 | time_based_replan | 2/4 | 2 | 87 | 1.57 |
 | distance / stuck / random | 2/4 | 2 | 73 / 51 / 61 | 1.62-1.66 |
 
-**Token과 계획 공유** (`token_replan`)
+**Token과 계획 공유** (`token_replan`, seed 0 또는 2, 실행 1-2회)
 
 | 로봇 수 | time_current | 토큰만 (merit/rr, current/committed) | 토큰 + 공유 (`*_shared`) | 토큰 + 공유 + 속도 측정 (`*_measured`) |
 |---|---|---|---|---|
@@ -155,6 +161,49 @@ outputs/
 
 - 계획을 공유하면 충돌이 사라지고, 재계획 횟수가 time based의 약 1/7로 줄어듭니다.
 - merit과 round-robin 사이에는 아직 뚜렷한 차이가 없습니다.
+- **주의: 공유 변형은 다른 로봇의 정확한 위치를 0.1 s마다 씁니다.** 거리, 가려짐과 상관없이 모든 로봇의 위치를
+  `RobotStateExchanger`에서 직접 읽습니다(`shared_plans.seen_robots`). 공유 없는 변형은 lidar에 보이는 점만 씁니다.
+  그래서 위 표의 차이에는 경로 공유의 효과와 이 위치 정보의 효과가 섞여 있습니다.
+  lidar에 실제로 보인 경우는 4대에서 16%, 8대에서 35%뿐입니다([docs/results/timing_sweep.md](docs/results/timing_sweep.md) 5절).
+
+**공유 경로의 시각 가정** (`token_sweep`, seed 0-9, 실행 240회). 다른 로봇의 미래 위치를 공유 경로 위에서 어떤
+속도나 시각으로 예측할지 비교했습니다. 네 조건 모두 위의 정확한 위치를 씁니다.
+자세한 표와 해석은 [docs/results/timing_sweep.md](docs/results/timing_sweep.md)에 있습니다.
+
+| 도착 로봇 (seed 10개 합) | 1.6 m/s | 2.0 m/s | 측정 속도 | tracker |
+|---|---|---|---|---|
+| merit, 4대 | 40/40 | 40/40 | 40/40 | 40/40 |
+| merit, 6대 | 59/60 | 59/60 | 59/60 | 60/60 |
+| merit, 8대 | 64/80 | 74/80 | **79/80** | 69/80 (로봇 충돌 1건) |
+| rr, 4대 | 39/40 | 40/40 | 40/40 | 39/40 |
+| rr, 6대 | 57/60 | 57/60 | 59/60 | 53/60 |
+| rr, 8대 | 73/80 | 67/80 | 76/80 | 63/80 |
+
+| 1 s 예측 오차 [m] | 1.6 m/s | 2.0 m/s | 측정 속도 | tracker |
+|---|---|---|---|---|
+| merit, 4대 | 0.59 | 0.47 | 0.47 | **0.41** |
+| merit, 8대 | 0.82 | 0.80 | **0.46** | 0.71 |
+| rr, 4대 | 0.52 | **0.33** | 0.41 | 0.38 |
+| rr, 8대 | 0.66 | 0.82 | **0.41** | 0.74 |
+
+- 4대에서는 tracker(merit)나 2.0 m/s(rr)의 예측이 가장 정확합니다. 6–8대에서는 측정 속도가 가장 정확합니다.
+  멈추거나 양보하는 로봇을 측정 속도만 반영하기 때문입니다.
+- 도착 수의 차이는 대부분 seed 10개로 구분되지 않습니다. 가장 큰 차이는 8대 merit 측정 속도이고, 1.6 m/s와
+  tracker보다 5개 seed에서 많고 적은 seed는 없습니다(부호 검정 p = 0.06).
+- 측정 속도는 같은 로봇의 위치를 1 s 간격으로 두 번 알아야 하므로, 정확한 위치 가정에 가장 많이 기댑니다.
+
+**위치 없이 예측** (`token_sweep --positions none`, seed 0-9, 실행 180회). DMA-RRT처럼 경로와 시작 시각만으로
+예측하고, 위치는 쓰지 않습니다. 자세한 내용은 [docs/results/timing_sweep.md](docs/results/timing_sweep.md) 6절에 있습니다.
+
+| 4/6/8대, merit + rr 합 | 1.6 m/s | 2.0 m/s | tracker |
+|---|---|---|---|
+| 충돌 로봇, exact → none | 1 → 37 | 0 → 33 | 2 → 18 |
+| 8대 merit 1 s 오차 [m], exact → none | 0.82 → 2.11 | 0.80 → 4.53 | 0.71 → 3.21 |
+
+- 위치를 빼면 예측 오차가 2–6배로 커지고, 로봇끼리 충돌합니다. 대부분 첫 중앙 교차(8–10 s)에서 같은 두 로봇이
+  seed와 상관없이 부딪힙니다.
+- 공유 변형이 충돌을 없앤 데에는 정확한 위치의 역할이 컸습니다. 위치 없이는 tracker의 오차가 4–6대에서 가장
+  작고 충돌 합도 가장 적지만(18대 vs 33–37대), 0은 아닙니다.
 
 **Committed start** (단일 로봇, 이동 장애물 10개). 새 경로로 바꿀 때 로봇과 새 경로 사이의 거리가
 약 0.2 m에서 0.12 m로 줄어듭니다. seed 4개로 짧게 확인한 값이고, 30 seed 결과는
@@ -186,9 +235,16 @@ round_robin 대비 merit의 개선은 논문이 +21%, 우리 트리가 +16%입�
 - **env를 직접 고치지 않습니다.** 모든 아이디어는 `env._global_planner` / `env._local_planner`를 감싸거나
   `simulator.step`, `dwa._eval_trajectory`를 패치하는 방식으로 적용합니다.
   `navigation_stack_py`의 내부 이름이 바뀌면 함께 고쳐야 합니다.
+- **공유 변형은 모든 로봇의 실제 위치를 0.1 s마다 읽습니다.** 통신으로 설계한 것이 아니라, 시뮬레이터끼리 시각을
+  맞추는 `RobotStateExchanger`의 값을 그대로 쓰는 것입니다. 그래서 지연, 잡음, 통신 범위, 가려짐이 없습니다.
+  경로 메시지에 들어 있는 보낸 시각과 그때의 위치는 예측에 쓰지 않습니다.
 - **남은 일:**
-  - seed를 늘려 통계를 냅니다(현재는 seed 1-2개).
+  - 위치 정보의 중간 단계(`visible`, lidar에 보이는 로봇만 실제 위치 사용)를 만듭니다. 위치 없는 조건(`none`)은
+    돌렸습니다(timing_sweep.md 6절).
+  - 위치 없이(`none`) 충돌을 막으려면 로봇이 시각표를 따라야 합니다. DWA가 시각표의 점을 목표로 삼는 방법을 시험합니다.
+  - 공유 없는 변형(`time_current`, `merit_committed`, `rr_committed`)을 `token_sweep`과 같은 seed 10개로 돌립니다
+    (현재는 seed 0만).
   - 30 seed로 committed_start 결과를 다시 만듭니다.
-  - 8대, 고정 속도로 공유할 때 생기는 timeout: seed 0에서는 멈춘 로봇을 1.6 m/s로 움직인다고 예측해서 로봇 0, 3, 6이
-    서로의 DWA penalty에 막혀 멈춘 것이 원인입니다(`video/explanation/dwa_explained.mp4` ⑦). 다른 seed는 확인하지 않았습니다.
+  - 6–8대 timeout(서로 막힘, 맴돎, DWA가 기둥 모서리에서 갇힘)은 seed와 시각 가정에 상관없이 생깁니다.
+    seed 0에서 확인한 종류는 [docs/results/timing_sweep.md](docs/results/timing_sweep.md) 3절에 있습니다.
   - RL(DQN)이 재계획 여부를 정하는 방식과 토큰, 공유 계획을 결합합니다.

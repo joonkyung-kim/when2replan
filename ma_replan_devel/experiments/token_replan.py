@@ -23,7 +23,10 @@
     --timing tracker: the times along the shared paths and the own paths come from a rollout of a unicycle
     tracker (ma_replan/unicycle_tracker.py) instead of SPEED
 
-    Outputs: outputs/token_replan/<N>robot[_speed<S>][_tie<rule>][_timing<T>]/{results,videos,token,grid,replay}/
+    --positions none: the predictions along the shared paths start at the start time of the path (sent with it), not
+    at the exact position of the robot read every step, as in DMA-RRT (shared_plans.POSITIONS). Not with *_measured
+
+    Outputs: outputs/token_replan/<N>robot[_speed<S>][_tie<rule>][_timing<T>][_positions<P>]/{results,videos,token,grid,replay}/
 
     Run from ma_replan_devel (or scripts/run_token_replan.sh):
     python3 -m experiments.token_replan
@@ -114,12 +117,17 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
 
 def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, video: bool = True,
                 speed: Optional[float] = None, tie_break: Optional[str] = None,
-                timing: Optional[str] = None) -> Optional[str]:
+                timing: Optional[str] = None, positions: Optional[str] = None) -> Optional[str]:
     """
     :param speed: assumed speed along the shared paths instead of shared.SPEED, for this robot's own path too
     :param tie_break: shared.TIE_BREAK instead of the default
     :param timing: shared.TIMING instead of the default ("tracker": times from ma_replan/unicycle_tracker.py)
+    :param positions: shared.POSITIONS instead of the default ("none": the predictions do not use the positions)
     """
+    if positions is not None:
+        if positions == "none" and variant.endswith("_measured"):
+            raise ValueError("a measured speed needs the positions, not with positions none")
+        shared.POSITIONS = positions
     if timing is not None:
         shared.TIMING = timing
     if speed is not None:
@@ -297,6 +305,8 @@ def main() -> None:
                         help=f"conflicts at the same time in TimedDijkstra, default {shared.TIE_BREAK}")
     parser.add_argument("--timing", type=str, default=None, choices=("speed", "tracker"),
                         help=f"times along the shared and own paths, default {shared.TIMING}")
+    parser.add_argument("--positions", type=str, default=None, choices=("exact", "none"),
+                        help=f"where the predictions along the shared paths start, default {shared.POSITIONS}")
     args = parser.parse_args()
     if args.out_dir is None:
         args.out_dir = os.path.join(OUTPUT_DIR, "token_replan", f"{args.robots}robot")
@@ -306,13 +316,15 @@ def main() -> None:
             args.out_dir += f"_tie{args.tie_break}"
         if args.timing is not None and args.timing != "speed":
             args.out_dir += f"_timing{args.timing}"
+        if args.positions is not None and args.positions != "exact":
+            args.out_dir += f"_positions{args.positions}"
 
     # one process per variant: the robots of a run share threads and the numpy global random state
     with multiprocessing.get_context("spawn").Pool(len(args.variants)) as pool:
         videos = pool.starmap(
             run_variant,
-            [(v, args.seed, args.out_dir, args.robots, not args.no_video, args.speed, args.tie_break, args.timing)
-             for v in args.variants],
+            [(v, args.seed, args.out_dir, args.robots, not args.no_video, args.speed, args.tie_break, args.timing,
+              args.positions) for v in args.variants],
         )
     if not args.no_video and len(videos) in (3, 4):
         save_path = output_file(args.out_dir, "grid", f"grid_{'_'.join(args.variants)}_seed{args.seed}.mp4"

@@ -52,6 +52,11 @@ CONFLICT_PENALTY = 50.0  # [m] cost of a path in conflict with a shared plan, us
 TIE_BREAK = "order"
 # times along the paths: "speed": at SPEED (or the measured speed), "tracker": from the rollout of a unicycle tracker
 TIMING = "speed"
+# where a prediction along another robot's shared path starts:
+# "exact": at the point nearest to where the robot is now (its exact position, read every step from the simulator)
+# "none":  at the time the path started (sent with the message), without the position, as in DMA-RRT: the robot is
+#          where the times of its path put it, elapsed time after the start. Not with measured speeds
+POSITIONS = "exact"
 
 
 def arc_length(path: np.ndarray) -> np.ndarray:
@@ -65,26 +70,33 @@ class PlanBoard:
 
     def __init__(self, num_robots: int, dt: float) -> None:
         self.dt = dt
-        # robot -> (step, path, arc length, times from path[0] or None)
-        self.posts: Dict[int, List[Tuple[int, np.ndarray, np.ndarray, Optional[np.ndarray]]]] = {
+        # robot -> (step, path, arc length, times from path[0] or None, step of path[0])
+        self.posts: Dict[int, List[Tuple[int, np.ndarray, np.ndarray, Optional[np.ndarray], int]]] = {
             r: [] for r in range(num_robots)}
         self.done_step: Dict[int, int] = {}
         self.num_messages = 0
         self.num_floats = 0  # size of the messages: start time + path points
 
-    def post(self, robot_id: int, step: int, path: np.ndarray, times: Optional[np.ndarray] = None) -> None:
+    def post(self, robot_id: int, step: int, path: np.ndarray, times: Optional[np.ndarray] = None,
+             start_step: Optional[int] = None) -> None:
         """
         :param step: simulator step of the sender, the start time is step * dt
         :param times: time [s] at each point of the path from path[0], with TIMING = "tracker"
+        :param start_step: step at which the sender is at path[0], step if None (a committed path starts with the
+                           position at the request, before the steps on the old path), used with POSITIONS = "none"
         """
-        self.posts[robot_id].append((step, path, arc_length(path), times))
+        start_step = step if start_step is None else start_step
+        self.posts[robot_id].append((step, path, arc_length(path), times, start_step))
         self.num_messages += 1
         self.num_floats += 1 + path.size + (0 if times is None else times.size)
 
     def visible(self, robot_id: int, step: int):
-        for post_step, path, cum, times in reversed(self.posts[robot_id]):
+        """
+        The latest message sent before this step: path, arc length, times, step of path[0]
+        """
+        for post_step, path, cum, times, start_step in reversed(self.posts[robot_id]):
             if post_step < step:
-                return path, cum, times
+                return path, cum, times, start_step
         return None
 
     def predict(
@@ -92,6 +104,7 @@ class PlanBoard:
     ) -> np.ndarray:
         """
         Where robot_id is at the given times, as known at this step
+        :param seen_pos: where the robot is now, not used with POSITIONS = "none" while it has a message and is not done
         :param speed: speed along the path, SPEED if None, not used for a path with times
         :return: positions size: (len(times), 2)
         """
@@ -99,8 +112,18 @@ class PlanBoard:
         times = np.atleast_1d(times)
         post = self.visible(robot_id, step)
         if post is None or self.done_step.get(robot_id, np.inf) < step:
+            # no message yet (only the step of the reset), or done: the robot stays where it is (with "none", as if a
+            # robot sent where it stopped once, when it is done)
             return np.repeat(np.asarray(seen_pos, dtype=float)[np.newaxis], len(times), axis=0)
-        path, cum, path_times = post
+        path, cum, path_times, start_step = post
+        if POSITIONS == "none":
+            # along the path from its start, by the time since then
+            elapsed = times - start_step * self.dt
+            if path_times is not None:
+                t = np.clip(elapsed, 0.0, path_times[-1])
+                return np.stack((np.interp(t, path_times, path[:, 0]), np.interp(t, path_times, path[:, 1])), axis=1)
+            s = np.clip(speed * elapsed, 0.0, cum[-1])
+            return np.stack((np.interp(s, cum, path[:, 0]), np.interp(s, cum, path[:, 1])), axis=1)
         nearest = int(np.argmin(np.linalg.norm(path - seen_pos, axis=1)))
         if path_times is not None:
             # the time along the path of the nearest point is now
