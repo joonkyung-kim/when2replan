@@ -25,6 +25,8 @@
 
     --positions none: the predictions along the shared paths start at the start time of the path (sent with it), not
     at the exact position of the robot read every step, as in DMA-RRT (shared_plans.POSITIONS). Not with *_measured
+    --positions visible: from the exact position only while the lidar sees the robot, out of sight from where and
+    when it was last seen (or from the start of a newer path). Not with *_measured
 
     Outputs: outputs/token_replan/<N>robot[_speed<S>][_tie<rule>][_timing<T>][_positions<P>]/{results,videos,token,grid,replay}/
 
@@ -125,8 +127,8 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
     :param positions: shared.POSITIONS instead of the default ("none": the predictions do not use the positions)
     """
     if positions is not None:
-        if positions == "none" and variant.endswith("_measured"):
-            raise ValueError("a measured speed needs the positions, not with positions none")
+        if positions != "exact" and variant.endswith("_measured"):
+            raise ValueError(f"a measured speed needs the exact positions, not with positions {positions}")
         shared.POSITIONS = positions
     if timing is not None:
         shared.TIMING = timing
@@ -305,7 +307,7 @@ def main() -> None:
                         help=f"conflicts at the same time in TimedDijkstra, default {shared.TIE_BREAK}")
     parser.add_argument("--timing", type=str, default=None, choices=("speed", "tracker"),
                         help=f"times along the shared and own paths, default {shared.TIMING}")
-    parser.add_argument("--positions", type=str, default=None, choices=("exact", "none"),
+    parser.add_argument("--positions", type=str, default=None, choices=("exact", "none", "visible"),
                         help=f"where the predictions along the shared paths start, default {shared.POSITIONS}")
     args = parser.parse_args()
     if args.out_dir is None:

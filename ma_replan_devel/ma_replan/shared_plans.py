@@ -56,7 +56,11 @@ TIMING = "speed"
 # "exact": at the point nearest to where the robot is now (its exact position, read every step from the simulator)
 # "none":  at the time the path started (sent with the message), without the position, as in DMA-RRT: the robot is
 #          where the times of its path put it, elapsed time after the start. Not with measured speeds
+# "visible": each robot updates where another robot is only while its lidar sees it (a scan point within
+#          VISIBLE_DIST of that robot), and knows which robot it is. Out of sight, the prediction goes on from where
+#          and when it last saw it, or from the start of the path if that path was sent after. Not with measured speeds
 POSITIONS = "exact"
+VISIBLE_DIST = ROBOT_RADIUS + 0.3  # [m] a scan point this close to another robot's center: the robot is seen
 
 
 def arc_length(path: np.ndarray) -> np.ndarray:
@@ -104,7 +108,8 @@ class PlanBoard:
     ) -> np.ndarray:
         """
         Where robot_id is at the given times, as known at this step
-        :param seen_pos: where the robot is now, not used with POSITIONS = "none" while it has a message and is not done
+        :param seen_pos: where the robot is now, not used with POSITIONS = "none" while it has a message and is not done.
+                         With POSITIONS = "visible" a Sighting: where and when the robot was last seen
         :param speed: speed along the path, SPEED if None, not used for a path with times
         :return: positions size: (len(times), 2)
         """
@@ -112,11 +117,13 @@ class PlanBoard:
         times = np.atleast_1d(times)
         post = self.visible(robot_id, step)
         if post is None or self.done_step.get(robot_id, np.inf) < step:
-            # no message yet (only the step of the reset), or done: the robot stays where it is (with "none", as if a
-            # robot sent where it stopped once, when it is done)
-            return np.repeat(np.asarray(seen_pos, dtype=float)[np.newaxis], len(times), axis=0)
+            # no message yet (only the step of the reset), or done: the robot stays where it is (with "none" and
+            # "visible", as if a robot sent where it stopped once, when it is done)
+            now = getattr(seen_pos, "truth", seen_pos)
+            return np.repeat(np.asarray(now, dtype=float)[np.newaxis], len(times), axis=0)
         path, cum, path_times, start_step = post
-        if POSITIONS == "none":
+        anchor_step = getattr(seen_pos, "step", step)  # the step the position is from: now, or the last sighting
+        if POSITIONS == "none" or anchor_step < start_step:
             # along the path from its start, by the time since then
             elapsed = times - start_step * self.dt
             if path_times is not None:
@@ -124,21 +131,68 @@ class PlanBoard:
                 return np.stack((np.interp(t, path_times, path[:, 0]), np.interp(t, path_times, path[:, 1])), axis=1)
             s = np.clip(speed * elapsed, 0.0, cum[-1])
             return np.stack((np.interp(s, cum, path[:, 0]), np.interp(s, cum, path[:, 1])), axis=1)
-        nearest = int(np.argmin(np.linalg.norm(path - seen_pos, axis=1)))
+        nearest = int(np.argmin(np.linalg.norm(path - np.asarray(seen_pos, dtype=float), axis=1)))
         if path_times is not None:
-            # the time along the path of the nearest point is now
-            t = np.clip(path_times[nearest] + times - step * self.dt, path_times[nearest], path_times[-1])
+            # the time along the path of the nearest point is the time of the position (now with "exact")
+            t = np.clip(path_times[nearest] + times - anchor_step * self.dt, path_times[nearest], path_times[-1])
             return np.stack((np.interp(t, path_times, path[:, 0]), np.interp(t, path_times, path[:, 1])), axis=1)
-        s = np.clip(cum[nearest] + speed * (times - step * self.dt), cum[nearest], cum[-1])
+        s = np.clip(cum[nearest] + speed * (times - anchor_step * self.dt), cum[nearest], cum[-1])
         return np.stack((np.interp(s, cum, path[:, 0]), np.interp(s, cum, path[:, 1])), axis=1)
 
 
 def seen_robots(env, robot_id: int, num_robots: int) -> Dict[int, np.ndarray]:
     """
-    Positions of the other robots at this step, as the robot's lidar sees them
+    Exact positions of all the other robots at this step (from the simulator, whether the lidar sees them or not)
     """
     others = [r for r in range(num_robots) if r != robot_id]
     return {r: np.asarray(o.pos, dtype=float) for r, o in zip(others, env._simulator._other_robots)}
+
+
+class Sighting(np.ndarray):
+    """
+    Where an observer last saw another robot (the array, x y), the step it saw it at (-1: never), and where the robot
+    really is now (truth, only for a robot that is done or before the first message)
+    """
+
+    def __new__(cls, pos, step: int, truth):
+        obj = np.asarray(pos, dtype=float).view(cls)
+        obj.step = step
+        obj.truth = np.asarray(truth, dtype=float)
+        return obj
+
+    def __array_finalize__(self, obj):
+        if obj is not None:
+            self.step = getattr(obj, "step", None)
+            self.truth = getattr(obj, "truth", None)
+
+
+def update_sightings(env, robot_id: int, num_robots: int, step: int) -> None:
+    """
+    POSITIONS = "visible": remember where the robot of env sees the others now, after a simulator step
+    """
+    sightings = env.__dict__.setdefault("_shared_sightings", {})
+    scan = env._simulator.get_observation().scan_points.get_points()
+    if len(scan) == 0:
+        return
+    for other_id, pos in seen_robots(env, robot_id, num_robots).items():
+        if np.min(np.linalg.norm(scan - pos, axis=1)) < VISIBLE_DIST:
+            sightings[other_id] = (pos, step)
+
+
+def known_robots(env, robot_id: int, num_robots: int) -> Dict[int, np.ndarray]:
+    """
+    The positions the predictions start from: seen_robots with POSITIONS = "exact" (and "none", which does not use
+    them), with "visible" a Sighting for each other robot
+    """
+    seen = seen_robots(env, robot_id, num_robots)
+    if POSITIONS != "visible":
+        return seen
+    sightings = env.__dict__.get("_shared_sightings", {})
+    out = {}
+    for other_id, truth in seen.items():
+        pos, step = sightings.get(other_id, (truth, -1))
+        out[other_id] = Sighting(pos, step, truth)
+    return out
 
 
 class SpeedTracker:
@@ -174,14 +228,17 @@ class SpeedTracker:
         After each simulator step: check the predictions due now, and predict ahead from what is seen now
         """
         step = self._clock[0]
-        seen = seen_robots(self._env, self._robot_id, self._num_robots)
+        if POSITIONS == "visible":
+            update_sightings(self._env, self._robot_id, self._num_robots, step)
+        seen = seen_robots(self._env, self._robot_id, self._num_robots)  # the truth, for the errors
+        known = known_robots(self._env, self._robot_id, self._num_robots)
         self._history.append((step, seen))
         for horizon, pending in self._pending.items():
             while pending and pending[0][0] <= step:
                 _, other_id, predicted = pending.popleft()
                 if other_id in seen:
                     self.errors[horizon].append(float(np.linalg.norm(seen[other_id] - predicted)))
-        for other_id, pos in seen.items():
+        for other_id, pos in known.items():
             if self._board.done_step.get(other_id, np.inf) < step:
                 continue  # a robot that is done stays where it is
             for horizon, pending in self._pending.items():
@@ -305,7 +362,7 @@ class TimedDijkstra:
         if step == 0:  # the first plans at the reset are made at the same time, without messages
             return self._planner.make_plan(start_pos, goal_pos)
         t0 = step * self._board.dt if t0 is None else t0
-        seen = seen_robots(self._env, self._robot_id, self._num_robots)
+        seen = known_robots(self._env, self._robot_id, self._num_robots)
         speeds = self.tracker.speeds(seen) if self.tracker is not None else None
         start, goal = np.asarray(start_pos, dtype=float), np.asarray(goal_pos, dtype=float)
         keep_out = DISC_RADIUS + ROBOT_RADIUS + 0.2  # discs this close to the start or the goal would block them
@@ -349,7 +406,7 @@ def patch_dwa(dwa, robot_id: int, num_robots: int, board: PlanBoard, env, clock:
     def predictions():
         step = clock[0]
         if cache.get("step") != step:
-            seen = seen_robots(env, robot_id, num_robots)
+            seen = known_robots(env, robot_id, num_robots)
             times = step * dt + dt * np.arange(1, dwa.PREDICTION_STEP + 1)
             cache["step"] = step
             speeds = tracker.speeds(seen) if tracker is not None else {}

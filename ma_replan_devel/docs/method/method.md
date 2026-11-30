@@ -47,7 +47,9 @@ when2replan의 단일 로봇 내비게이션 스택(Dijkstra + DWA)은 그대로
   - 2단계의 상태 교환(`RobotStateExchanger`)이 넣어 준 값을 매 step(0.1 s) 그대로 읽는다(`shared_plans.seen_robots`).
     통신을 모델링한 것이 아니므로 지연, 잡음, 통신 범위, 가림이 없다.
   - 이 값은 §5의 공유 변형만 쓴다. 공유 없는 변형(§7)은 다른 로봇을 $\mathcal{M}_i(k)$의 lidar 점으로만 본다.
-  - `--positions none`이면 공유 변형도 예측에 이 값을 쓰지 않는다(§5.2).
+  - 위치 공유 X(`--positions none`)이면 공유 변형도 예측에 이 값을 쓰지 않는다(§5.2). 기본값은 위치 공유 O
+    (`--positions exact`)다.
+  - 보일 때만(`--positions visible`)이면 자기 lidar에 보이는 로봇의 값만 쓴다(§5.2).
   - lidar에 실제로 보인 경우는 4대에서 16%, 8대에서 35%다([timing_sweep.md](../results/timing_sweep.md) 5절).
 
 ### 1.3 충돌과 종료
@@ -274,7 +276,7 @@ $$
 
 여기서 $P^j(\cdot)$는 시각 $T^j$에 대한 선형 보간이다.
 
-**`--positions none`** (`shared_plans.POSITIONS`, 기본값 `"exact"`)이면 $p_j(k)$를 쓰지 않는다. DMA-RRT처럼
+**위치 공유 X** (`--positions none`, `shared_plans.POSITIONS`, 기본값은 위치 공유 O `"exact"`)이면 $p_j(k)$를 쓰지 않는다. DMA-RRT처럼
 메시지만으로 예측한다. 경로 첫 점의 시각 $t^j_0$(committed 경로이면 $k^{\mathrm{post}} - 9$ step)부터 흐른 시간만큼
 경로를 따라 이동했다고 본다.
 
@@ -288,6 +290,14 @@ $$
 - `*_measured`와 함께 쓸 수 없다. 측정 속도는 위치가 필요하기 때문이다.
 - 결과는 [timing_sweep.md](../results/timing_sweep.md) 6절에 있다. 1 s 예측 오차가 2–6배로 커지고, 로봇끼리
   충돌이 생긴다.
+
+**보일 때만** (`--positions visible`)이면 로봇 $i$는 자기 lidar에 보이는 로봇의 위치만 안다. 로봇 $j$의 중심에서
+$r + 0.3 = 1.3\,\mathrm{m}$ 안에 scan 점이 있으면 보이는 것으로 보고, 그때의 $(p_j(k), k)$를 기록한다.
+예측의 기준점은 마지막으로 본 $(p_j(k_s), k_s)$이다. 위 식에서 $p_j(k)$를 $p_j(k_s)$로, $t_k$를 $t_{k_s}$로 바꾼다.
+- 지금 보이면 $k_s = k$라서 위치 공유 O와 같다.
+- $k_s < k^j_0$(본 뒤에 $j$가 새 경로를 보냄)이거나 한 번도 못 봤으면 위치 공유 X의 식을 쓴다.
+- 보이면 정확한 위치를 쓰고, 어느 로봇인지 안다고 가정한다. `*_measured`와 함께 쓸 수 없다.
+- 결과는 [timing_sweep.md](../results/timing_sweep.md) 7절에 있다. 충돌이 위치 공유 O 수준으로 거의 사라진다.
 
 ### 5.3 Conflict 판정
 
@@ -445,7 +455,8 @@ while not (도착 or 충돌 or k ≥ 500):
 | `--speed S` | $\bar v = S$ (예측과 자기 경로 시각 모두) |
 | `--timing tracker` | §5.7의 시각표를 메시지에 붙이고, 예측(§5.2)과 자기 경로 시각(§5.3)에 씀 |
 | `--tie_break distance` | 같은 시각의 conflict는 가장 가까운 로봇으로 고름(§5.3) |
-| `--positions none` | 예측에 다른 로봇의 위치를 쓰지 않고 경로 시작 시각부터 흐른 시간으로 예측(§5.2). `*_measured`와 함께 못 씀 |
+| `--positions none` (위치 공유 X) | 예측에 다른 로봇의 위치를 쓰지 않고 경로 시작 시각부터 흐른 시간으로 예측(§5.2). `*_measured`와 함께 못 씀 |
+| `--positions visible` (보일 때만) | 자기 lidar에 보이는 로봇만 위치를 업데이트하고, 안 보이면 마지막으로 본 순간부터 예측(§5.2). `*_measured`와 함께 못 씀 |
 
 공유가 없는 변형에서 DWA는 when2replan DWA와 완전히 같다($J' = J$).
 
@@ -541,8 +552,10 @@ while not (도착 or 충돌 or k ≥ 500):
    - DMA-RRT는 공유한 계획만 쓰므로, 이 가정은 DMA-RRT보다 강하다.
    - 공유 없는 변형에는 이 정보가 없으므로, 공유 변형과의 차이에는 경로 공유와 위치 정보의 효과가 섞여 있다.
    - `*_measured`는 같은 로봇의 위치를 1 s 간격으로 두 번 써야 하므로, 이 가정에 가장 많이 기댄다.
-   - `--positions none`으로 이 가정을 빼면 예측 오차가 커지고 로봇끼리 충돌이 생긴다(seed 10개, 4/6/8대에서
-     충돌 로봇 86대, exact에서는 2대). 공유 변형이 충돌을 없앤 데에는 이 위치 정보의 역할이 컸다.
+   - 위치 공유 X(`--positions none`)로 이 가정을 빼면 예측 오차가 커지고 로봇끼리 충돌이 생긴다(seed 10개, 4/6/8대에서
+     충돌 로봇 86대, 위치 공유 O에서는 2대). 공유 변형이 충돌을 없앤 데에는 이 위치 정보의 역할이 컸다.
+   - 보일 때만(`--positions visible`)이면 merit의 충돌 로봇이 4대로, 위치 공유 O(2대)와 비슷하다. 충돌을 막는 데
+     필요한 것은 가까운 로봇의 위치였다. 단 보이면 정확한 위치와 로봇 번호를 안다고 가정했다.
 5. **bid에 잡음이 있다.** $J^{\mathrm{cur}}$는 $p_i$에서 재고, $J^{\mathrm{new}}$는 $\hat p_i$까지의 직선 거리에 그 뒤
    경로 길이를 더해서 잰다. grid 경로 길이에도 잡음이 있다. 현재는 $\varepsilon$으로 이 잡음을 덮고 있다.
 6. **"설정" 상수가 많다.** §8에서 "설정"으로 분류한 상수들($\bar v$, $T_{\mathrm{hor}}$, $d_c$, $W$, $\rho$, $R_{\max}$,

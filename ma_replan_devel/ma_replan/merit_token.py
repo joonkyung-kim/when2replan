@@ -125,7 +125,7 @@ def compute_bid(env, recorder: LocalPlannerRecorder, planner: CommittedStartPlan
     is_conflict = False
     if board is not None:
         step = clock[0]
-        seen = shared.seen_robots(env, robot_id, num_robots)
+        seen = shared.known_robots(env, robot_id, num_robots)
         tracker = planner._planner.tracker
         speeds = tracker.speeds(seen) if tracker is not None else None
         is_conflict = shared.first_conflict(board, remaining, step * board.dt, seen, step, speeds,

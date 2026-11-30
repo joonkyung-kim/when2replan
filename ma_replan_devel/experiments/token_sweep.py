@@ -13,6 +13,7 @@
 
     --positions none: the predictions start at the start time of each shared path instead of at the exact position
     of the robot (shared_plans.POSITIONS), without "measured", which needs the positions.
+    --positions visible: from the exact position only while the lidar sees the robot (shared_plans.POSITIONS).
 
     Outputs: outputs/token_replan/sweep/<N>robot_<condition>[_positions<P>]/results/<variant>_seed<S>.yaml
     (as token_replan) and outputs/token_replan/sweep/summary.yaml
@@ -20,6 +21,7 @@
     Run from ma_replan_devel:
     python3 -m experiments.token_sweep run --robots 4 6 8 --seeds 0 1 2 3 4 5 6 7 8 9
     python3 -m experiments.token_sweep run --positions none --conditions speed1.6 speed2.0 tracker
+    python3 -m experiments.token_sweep run --positions visible --conditions speed1.6 speed2.0 tracker --methods merit
     python3 -m experiments.token_sweep summary
 """
 
@@ -40,7 +42,7 @@ from ma_replan.paths import OUTPUT_DIR
 
 SWEEP_DIR = os.path.join(OUTPUT_DIR, "token_replan", "sweep")
 CONDITIONS = ["speed1.6", "speed2.0", "measured", "tracker"]
-POSITIONS = ["exact", "none"]
+POSITIONS = ["exact", "none", "visible"]
 METHODS = ["merit", "rr"]
 MAX_TIME = 50.0  # [s] max_episode_steps 500 of config/run/multi_robot.yaml
 
@@ -77,8 +79,8 @@ def run_job(job) -> str:
 
 
 def run(robots, seeds, conditions, methods, workers: int, positions: str = "exact") -> None:
-    if positions == "none" and "measured" in conditions:
-        raise ValueError("measured needs the positions, leave it out with --positions none")
+    if positions != "exact" and "measured" in conditions:
+        raise ValueError(f"measured needs the exact positions, leave it out with --positions {positions}")
     jobs = [(m, c, n, s, positions) for n in sorted(robots, reverse=True) for s in seeds for c in conditions
             for m in methods]
     print(f"{len(jobs)} runs on {workers} processes", flush=True)
