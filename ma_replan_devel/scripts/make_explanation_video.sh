@@ -14,6 +14,11 @@
 #   scripts/make_explanation_video.sh stuck [--variant V --timing T --robot R]
 #                                                            why a robot times out: DWA stuck at a pillar corner
 #                                                            (stuck_rr_shared_seed0_timingtracker_robot2.mp4 by default)
+#   scripts/make_explanation_video.sh corner_stuck [--stills DIR]
+#                                                            robot 3 of 6 robots, --positions visible, tracker, seed 3:
+#                                                            stale prediction of robot 5 → path back → DWA stuck at a
+#                                                            pillar corner (stuck_merit_shared_seed3_6robot_timingtracker_
+#                                                            positionsvisible_robot3.mp4)
 #   scripts/make_explanation_video.sh compare [--stills DIR] merit_shared 1.6 m/s vs tracker side by side, with predictions
 #                                                            and errors (compare_speed_vs_tracker_merit_shared_seed0.mp4)
 #   scripts/make_explanation_video.sh all [--stills]
@@ -28,6 +33,7 @@ case "${1:-}" in
   repair_replay) shift; "$PYTHON" -m experiments.explanation.make_repair_replay "$@" ;;
   timing) shift; "$PYTHON" -m experiments.explanation.make_timing_video "$@" ;;
   stuck) shift; "$PYTHON" -m experiments.explanation.make_stuck_video "$@" ;;
+  corner_stuck) shift; "$PYTHON" -m experiments.explanation.make_corner_stuck_video "$@" ;;
   compare) shift; "$PYTHON" -m experiments.explanation.make_compare_video "$@" ;;
   all) shift
     "$PYTHON" -m experiments.explanation.make_video "$@"

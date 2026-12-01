@@ -153,10 +153,11 @@ def install_bid_robot(rec: Recorder) -> None:
 
 
 def record(variant: str, seed: int = 0, num_robots: int = 4, tie_break: Optional[str] = None,
-           timing: Optional[str] = None) -> dict:
+           timing: Optional[str] = None, positions: Optional[str] = None) -> dict:
     """
     :param tie_break: shared.TIE_BREAK of the run, compared with outputs/token_replan/<N>robot_tie<tie_break>/
     :param timing: shared.TIMING of the run, compared with outputs/token_replan/<N>robot_timing<timing>/
+    :param positions: shared.POSITIONS of the run, compared with outputs/token_replan/<N>robot..._positions<P>/
     """
     import experiments.token_replan as token_replan
 
@@ -166,12 +167,14 @@ def record(variant: str, seed: int = 0, num_robots: int = 4, tie_break: Optional
         shared.TIMING = timing
     suffix = f"_tie{tie_break}" if tie_break not in (None, "order") else ""
     suffix += f"_timing{timing}" if timing not in (None, "speed") else ""
+    suffix += f"_positions{positions}" if positions not in (None, "exact") else ""
     rec = Recorder()
     rec._bid_robot = None
     install(rec)
     install_bid_robot(rec)
     with tempfile.TemporaryDirectory() as out_dir:
-        token_replan.run_variant(variant, seed, out_dir, num_robots, video=False, tie_break=tie_break, timing=timing)
+        token_replan.run_variant(variant, seed, out_dir, num_robots, video=False, tie_break=tie_break, timing=timing,
+                                 positions=positions)
         with open(os.path.join(out_dir, "results", f"{variant}_seed{seed}.yaml")) as f:
             text = f.read()
     reference = OUTPUT_DIR / "token_replan" / f"{num_robots}robot{suffix}" / "results" / f"{variant}_seed{seed}.yaml"
@@ -180,7 +183,7 @@ def record(variant: str, seed: int = 0, num_robots: int = 4, tie_break: Optional
     print(f"{variant}: same run as {reference.relative_to(DEVEL_DIR)}: {same}")
     return dict(variant=variant, seed=seed, results=results, replans=rec.replans, posts=rec.posts,
                 conflicts=rec.conflicts, repairs=rec.repairs, same_as_token_replan=same, tie_break=tie_break,
-                timing=timing)
+                timing=timing, positions=positions)
 
 
 def _strip(results):

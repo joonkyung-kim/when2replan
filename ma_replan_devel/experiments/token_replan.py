@@ -28,7 +28,10 @@
     --positions visible: from the exact position only while the lidar sees the robot, out of sight from where and
     when it was last seen (or from the start of a newer path). Not with *_measured
 
-    Outputs: outputs/token_replan/<N>robot[_speed<S>][_tie<rule>][_timing<T>][_positions<P>]/{results,videos,token,grid,replay}/
+    --planner hybrid_astar: Hybrid A* (ma_replan/hybrid_astar.py) instead of the Dijkstra global planner, forward
+    arcs with a minimum turning radius, for every variant
+
+    Outputs: outputs/token_replan/<N>robot[_speed<S>][_tie<rule>][_timing<T>][_positions<P>][_planner<G>]/{results,videos,token,grid,replay}/
 
     Run from ma_replan_devel (or scripts/run_token_replan.sh):
     python3 -m experiments.token_replan
@@ -119,13 +122,18 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
 
 def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, video: bool = True,
                 speed: Optional[float] = None, tie_break: Optional[str] = None,
-                timing: Optional[str] = None, positions: Optional[str] = None) -> Optional[str]:
+                timing: Optional[str] = None, positions: Optional[str] = None,
+                planner: Optional[str] = None) -> Optional[str]:
     """
     :param speed: assumed speed along the shared paths instead of shared.SPEED, for this robot's own path too
     :param tie_break: shared.TIE_BREAK instead of the default
     :param timing: shared.TIMING instead of the default ("tracker": times from ma_replan/unicycle_tracker.py)
     :param positions: shared.POSITIONS instead of the default ("none": the predictions do not use the positions)
+    :param planner: "hybrid_astar": ma_replan/hybrid_astar.py instead of the global planner of the config (Dijkstra)
     """
+    if planner not in (None, "dijkstra", "hybrid_astar"):
+        raise ValueError(f"unknown planner {planner}")
+    use_hybrid_astar = planner == "hybrid_astar"  # the loop below reuses the name planner
     if positions is not None:
         if positions != "exact" and variant.endswith("_measured"):
             raise ValueError(f"a measured speed needs the exact positions, not with positions {positions}")
@@ -161,6 +169,12 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
             visualize_mode="none", rl_config=load_yaml(RL_CONFIG), save_visualized_data=True,
         )
         env.seed(seed)
+        heading = None
+        if use_hybrid_astar:
+            from ma_replan.hybrid_astar import HeadingProvider, HybridAStarPlanner
+
+            heading = HeadingProvider(env)
+            env._global_planner = HybridAStarPlanner(navigation_config, heading_fn=heading)
         mode = "committed" if committed else "current"
         if is_shared:
             clock = clocks[robot_id]
@@ -174,6 +188,8 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
         else:
             recorder = LocalPlannerRecorder(env._local_planner)
             planner = CommittedStartPlanner(env._global_planner, recorder, mode, cycle_steps - 1)
+        if heading is not None:
+            heading.recorder = recorder
         env._local_planner = recorder
         env._global_planner = planner
         envs.append(env)
@@ -309,6 +325,8 @@ def main() -> None:
                         help=f"times along the shared and own paths, default {shared.TIMING}")
     parser.add_argument("--positions", type=str, default=None, choices=("exact", "none", "visible"),
                         help=f"where the predictions along the shared paths start, default {shared.POSITIONS}")
+    parser.add_argument("--planner", type=str, default=None, choices=("dijkstra", "hybrid_astar"),
+                        help="global planner, default the config's (Dijkstra)")
     args = parser.parse_args()
     if args.out_dir is None:
         args.out_dir = os.path.join(OUTPUT_DIR, "token_replan", f"{args.robots}robot")
@@ -320,13 +338,15 @@ def main() -> None:
             args.out_dir += f"_timing{args.timing}"
         if args.positions is not None and args.positions != "exact":
             args.out_dir += f"_positions{args.positions}"
+        if args.planner is not None and args.planner != "dijkstra":
+            args.out_dir += f"_planner{args.planner}"
 
     # one process per variant: the robots of a run share threads and the numpy global random state
     with multiprocessing.get_context("spawn").Pool(len(args.variants)) as pool:
         videos = pool.starmap(
             run_variant,
             [(v, args.seed, args.out_dir, args.robots, not args.no_video, args.speed, args.tie_break, args.timing,
-              args.positions) for v in args.variants],
+              args.positions, args.planner) for v in args.variants],
         )
     if not args.no_video and len(videos) in (3, 4):
         save_path = output_file(args.out_dir, "grid", f"grid_{'_'.join(args.variants)}_seed{args.seed}.mp4"
