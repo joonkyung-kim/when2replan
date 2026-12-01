@@ -11,9 +11,11 @@
 | `compare_speed_vs_tracker_merit_shared_seed0.mp4` (약 31초) | merit_shared 4대 seed 0: 왼쪽 1.6 m/s 가정, 오른쪽 tracker 시각표. 각 로봇의 +1/+2/+3 s 예측 위치, 1 s 전 예측 → 실제 위치(빨간 선 = 오차), 아래에 토큰·재계획 수·누적 평균 예측 오차·도착 시각 | `scripts/make_explanation_video.sh compare` | `--stills <dir>` |
 | `compare_speed_vs_tracker_merit_shared_seed0_8robot.mp4` (약 53초) | 위와 같은 비교를 8대로. 1.6 m/s 가정은 robot 0, 3, 6이 timeout, tracker는 8대 모두 32.2 s까지 도착 | `scripts/make_explanation_video.sh compare --robots 8` | `--stills <dir>` |
 | `timing_tracker_explained.mp4` (약 1.1분) | `--timing tracker`의 변화와 실제 동작. 1) 보내는 쪽: committed 0.9 s는 DWA의 0.1 s 간격, 출발점부터 unicycle tracker rollout으로 시각표 생성 (1.6 m/s 가정, 실제 DWA 위치와 비교) 2) 받는 쪽: 가장 가까운 점의 시각을 지금으로 두고 +1/+2/+3 s 예측, 실제 위치와 오차 3) 4대 merit_shared 리플레이와 각 로봇의 시각표 예측. 시각표는 리플레이 상태로 다시 계산해 기록과 같은지 확인 | `scripts/make_explanation_video.sh timing` | `--stills <dir>` |
+| `bid_explained.mp4` (약 3.9분) | bid 계산과 토큰 전달 (4대 merit_shared seed 0). cost_current = 남은 경로(robot 0, t = 1 s) + 막힘 +100(robot 2, t = 6 s, 경로 앞의 robot 1이 lidar에 보임) + 공유 경로 충돌 +50(τ를 돌리며 같은 시각 2.3 m 검사, robot 3이 1초 빨리 오면 2.27 m), cost_new = \|p − p̂\| + TimedDijkstra 경로 + 남은 충돌 +50, bid = 46.9. 사례 5개(지름길 1.0, ε 이하 → 0, 새 경로만 충돌 → 음수 → 0, +50끼리 상쇄 1.4, 막힘 + 새 경로 충돌 34.3), 벌점에 따른 우선순위, 토큰 전달(직전 보유자 제외, 0끼리 동률 → 난수, 보유자 bid 0이면 그대로) | `scripts/make_explanation_video.sh bid --stills` | `stills_bid/` |
 | `dwa_explained.mp4` (약 2.5분) | DWA가 0.1초마다 하는 일, 비용, 1초를 내다보는 이유, committed의 충돌, shared의 penalty와 그 부작용 | `scripts/make_explanation_video.sh dwa --stills` | `stills_dwa/` |
 
 `red_discs`는 `experiments/explanation/record.py`의 기록을, `dwa`는 `experiments/explanation/record_dwa.py`의 기록을 씁니다.
+`bid`는 `experiments/explanation/record_bids.py`의 기록을 씁니다. 이 기록은 bid마다 남은 경로, 장애물까지 거리, scan 지도, p̂, bid용 TimedDijkstra의 시도 경로와 원을 담습니다. 기록에서 다시 계산한 cost_current, cost_new가 `compute_bid`의 값과 92개 bid 모두 같은지 확인합니다.
 `record_dwa.py`는 DWA가 매 스텝 평가한 후보 120개, 각 후보의 비용(penalty 전후), 다른 로봇의 예측 위치, 충돌 검사 지도를 기록합니다.
 4대 `merit_committed`, `merit_shared`와 8대 `merit_shared`, `merit_measured`를 다시 돌리고, 결과가 `outputs/token_replan/`과 같은지 확인합니다(모두 같음).
 

@@ -21,6 +21,9 @@
 #                                                            positionsvisible_robot3.mp4)
 #   scripts/make_explanation_video.sh compare [--stills DIR] merit_shared 1.6 m/s vs tracker side by side, with predictions
 #                                                            and errors (compare_speed_vs_tracker_merit_shared_seed0.mp4)
+#   scripts/make_explanation_video.sh bid [--stills]         how a bid is computed (cost_current, cost_new) and how the
+#                                                            bids pass the token (bid_explained.mp4, records
+#                                                            cache/merit_shared_seed0_bids.pkl first if missing)
 #   scripts/make_explanation_video.sh all [--stills]
 #
 # The runs are recorded first into video/explanation/cache/ if it is empty (about 1 min, 2 min for dwa's 8 robot runs).
@@ -35,6 +38,7 @@ case "${1:-}" in
   stuck) shift; "$PYTHON" -m experiments.explanation.make_stuck_video "$@" ;;
   corner_stuck) shift; "$PYTHON" -m experiments.explanation.make_corner_stuck_video "$@" ;;
   compare) shift; "$PYTHON" -m experiments.explanation.make_compare_video "$@" ;;
+  bid) shift; "$PYTHON" -m experiments.explanation.make_bid_video "$@" ;;
   all) shift
     "$PYTHON" -m experiments.explanation.make_video "$@"
     "$PYTHON" -m experiments.explanation.make_repair_video "$@"
