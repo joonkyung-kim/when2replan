@@ -31,7 +31,10 @@
     --planner hybrid_astar: Hybrid A* (ma_replan/hybrid_astar.py) instead of the Dijkstra global planner, forward
     arcs with a minimum turning radius, for every variant
 
-    Outputs: outputs/token_replan/<N>robot[_speed<S>][_tie<rule>][_timing<T>][_positions<P>][_planner<G>]/{results,videos,token,grid,replay}/
+    --dwa unicycle|recovery|unicycle_recovery: options of DWA (ma_replan/dwa_options.py), no lateral motion and/or
+    turning in place towards the path when no forward candidate is chosen. The results then have dwa_recovery_steps
+
+    Outputs: outputs/token_replan/<N>robot[_speed<S>][_tie<rule>][_timing<T>][_positions<P>][_planner<G>][_dwa<D>]/{results,videos,token,grid,replay}/
 
     Run from ma_replan_devel (or scripts/run_token_replan.sh):
     python3 -m experiments.token_replan
@@ -123,17 +126,23 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
 def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, video: bool = True,
                 speed: Optional[float] = None, tie_break: Optional[str] = None,
                 timing: Optional[str] = None, positions: Optional[str] = None,
-                planner: Optional[str] = None) -> Optional[str]:
+                planner: Optional[str] = None, dwa: Optional[str] = None) -> Optional[str]:
     """
     :param speed: assumed speed along the shared paths instead of shared.SPEED, for this robot's own path too
     :param tie_break: shared.TIE_BREAK instead of the default
     :param timing: shared.TIMING instead of the default ("tracker": times from ma_replan/unicycle_tracker.py)
     :param positions: shared.POSITIONS instead of the default ("none": the predictions do not use the positions)
     :param planner: "hybrid_astar": ma_replan/hybrid_astar.py instead of the global planner of the config (Dijkstra)
+    :param dwa: an option of ma_replan/dwa_options.py for DWA, None: DWA as it is
     """
     if planner not in (None, "dijkstra", "hybrid_astar"):
         raise ValueError(f"unknown planner {planner}")
     use_hybrid_astar = planner == "hybrid_astar"  # the loop below reuses the name planner
+    if dwa is not None:
+        from ma_replan.dwa_options import OPTIONS as DWA_OPTIONS
+        if dwa not in DWA_OPTIONS:
+            raise ValueError(f"unknown dwa option {dwa}")
+    dwa_stats = []
     if positions is not None:
         if positions != "exact" and variant.endswith("_measured"):
             raise ValueError(f"a measured speed needs the exact positions, not with positions {positions}")
@@ -175,6 +184,10 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
 
             heading = HeadingProvider(env)
             env._global_planner = HybridAStarPlanner(navigation_config, heading_fn=heading)
+        if dwa is not None:
+            from ma_replan.dwa_options import apply_dwa_option
+
+            dwa_stats.append(apply_dwa_option(env._local_planner, dwa))
         mode = "committed" if committed else "current"
         if is_shared:
             clock = clocks[robot_id]
@@ -247,6 +260,9 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
             summary[-1]["prediction_errors"] = {
                 float(h): [round(e, 3) for e in trackers[robot_id].errors[h]] for h in shared.ERROR_HORIZONS
             }
+        if dwa_stats:
+            stats = dwa_stats[robot_id]
+            summary[-1]["dwa_recovery_steps"] = 0 if stats is None else int(stats.steps)
     if method in TOKEN_METHODS:
         holders = [token.holder(c) for c in sorted(token.bids)]
         counts = {r: holders.count(r) for r in range(num_robots)}
@@ -327,6 +343,8 @@ def main() -> None:
                         help=f"where the predictions along the shared paths start, default {shared.POSITIONS}")
     parser.add_argument("--planner", type=str, default=None, choices=("dijkstra", "hybrid_astar"),
                         help="global planner, default the config's (Dijkstra)")
+    parser.add_argument("--dwa", type=str, default=None, choices=("unicycle", "recovery", "unicycle_recovery"),
+                        help="option of DWA (ma_replan/dwa_options.py), default DWA as it is")
     args = parser.parse_args()
     if args.out_dir is None:
         args.out_dir = os.path.join(OUTPUT_DIR, "token_replan", f"{args.robots}robot")
@@ -340,13 +358,15 @@ def main() -> None:
             args.out_dir += f"_positions{args.positions}"
         if args.planner is not None and args.planner != "dijkstra":
             args.out_dir += f"_planner{args.planner}"
+        if args.dwa is not None:
+            args.out_dir += f"_dwa{args.dwa}"
 
     # one process per variant: the robots of a run share threads and the numpy global random state
     with multiprocessing.get_context("spawn").Pool(len(args.variants)) as pool:
         videos = pool.starmap(
             run_variant,
             [(v, args.seed, args.out_dir, args.robots, not args.no_video, args.speed, args.tie_break, args.timing,
-              args.positions, args.planner) for v in args.variants],
+              args.positions, args.planner, args.dwa) for v in args.variants],
         )
     if not args.no_video and len(videos) in (3, 4):
         save_path = output_file(args.out_dir, "grid", f"grid_{'_'.join(args.variants)}_seed{args.seed}.mp4"
