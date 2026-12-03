@@ -258,8 +258,14 @@ DMA-RRT의 계획에는 실제로 실행될 시각표가 붙어 있다. 여기�
 메시지에 경로와 게시 시각만 담고 각 점의 시각은 받는 쪽이 추정한다(§5.2). tracker 시각표(§5.7)도 보내는 쪽의
 추정일 뿐, DWA가 그대로 따른다는 보장은 없다.
 
-$k^{\mathrm{post}}$와 경로의 첫 점(게시할 때의 위치)은 메시지에 들어 있지만, 지금 예측(§5.2)에서는 쓰지 않는다.
-예측은 매 step 읽는 실제 위치 $p_j(k)$에서 출발한다.
+메시지의 $k^{\mathrm{post}}$와 경로의 첫 점은 위치 정보에 따라 쓰이는 방식이 다르다(§5.2).
+경로의 첫 점은 replan을 요청한 순간의 위치 $p_i(k)$이다(committed 경로, §4).
+
+- 위치 공유 O(기본값)에서는 둘 다 예측에 쓰지 않는다. 예측은 매 step 읽는 실제 위치 $p_j(k)$에서 출발한다.
+- 위치 공유 X에서는 경로의 첫 점과 그 시각 $t^j_0$에서 예측을 시작한다. $t^j_0$는 $k^{\mathrm{post}}$에서
+  정해지며, committed 경로이면 $k^{\mathrm{post}} - 9$ step이다.
+- 보일 때만에서는 $j$를 마지막으로 본 시각이 $t^j_0$보다 이르거나 한 번도 못 봤을 때만 위치 공유 X와 같이
+  $t^j_0$에서 시작한다. 그 밖에는 마지막으로 본 위치에서 시작한다.
 
 ### 5.2 위치 예측
 
@@ -473,7 +479,7 @@ while not (도착 or 충돌 or k ≥ 500):
 | `time_current` | when2replan baseline. 토큰 없이 모든 로봇이 매 사이클 replan, 시작점 $p_i(k)$, 공유 없음 |
 | `merit_current` | 시작점 $p_i(k)$, 공유 없음 |
 | `merit_committed` | 공유 없음(§5 전체와 bid의 $\beta_C$ 항이 빠짐). Dijkstra $\mathcal{G}$를 그대로 씀 |
-| `merit_measured` | §5.2의 $\bar v$ 대신 측정 속도 $v_j = \mathrm{clip}(\lVert p_j(k) - p_j(k-10)\rVert / 1\,\mathrm{s},\, 0,\, 2.0)$. 자기 경로의 시각화(§5.3)에는 여전히 $\bar v$ |
+| `merit_measured` | §5.2의 $\bar v$ 대신 측정 속도 $v_j = \mathrm{clip}(\lVert p_j(k) - p_j(k-10)\rVert / 1\,\mathrm{s},\, 0,\, 2.0)$. 자기 경로의 시각(§5.3)에는 여전히 $\bar v$ |
 | `rr_shared` | 토큰을 bid와 무관하게 고정 순서로 넘김(DMA-RRT Sec. 7.2.1의 baseline). replan 여부는 여전히 $b_i > 0$ |
 | `--speed S` | $\bar v = S$ (예측과 자기 경로 시각 모두) |
 | `--timing tracker` | §5.7의 시각표를 메시지에 붙이고, 예측(§5.2)과 자기 경로 시각(§5.3)에 씀 |

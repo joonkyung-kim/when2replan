@@ -134,10 +134,46 @@ class PlanBoard:
         nearest = int(np.argmin(np.linalg.norm(path - np.asarray(seen_pos, dtype=float), axis=1)))
         if path_times is not None:
             # the time along the path of the nearest point is the time of the position (now with "exact")
-            t = np.clip(path_times[nearest] + times - anchor_step * self.dt, path_times[nearest], path_times[-1])
+            anchor = path_times[nearest]
+            if TIMING == "spacetime":
+                # a wait is a point repeated with its arrival and departure times: the time of the position is
+                # the time since the start of the path, within the wait
+                anchor = wait_anchor(path, path_times, nearest, anchor_step * self.dt - start_step * self.dt)
+            t = np.clip(anchor + times - anchor_step * self.dt, anchor, path_times[-1])
             return np.stack((np.interp(t, path_times, path[:, 0]), np.interp(t, path_times, path[:, 1])), axis=1)
         s = np.clip(cum[nearest] + speed * (times - anchor_step * self.dt), cum[nearest], cum[-1])
         return np.stack((np.interp(s, cum, path[:, 0]), np.interp(s, cum, path[:, 1])), axis=1)
+
+
+def wait_anchor(path: np.ndarray, path_times: np.ndarray, nearest: int, elapsed: float) -> float:
+    """
+    Time along a path with waits (TIMING = "spacetime") of a robot at path[nearest]: path[nearest] may be repeated
+    (a wait), then the time is elapsed (since path[0]) clipped to the times of the repeated points
+    """
+    first = last = nearest
+    while first > 0 and np.array_equal(path[first - 1], path[nearest]):
+        first -= 1
+    while last + 1 < len(path) and np.array_equal(path[last + 1], path[nearest]):
+        last += 1
+    return float(np.clip(elapsed, path_times[first], path_times[last]))
+
+
+def own_timed_remaining(env, pos: np.ndarray, now: float):
+    """
+    The rest of this robot's own schedule (TIMING = "spacetime", set by spacetime.SpaceTimePostingPlanner), anchored
+    at its position now as the others anchor it (PlanBoard.predict)
+    :return: (path, times from now) or None without a schedule
+    """
+    schedule = env.__dict__.get("_own_schedule")
+    if TIMING != "spacetime" or schedule is None:
+        return None
+    path, abs_times = schedule
+    nearest = int(np.argmin(np.linalg.norm(path - np.asarray(pos, dtype=float), axis=1)))
+    first = nearest
+    while first > 0 and np.array_equal(path[first - 1], path[nearest]):
+        first -= 1
+    anchor = wait_anchor(path, abs_times, nearest, now)
+    return path[first:], np.maximum(abs_times[first:] - anchor, 0.0)
 
 
 def seen_robots(env, robot_id: int, num_robots: int) -> Dict[int, np.ndarray]:
@@ -285,17 +321,19 @@ def shared_times(env, path: np.ndarray, committed_steps: int) -> Optional[np.nda
 
 
 def first_conflict(board: PlanBoard, path: np.ndarray, t0: float, seen: Dict[int, np.ndarray], step: int,
-                   speeds: Optional[Dict[int, float]] = None, path_times: Optional[np.ndarray] = None):
+                   speeds: Optional[Dict[int, float]] = None, path_times: Optional[np.ndarray] = None,
+                   horizon: float = HORIZON):
     """
     First time a path followed from t0 comes within CONFLICT_DIST of another robot's shared plan
     Robots in conflict at the same earliest time are told apart by TIE_BREAK
     :param speeds: speed of each other robot, SPEED if None
     :param path_times: times along the path from path[0] (own_times), at SPEED if None
+    :param horizon: conflicts later than t0 + horizon are not checked
     :return: (time, robot id) or None
     """
     cum = arc_length(path)
     times = t0 + (cum / SPEED if path_times is None else path_times)
-    mask = times <= t0 + HORIZON
+    mask = times <= t0 + horizon
     points, times = path[mask][::3], times[mask][::3]
     best = None  # (time, distance, robot id)
     for other_id, pos in seen.items():

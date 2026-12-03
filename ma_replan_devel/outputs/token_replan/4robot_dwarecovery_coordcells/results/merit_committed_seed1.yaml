@@ -1,0 +1,1240 @@
+- robot: 0
+  outcome: goal
+  time: 31.0
+  replans: 5
+  travel: 35.28789548878593
+  min_dist: 4.378562063697984
+  cycles:
+  - cycle: 1
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 35.87
+    cost_new: 35.96
+  - cycle: 2
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 34.24
+    cost_new: 34.18
+  - cycle: 3
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 32.46
+    cost_new: 32.35
+  - cycle: 4
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 30.58
+    cost_new: 30.32
+  - cycle: 5
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 28.68
+    cost_new: 28.9
+  - cycle: 6
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 26.99
+    cost_new: 26.82
+  - cycle: 7
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 24.94
+    cost_new: 24.77
+  - cycle: 8
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 23.8
+    cost_new: 23.81
+  - cycle: 9
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 23.46
+    cost_new: 23.38
+  - cycle: 10
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 23.24
+    cost_new: 23.26
+  - cycle: 11
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 23.23
+    cost_new: 23.27
+  - cycle: 12
+    holder: 2
+    bid: 98.75
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 123.21
+    cost_new: 24.46
+  - cycle: 13
+    holder: 1
+    bid: 98.71
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 123.09
+    cost_new: 24.38
+  - cycle: 14
+    holder: 0
+    bid: 98.76
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 121.97
+    cost_new: 23.21
+  - cycle: 15
+    holder: 1
+    bid: 100.2
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 121.68
+    cost_new: 21.49
+  - cycle: 16
+    holder: 0
+    bid: 100.02
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 120.46
+    cost_new: 20.44
+  - cycle: 17
+    holder: 1
+    bid: 100.68
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 120.22
+    cost_new: 19.54
+  - cycle: 18
+    holder: 0
+    bid: 99.98
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 119.56
+    cost_new: 19.58
+  - cycle: 19
+    holder: 2
+    bid: 98.67
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 117.52
+    cost_new: 18.86
+  - cycle: 20
+    holder: 1
+    bid: 98.7
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 116.56
+    cost_new: 17.86
+  - cycle: 21
+    holder: 3
+    bid: 98.55
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 115.86
+    cost_new: 17.31
+  - cycle: 22
+    holder: 0
+    bid: 101.44
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 115.56
+    cost_new: 14.12
+  - cycle: 23
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 14.07
+    cost_new: 14.0
+  - cycle: 24
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 14.06
+    cost_new: 13.8
+  - cycle: 25
+    holder: 2
+    bid: 0.51
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 12.39
+    cost_new: 11.88
+  - cycle: 26
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 9.97
+    cost_new: 9.84
+  - cycle: 27
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 7.86
+    cost_new: 7.82
+  - cycle: 28
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 6.21
+    cost_new: 5.78
+  - cycle: 29
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 4.37
+    cost_new: 4.29
+  - cycle: 30
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 2.71
+    cost_new: 2.4
+  dwa_recovery_steps: 6
+- robot: 1
+  outcome: goal
+  time: 41.5
+  replans: 10
+  travel: 49.007516833908326
+  min_dist: 4.378562063697984
+  cycles:
+  - cycle: 1
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 45.16
+    cost_new: 45.25
+  - cycle: 2
+    holder: 2
+    bid: 1.49
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 43.51
+    cost_new: 42.03
+  - cycle: 3
+    holder: 3
+    bid: 1.54
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 41.77
+    cost_new: 40.23
+  - cycle: 4
+    holder: 1
+    bid: 1.18
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 39.41
+    cost_new: 38.23
+  - cycle: 5
+    holder: 2
+    bid: 1.66
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 36.66
+    cost_new: 35.0
+  - cycle: 6
+    holder: 1
+    bid: 1.49
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 35.93
+    cost_new: 34.43
+  - cycle: 7
+    holder: 3
+    bid: 1.48
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 35.63
+    cost_new: 34.15
+  - cycle: 8
+    holder: 2
+    bid: 1.47
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 35.58
+    cost_new: 34.11
+  - cycle: 9
+    holder: 3
+    bid: 1.54
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 35.59
+    cost_new: 34.05
+  - cycle: 10
+    holder: 2
+    bid: 1.37
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 35.23
+    cost_new: 33.86
+  - cycle: 11
+    holder: 1
+    bid: 1.5
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 33.36
+    cost_new: 31.87
+  - cycle: 12
+    holder: 2
+    bid: 101.67
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 130.48
+    cost_new: 28.81
+  - cycle: 13
+    holder: 1
+    bid: 100.15
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 129.73
+    cost_new: 29.58
+  - cycle: 14
+    holder: 0
+    bid: 99.73
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 127.99
+    cost_new: 28.26
+  - cycle: 15
+    holder: 1
+    bid: 99.81
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 127.94
+    cost_new: 28.13
+  - cycle: 16
+    holder: 0
+    bid: 98.04
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 129.82
+    cost_new: 31.78
+  - cycle: 17
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 31.67
+    cost_new: 35.99
+  - cycle: 18
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.35
+    cost_new: 35.73
+  - cycle: 19
+    holder: 2
+    bid: 99.43
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 133.88
+    cost_new: 34.45
+  - cycle: 20
+    holder: 1
+    bid: 99.35
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 133.86
+    cost_new: 34.51
+  - cycle: 21
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.79
+    cost_new: 33.87
+  - cycle: 22
+    holder: 0
+    bid: 1.21
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 31.81
+    cost_new: 30.6
+  - cycle: 23
+    holder: 1
+    bid: 100.08
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 130.34
+    cost_new: 30.26
+  - cycle: 24
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 29.26
+    cost_new: 29.1
+  - cycle: 25
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 28.32
+    cost_new: 27.83
+  - cycle: 26
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 25.97
+    cost_new: 25.7
+  - cycle: 27
+    holder: 0
+    bid: 1.64
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 24.26
+    cost_new: 22.61
+  - cycle: 28
+    holder: 2
+    bid: 1.22
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 22.22
+    cost_new: 21.01
+  - cycle: 29
+    holder: 3
+    bid: 1.49
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 20.56
+    cost_new: 19.07
+  - cycle: 30
+    holder: 2
+    bid: 1.26
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 18.38
+    cost_new: 17.12
+  - cycle: 31
+    holder: 1
+    bid: 99.22
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 117.36
+    cost_new: 18.14
+  - cycle: 32
+    holder: 2
+    bid: 1.81
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 17.83
+    cost_new: 16.02
+  - cycle: 33
+    holder: 1
+    bid: 2.02
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 17.72
+    cost_new: 15.7
+  - cycle: 34
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 14.37
+    cost_new: 14.33
+  - cycle: 35
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 12.36
+    cost_new: 12.13
+  - cycle: 36
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 10.22
+    cost_new: 10.22
+  - cycle: 37
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 8.25
+    cost_new: 7.99
+  - cycle: 38
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 6.14
+    cost_new: 5.8
+  - cycle: 39
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 5.15
+    cost_new: 4.77
+  - cycle: 40
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 3.41
+    cost_new: 3.21
+  - cycle: 41
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 1.67
+    cost_new: 1.38
+  dwa_recovery_steps: 9
+- robot: 2
+  outcome: goal
+  time: 36.7
+  replans: 7
+  travel: 47.845041601667596
+  min_dist: 4.2876631805532055
+  cycles:
+  - cycle: 1
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 45.4
+    cost_new: 45.59
+  - cycle: 2
+    holder: 2
+    bid: 1.6
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 43.79
+    cost_new: 42.19
+  - cycle: 3
+    holder: 3
+    bid: 1.37
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 41.45
+    cost_new: 40.07
+  - cycle: 4
+    holder: 1
+    bid: 2.8
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 39.28
+    cost_new: 36.48
+  - cycle: 5
+    holder: 2
+    bid: 1.81
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 36.56
+    cost_new: 34.75
+  - cycle: 6
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 32.75
+    cost_new: 32.66
+  - cycle: 7
+    holder: 3
+    bid: 1.83
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 30.91
+    cost_new: 29.08
+  - cycle: 8
+    holder: 2
+    bid: 104.34
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 128.36
+    cost_new: 24.03
+  - cycle: 9
+    holder: 3
+    bid: 3.58
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 25.14
+    cost_new: 21.56
+  - cycle: 10
+    holder: 2
+    bid: 1.39
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 23.42
+    cost_new: 22.03
+  - cycle: 11
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 20.82
+    cost_new: 27.21
+  - cycle: 12
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 22.76
+    cost_new: 29.22
+  - cycle: 13
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 24.57
+    cost_new: 29.92
+  - cycle: 14
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 25.32
+    cost_new: 28.61
+  - cycle: 15
+    holder: 1
+    bid: 99.94
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 125.27
+    cost_new: 25.33
+  - cycle: 16
+    holder: 0
+    bid: 96.97
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 125.04
+    cost_new: 28.07
+  - cycle: 17
+    holder: 1
+    bid: 96.92
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 124.93
+    cost_new: 28.01
+  - cycle: 18
+    holder: 0
+    bid: 96.88
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 124.91
+    cost_new: 28.04
+  - cycle: 19
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 24.91
+    cost_new: 28.04
+  - cycle: 20
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 24.84
+    cost_new: 27.9
+  - cycle: 21
+    holder: 3
+    bid: 0.64
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 23.22
+    cost_new: 22.57
+  - cycle: 22
+    holder: 0
+    bid: 0.56
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 21.26
+    cost_new: 20.7
+  - cycle: 23
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 19.95
+    cost_new: 19.45
+  - cycle: 24
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 19.03
+    cost_new: 19.02
+  - cycle: 25
+    holder: 2
+    bid: 96.48
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 118.83
+    cost_new: 22.35
+  - cycle: 26
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 22.35
+    cost_new: 22.24
+  - cycle: 27
+    holder: 0
+    bid: 3.47
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 22.61
+    cost_new: 19.14
+  - cycle: 28
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 20.68
+    cost_new: 20.3
+  - cycle: 29
+    holder: 3
+    bid: 3.15
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 18.56
+    cost_new: 15.41
+  - cycle: 30
+    holder: 2
+    bid: 2.94
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 16.22
+    cost_new: 13.28
+  - cycle: 31
+    holder: 1
+    bid: 0.59
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 11.79
+    cost_new: 11.19
+  - cycle: 32
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 9.38
+    cost_new: 9.27
+  - cycle: 33
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 7.39
+    cost_new: 7.09
+  - cycle: 34
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 5.56
+    cost_new: 5.18
+  - cycle: 35
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 4.01
+    cost_new: 3.78
+  - cycle: 36
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 2.14
+    cost_new: .inf
+  dwa_recovery_steps: 5
+- robot: 3
+  outcome: goal
+  time: 44.400000000000006
+  replans: 8
+  travel: 51.70401838040595
+  min_dist: 4.577200690002454
+  cycles:
+  - cycle: 1
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 45.27
+    cost_new: 45.39
+  - cycle: 2
+    holder: 2
+    bid: 1.5
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 43.48
+    cost_new: 41.98
+  - cycle: 3
+    holder: 3
+    bid: 1.41
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 41.15
+    cost_new: 39.74
+  - cycle: 4
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 37.91
+    cost_new: 37.64
+  - cycle: 5
+    holder: 2
+    bid: 1.66
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 35.73
+    cost_new: 34.08
+  - cycle: 6
+    holder: 1
+    bid: 2.59
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.2
+    cost_new: 30.6
+  - cycle: 7
+    holder: 3
+    bid: 1.9
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 30.74
+    cost_new: 28.84
+  - cycle: 8
+    holder: 2
+    bid: 97.82
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 128.7
+    cost_new: 30.88
+  - cycle: 9
+    holder: 3
+    bid: 95.83
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 129.85
+    cost_new: 34.02
+  - cycle: 10
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.1
+    cost_new: 36.26
+  - cycle: 11
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 34.04
+    cost_new: 35.25
+  - cycle: 12
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 34.12
+    cost_new: 34.23
+  - cycle: 13
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.81
+    cost_new: 33.9
+  - cycle: 14
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.62
+    cost_new: 33.65
+  - cycle: 15
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.54
+    cost_new: 33.57
+  - cycle: 16
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.54
+    cost_new: 33.57
+  - cycle: 17
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.54
+    cost_new: 33.57
+  - cycle: 18
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.54
+    cost_new: 33.57
+  - cycle: 19
+    holder: 2
+    bid: 99.3
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 133.54
+    cost_new: 34.24
+  - cycle: 20
+    holder: 1
+    bid: 99.3
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 133.54
+    cost_new: 34.24
+  - cycle: 21
+    holder: 3
+    bid: 99.3
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 133.54
+    cost_new: 34.24
+  - cycle: 22
+    holder: 0
+    bid: 0.7
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 34.27
+    cost_new: 33.57
+  - cycle: 23
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 34.35
+    cost_new: 33.95
+  - cycle: 24
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 33.47
+    cost_new: 32.98
+  - cycle: 25
+    holder: 2
+    bid: 100.06
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 131.14
+    cost_new: 31.07
+  - cycle: 26
+    holder: 3
+    bid: 99.91
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 129.74
+    cost_new: 29.83
+  - cycle: 27
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 27.74
+    cost_new: 27.93
+  - cycle: 28
+    holder: 2
+    bid: 3.19
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 26.12
+    cost_new: 22.93
+  - cycle: 29
+    holder: 3
+    bid: 102.04
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 124.44
+    cost_new: 22.4
+  - cycle: 30
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 21.32
+    cost_new: 21.25
+  - cycle: 31
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 20.62
+    cost_new: 21.81
+  - cycle: 32
+    holder: 2
+    bid: 1.47
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 21.44
+    cost_new: 19.97
+  - cycle: 33
+    holder: 1
+    bid: 4.32
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 23.0
+    cost_new: 18.69
+  - cycle: 34
+    holder: 3
+    bid: 105.51
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 123.52
+    cost_new: 18.01
+  - cycle: 35
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 18.06
+    cost_new: 18.01
+  - cycle: 36
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 17.48
+    cost_new: 17.27
+  - cycle: 37
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 15.38
+    cost_new: 15.29
+  - cycle: 38
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 13.41
+    cost_new: 13.3
+  - cycle: 39
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 11.35
+    cost_new: 11.3
+  - cycle: 40
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 9.32
+    cost_new: 9.3
+  - cycle: 41
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 7.32
+    cost_new: 7.3
+  - cycle: 42
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 5.32
+    cost_new: 5.3
+  - cycle: 43
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 3.32
+    cost_new: 3.3
+  - cycle: 44
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 1.4
+    cost_new: .inf
+  dwa_recovery_steps: 12

@@ -1,0 +1,116 @@
+- robot: 0
+  outcome: goal
+  time: 30.5
+  replans: 2
+  travel: 48.24478430788048
+  min_dist: 7.174523694584275
+  cycles:
+  - cycle: 8
+    step: 81
+    reason: refused
+    holder: 0
+    bid: 14.79
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 38.87
+    cost_new: 24.08
+    rank: 0
+    parts:
+      delay_current: 24.0
+      delay_new: 0.0
+  dwa_recovery_steps: 6
+- robot: 1
+  outcome: goal
+  time: 30.8
+  replans: 2
+  travel: 49.556159182922094
+  min_dist: 4.888362695095102
+  cycles:
+  - cycle: 4
+    step: 49
+    reason: refused
+    holder: 1
+    bid: 1.0
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 31.19
+    cost_new: 30.18
+    rank: 1
+    parts:
+      delay_current: 8.0
+      delay_new: 8.0
+  dwa_recovery_steps: 2
+- robot: 2
+  outcome: goal
+  time: 24.700000000000003
+  replans: 2
+  travel: 34.5614396475825
+  min_dist: 4.888362695095102
+  cycles:
+  - cycle: 9
+    step: 94
+    reason: refused
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 31.47
+    cost_new: 31.58
+    rank: 2
+    parts:
+      delay_current: 16.0
+      delay_new: 16.0
+  - cycle: 13
+    step: 133
+    reason: refused
+    holder: 2
+    bid: 1.86
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 27.63
+    cost_new: 25.77
+    rank: 2
+    parts:
+      delay_current: 16.0
+      delay_new: 16.0
+  - cycle: 16
+    step: 166
+    reason: refused
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 22.79
+    cost_new: 23.83
+    rank: 2
+    parts:
+      delay_current: 16.0
+      delay_new: 16.0
+  dwa_recovery_steps: 0
+- robot: 3
+  outcome: goal
+  time: 33.5
+  replans: 2
+  travel: 57.123828302400234
+  min_dist: 6.087869918387315
+  cycles:
+  - cycle: 7
+    step: 71
+    reason: refused
+    holder: 3
+    bid: 3.25
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 35.2
+    cost_new: 31.95
+    rank: 3
+    parts:
+      delay_current: 16.0
+      delay_new: 0.0
+  dwa_recovery_steps: 7

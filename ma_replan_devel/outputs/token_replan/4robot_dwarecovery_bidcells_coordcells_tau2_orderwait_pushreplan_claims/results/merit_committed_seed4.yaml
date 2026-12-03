@@ -1,0 +1,155 @@
+- robot: 0
+  outcome: goal
+  time: 27.5
+  replans: 2
+  travel: 41.426734930047736
+  min_dist: 5.426001096949253
+  cycles:
+  - cycle: 7
+    step: 72
+    reason: refused
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 19.48
+    cost_new: 19.26
+    rank: 0
+    parts:
+      delay_current: 4.0
+      delay_new: 0.0
+  - cycle: 11
+    step: 112
+    reason: refused
+    holder: 0
+    bid: 1.29
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 20.52
+    cost_new: 19.22
+    rank: 0
+    parts:
+      delay_current: 6.0
+      delay_new: 0.0
+  dwa_recovery_steps: 1
+- robot: 1
+  outcome: goal
+  time: 26.0
+  replans: 2
+  travel: 34.06037375751216
+  min_dist: 4.936930047304827
+  cycles:
+  - cycle: 5
+    step: 50
+    reason: refused
+    holder: 1
+    bid: 0.85
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 25.03
+    cost_new: 24.18
+    rank: 1
+    parts:
+      delay_current: 2.0
+      delay_new: 2.0
+  - cycle: 8
+    step: 82
+    reason: refused
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 25.32
+    cost_new: 27.18
+    rank: 1
+    parts:
+      delay_current: 4.0
+      delay_new: 4.0
+  - cycle: 12
+    step: 122
+    reason: refused
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 22.91
+    cost_new: 23.21
+    rank: 1
+    parts:
+      delay_current: 4.0
+      delay_new: 4.0
+  dwa_recovery_steps: 0
+- robot: 2
+  outcome: goal
+  time: 31.700000000000003
+  replans: 2
+  travel: 35.87236098864344
+  min_dist: 3.9740139981419897
+  cycles:
+  - cycle: 9
+    step: 92
+    reason: refused
+    holder: 2
+    bid: 1.93
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 22.53
+    cost_new: 20.6
+    rank: 2
+    parts:
+      delay_current: 4.0
+      delay_new: 4.0
+  - cycle: 13
+    step: 132
+    reason: refused
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 19.73
+    cost_new: 19.45
+    rank: 2
+    parts:
+      delay_current: 4.0
+      delay_new: 0.0
+  - cycle: 16
+    step: 162
+    reason: refused
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 19.73
+    cost_new: 22.6
+    rank: 2
+    parts:
+      delay_current: 4.0
+      delay_new: 6.0
+  dwa_recovery_steps: 0
+- robot: 3
+  outcome: goal
+  time: 21.200000000000003
+  replans: 2
+  travel: 35.80066588790663
+  min_dist: 3.9740139981419897
+  cycles:
+  - cycle: 10
+    step: 102
+    reason: pushed
+    holder: 3
+    bid: 0.0
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 0.0
+    cost_new: 0.0
+    rank: 3
+  dwa_recovery_steps: 0

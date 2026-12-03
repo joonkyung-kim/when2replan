@@ -1,0 +1,225 @@
+- robot: 0
+  outcome: goal
+  time: 33.300000000000004
+  replans: 4
+  travel: 47.03126704099777
+  min_dist: 4.41387986157533
+  cycles:
+  - cycle: 7
+    step: 72
+    reason: refused
+    holder: 0
+    bid: 12.41
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 31.48
+    cost_new: 19.07
+    rank: 0
+    parts:
+      delay_current: 16.0
+      delay_new: 0.0
+  - cycle: 13
+    step: 133
+    reason: refused
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 27.53
+    cost_new: 27.52
+    rank: 1
+    parts:
+      delay_current: 16.0
+      delay_new: 16.0
+  - cycle: 14
+    step: 147
+    reason: pushed
+    holder: 0
+    bid: 0.0
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 0.0
+    cost_new: 0.0
+    rank: 1
+  - cycle: 22
+    step: 224
+    reason: refused
+    holder: 0
+    bid: 15.6
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 25.11
+    cost_new: 9.51
+    rank: 1
+    parts:
+      delay_current: 16.0
+      delay_new: 0.0
+  - cycle: 27
+    step: 274
+    reason: refused
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 11.75
+    cost_new: 11.71
+    rank: 1
+    parts:
+      delay_current: 8.0
+      delay_new: 8.0
+  dwa_recovery_steps: 3
+- robot: 1
+  outcome: goal
+  time: 37.4
+  replans: 3
+  travel: 55.27490015783639
+  min_dist: 5.222138381578966
+  cycles:
+  - cycle: 4
+    step: 48
+    reason: refused
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 31.08
+    cost_new: 30.92
+    rank: 1
+    parts:
+      delay_current: 8.0
+      delay_new: 8.0
+  - cycle: 7
+    step: 78
+    reason: refused
+    holder: 1
+    bid: 10.98
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 38.16
+    cost_new: 27.18
+    rank: 1
+    parts:
+      delay_current: 16.0
+      delay_new: 0.0
+  - cycle: 14
+    step: 149
+    reason: refused
+    holder: 1
+    bid: 1.78
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 29.62
+    cost_new: 27.84
+    rank: 0
+    parts:
+      delay_current: 8.0
+      delay_new: 0.0
+  dwa_recovery_steps: 9
+- robot: 2
+  outcome: goal
+  time: 43.5
+  replans: 6
+  travel: 71.58214167856673
+  min_dist: 4.41387986157533
+  cycles:
+  - cycle: 7
+    step: 74
+    reason: refused
+    holder: 2
+    bid: 10.05
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 35.17
+    cost_new: 25.12
+    rank: 2
+    parts:
+      delay_current: 16.0
+      delay_new: 0.0
+  - cycle: 16
+    step: 166
+    reason: refused
+    holder: 2
+    bid: 5.14
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 31.51
+    cost_new: 26.38
+    rank: 2
+    parts:
+      delay_current: 16.0
+      delay_new: 0.0
+  - cycle: 19
+    step: 191
+    reason: refused
+    holder: 2
+    bid: 8.19
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 33.88
+    cost_new: 25.69
+    rank: 2
+    parts:
+      delay_current: 8.0
+      delay_new: 0.0
+  - cycle: 22
+    step: 221
+    reason: refused
+    holder: 2
+    bid: 10.03
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 29.97
+    cost_new: 19.94
+    rank: 2
+    parts:
+      delay_current: 8.0
+      delay_new: 0.0
+  - cycle: 27
+    step: 276
+    reason: refused
+    holder: 2
+    bid: 4.51
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 23.32
+    cost_new: 18.81
+    rank: 2
+    parts:
+      delay_current: 8.0
+      delay_new: 0.0
+  dwa_recovery_steps: 12
+- robot: 3
+  outcome: goal
+  time: 20.1
+  replans: 2
+  travel: 35.86091437313406
+  min_dist: 5.524343049089413
+  cycles:
+  - cycle: 9
+    step: 95
+    reason: refused
+    holder: 3
+    bid: 10.0
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 23.3
+    cost_new: 13.3
+    rank: 3
+    parts:
+      delay_current: 8.0
+      delay_new: 0.0
+  dwa_recovery_steps: 0

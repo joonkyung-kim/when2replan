@@ -95,7 +95,7 @@ class CommittedStartPlanner:
         :return: predicted positions at t + 0.1 ... t + 1.0 size: (10, 2), None for a replan without latency
         """
         history = self._recorder.history
-        if len(history) < self._latency_steps:
+        if self._latency_steps <= 0 or len(history) < self._latency_steps:
             return None
         pos, predicted = history[-self._latency_steps]
         if predicted is None or not np.allclose(pos, start, atol=1e-9):

@@ -1,0 +1,1313 @@
+- robot: 0
+  outcome: goal
+  time: 25.1
+  replans: 2
+  travel: 41.38017661523493
+  min_dist: 4.3237408026663005
+  cycles:
+  - cycle: 1
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 22.42
+    cost_new: 22.96
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 2
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 21.4
+    cost_new: 21.32
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 3
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 20.29
+    cost_new: 20.02
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 4
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 19.11
+    cost_new: 18.73
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 5
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 19.92
+    cost_new: 20.04
+    rank: 0
+    parts:
+      delay_current: 2.0
+      delay_new: 2.0
+  - cycle: 6
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 18.87
+    cost_new: 18.54
+    rank: 0
+    parts:
+      delay_current: 2.0
+      delay_new: 2.0
+  - cycle: 7
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 19.59
+    cost_new: 21.45
+    rank: 0
+    parts:
+      delay_current: 4.0
+      delay_new: 6.0
+  - cycle: 8
+    holder: 0
+    bid: 1.62
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 20.88
+    cost_new: 19.26
+    rank: 0
+    parts:
+      delay_current: 6.0
+      delay_new: 0.0
+  - cycle: 9
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 18.48
+    cost_new: 19.26
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 10
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 18.43
+    cost_new: 18.82
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 11
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 17.51
+    cost_new: 17.13
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 12
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 16.12
+    cost_new: 15.79
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 13
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 14.87
+    cost_new: 14.61
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 14
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 12.97
+    cost_new: 12.73
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 15
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 11.72
+    cost_new: 11.46
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 16
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 10.92
+    cost_new: 11.29
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 17
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 9.82
+    cost_new: 9.55
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 18
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 8.66
+    cost_new: 8.3
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 19
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 7.34
+    cost_new: 7.05
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 20
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 6.05
+    cost_new: 5.78
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 21
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 4.78
+    cost_new: 4.53
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 22
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 3.61
+    cost_new: 3.34
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 23
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 2.34
+    cost_new: 2.09
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 24
+    holder: 0
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 1.74
+    cost_new: .inf
+    rank: 2
+  dwa_recovery_steps: 3
+- robot: 1
+  outcome: goal
+  time: 36.9
+  replans: 9
+  travel: 38.61992794906044
+  min_dist: 4.6536277729178055
+  cycles:
+  - cycle: 0
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 28.62
+    cost_new: 29.36
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 1
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 28.09
+    cost_new: 28.4
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 2
+    holder: 1
+    bid: 0.93
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 27.03
+    cost_new: 26.09
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 3
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 24.92
+    cost_new: 24.56
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 4
+    holder: 1
+    bid: 0.53
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 23.74
+    cost_new: 23.21
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 5
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 24.64
+    cost_new: 24.33
+    rank: 1
+    parts:
+      delay_current: 2.0
+      delay_new: 2.0
+  - cycle: 6
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 24.42
+    cost_new: 24.18
+    rank: 1
+    parts:
+      delay_current: 2.0
+      delay_new: 2.0
+  - cycle: 7
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 26.28
+    cost_new: 26.18
+    rank: 1
+    parts:
+      delay_current: 4.0
+      delay_new: 4.0
+  - cycle: 8
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 26.16
+    cost_new: 26.25
+    rank: 1
+    parts:
+      delay_current: 4.0
+      delay_new: 4.0
+  - cycle: 9
+    holder: 1
+    bid: 2.2
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 24.14
+    cost_new: 21.94
+    rank: 1
+    parts:
+      delay_current: 2.0
+      delay_new: 0.0
+  - cycle: 10
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 20.79
+    cost_new: 20.7
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 11
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 21.46
+    cost_new: 22.38
+    rank: 1
+    parts:
+      delay_current: 2.0
+      delay_new: 4.0
+  - cycle: 12
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 20.16
+    cost_new: 21.86
+    rank: 1
+    parts:
+      delay_current: 2.0
+      delay_new: 4.0
+  - cycle: 13
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 19.38
+    cost_new: 19.86
+    rank: 1
+    parts:
+      delay_current: 2.0
+      delay_new: 2.0
+  - cycle: 14
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 19.22
+    cost_new: 19.89
+    rank: 0
+    parts:
+      delay_current: 2.0
+      delay_new: 2.0
+  - cycle: 15
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 19.09
+    cost_new: 21.86
+    rank: 0
+    parts:
+      delay_current: 2.0
+      delay_new: 4.0
+  - cycle: 16
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 19.03
+    cost_new: 21.9
+    rank: 0
+    parts:
+      delay_current: 2.0
+      delay_new: 4.0
+  - cycle: 17
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 17.08
+    cost_new: 17.71
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 18
+    holder: 1
+    bid: 0.54
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 18.81
+    cost_new: 18.26
+    rank: 0
+    parts:
+      delay_current: 2.0
+      delay_new: 0.0
+  - cycle: 19
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 17.78
+    cost_new: 18.03
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 2.0
+  - cycle: 20
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 18.07
+    cost_new: 18.68
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 2.0
+  - cycle: 21
+    holder: 1
+    bid: 1.15
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 17.99
+    cost_new: 16.84
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 22
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 16.04
+    cost_new: 16.9
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 23
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 16.04
+    cost_new: 16.9
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 24
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 16.13
+    cost_new: 16.65
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 25
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 15.72
+    cost_new: 16.28
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 26
+    holder: 1
+    bid: 0.67
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 15.16
+    cost_new: 14.48
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 27
+    holder: 1
+    bid: 0.69
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 14.7
+    cost_new: 14.01
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 28
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 12.63
+    cost_new: 12.19
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 29
+    holder: 1
+    bid: 1.23
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 11.42
+    cost_new: 10.19
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 30
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 9.15
+    cost_new: 8.77
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 31
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 7.84
+    cost_new: 7.53
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 32
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 6.47
+    cost_new: 6.03
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 33
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 5.14
+    cost_new: 4.8
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 34
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 3.88
+    cost_new: 3.61
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 35
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 2.6
+    cost_new: 2.3
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 36
+    holder: 1
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 1.34
+    cost_new: 1.03
+    rank: 0
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  dwa_recovery_steps: 8
+- robot: 2
+  outcome: goal
+  time: 25.900000000000002
+  replans: 8
+  travel: 39.17349680017944
+  min_dist: 5.392443245077767
+  cycles:
+  - cycle: 0
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 28.6
+    cost_new: 29.05
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 1
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 27.96
+    cost_new: 27.78
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 2
+    holder: 2
+    bid: 1.07
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 26.71
+    cost_new: 25.64
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 3
+    holder: 2
+    bid: 0.65
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 24.85
+    cost_new: 24.19
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 4
+    holder: 2
+    bid: 1.2
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 23.51
+    cost_new: 22.31
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 5
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 21.31
+    cost_new: 23.1
+    rank: 2
+    parts:
+      delay_current: 0.0
+      delay_new: 2.0
+  - cycle: 6
+    holder: 2
+    bid: 0.52
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 22.17
+    cost_new: 21.65
+    rank: 2
+    parts:
+      delay_current: 2.0
+      delay_new: 2.0
+  - cycle: 7
+    holder: 2
+    bid: 2.45
+    replan: 1
+    blocked: true
+    conflict: false
+    cost_current: 23.05
+    cost_new: 20.6
+    rank: 2
+    parts:
+      delay_current: 4.0
+      delay_new: 4.0
+  - cycle: 8
+    holder: 2
+    bid: 2.04
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 22.64
+    cost_new: 20.6
+    rank: 2
+    parts:
+      delay_current: 4.0
+      delay_new: 4.0
+  - cycle: 9
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 19.78
+    cost_new: 23.13
+    rank: 2
+    parts:
+      delay_current: 4.0
+      delay_new: 4.0
+  - cycle: 10
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 19.75
+    cost_new: 22.5
+    rank: 2
+    parts:
+      delay_current: 4.0
+      delay_new: 4.0
+  - cycle: 11
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: true
+    conflict: false
+    cost_current: 19.73
+    cost_new: 22.43
+    rank: 2
+    parts:
+      delay_current: 4.0
+      delay_new: 4.0
+  - cycle: 12
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 19.57
+    cost_new: 19.16
+    rank: 2
+    parts:
+      delay_current: 4.0
+      delay_new: 0.0
+  - cycle: 13
+    holder: 2
+    bid: 0.67
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 16.38
+    cost_new: 15.7
+    rank: 2
+    parts:
+      delay_current: 2.0
+      delay_new: 0.0
+  - cycle: 15
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 13.8
+    cost_new: 13.53
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 16
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 12.52
+    cost_new: 12.28
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 17
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 11.27
+    cost_new: 11.03
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 18
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 10.02
+    cost_new: 9.78
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 19
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 8.78
+    cost_new: 8.48
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 20
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 7.62
+    cost_new: 7.59
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 21
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 6.24
+    cost_new: 5.96
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 22
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 5.0
+    cost_new: 4.71
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 23
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 3.72
+    cost_new: 3.46
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 24
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 2.46
+    cost_new: 2.21
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 25
+    holder: 2
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 1.21
+    cost_new: 0.96
+    rank: 1
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  dwa_recovery_steps: 0
+- robot: 3
+  outcome: goal
+  time: 21.5
+  replans: 5
+  travel: 37.08261949270077
+  min_dist: 4.3237408026663005
+  cycles:
+  - cycle: 0
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 28.41
+    cost_new: 28.86
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 1
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 27.53
+    cost_new: 27.28
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 2
+    holder: 3
+    bid: 1.36
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 26.39
+    cost_new: 25.03
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 3
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 24.15
+    cost_new: 23.73
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 4
+    holder: 3
+    bid: 1.27
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 22.8
+    cost_new: 21.53
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 5
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 20.57
+    cost_new: 20.22
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 6
+    holder: 3
+    bid: 1.46
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 19.58
+    cost_new: 18.12
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 7
+    holder: 3
+    bid: 1.95
+    replan: 1
+    blocked: false
+    conflict: false
+    cost_current: 16.98
+    cost_new: 15.02
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 8
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 13.97
+    cost_new: 13.65
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 9
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 12.74
+    cost_new: 12.4
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 10
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 11.38
+    cost_new: 11.09
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 11
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 10.1
+    cost_new: 10.38
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 12
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 9.85
+    cost_new: 10.06
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 13
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 9.84
+    cost_new: 10.16
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 14
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 9.13
+    cost_new: 8.66
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 15
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 7.57
+    cost_new: 7.19
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 16
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 6.2
+    cost_new: 5.91
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 17
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 4.97
+    cost_new: 4.7
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 18
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 3.93
+    cost_new: 3.54
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 19
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 2.71
+    cost_new: 2.59
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  - cycle: 20
+    holder: 3
+    bid: 0.0
+    replan: 0
+    blocked: false
+    conflict: false
+    cost_current: 1.45
+    cost_new: 1.09
+    rank: 3
+    parts:
+      delay_current: 0.0
+      delay_new: 0.0
+  dwa_recovery_steps: 2
