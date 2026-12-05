@@ -31,7 +31,7 @@
     --planner hybrid_astar: Hybrid A* (ma_replan/hybrid_astar.py) instead of the Dijkstra global planner, forward
     arcs with a minimum turning radius, for every variant
 
-    --planner spacetime [--timing measured|tracker]: *_shared variants only. A space-time A* over (x, y, 1 s time bins) with the other robots'
+    --planner spacetime [--timing measured|tracker|start|start_tracker]: *_shared variants only. A space-time A* over (x, y, 1 s time bins) with the other robots'
     predicted discs in each bin, which can wait (ma_replan/spacetime.py), before TimedDijkstra. The shared paths
     carry the plan's times, and DWA stops at a wait point until its departure time. The plans taken are saved in
     spacetime/<variant>_seed<seed>_plans.pkl (experiments/explanation/plot_spacetime.py draws them)
@@ -44,6 +44,28 @@
     --moving_speed V (with --timing measured): the cruising speed of a plan is the mean of the robot's speeds of at least V
     m/s over the last MEASURE_WINDOW (spacetime.MOVING_SPEED, 0.3 by default; 1.0 leaves out most of the speeding up
     and slowing down). Before MIN_SAMPLES such speeds the plan speed is shared.SPEED (--speed)
+
+    --horizon td (with --planner spacetime): the conflicts of the bids and the other robots in the space-time search are
+    looked at only up to T_d = N T_c + T_lat + v_max / a_max ahead (coordination_horizon), not shared.HORIZON = 15 s.
+    --horizon S: up to S seconds
+    --progress (with --planner spacetime): a prediction along another robot's timed path goes at the rate the robot
+    kept to its times over the last second (shared.PROGRESS), the robot's own remaining times too
+    --hold (with --planner spacetime): a robot that does not replan in a cycle and whose first conflict is sooner than
+    T_c + T_lat + v_max / a_max stops (a wait of one cycle, apply_waits) if the other robot of the conflict bid more in
+    the previous cycle (bid, then robot id): no replan could clear the conflict in time (hold_if_late)
+
+    --planner spacetime runs ST + judge (spacetime.JUDGE, the default): the search avoids by the bid's conflict check
+    (discs over the check's time window, the plan checked with first_conflict and repaired as TimedDijkstra does, the
+    new path's penalty if a conflict is left), with the check's time window +-0.5 s (shared.TIME_WINDOW, every robot)
+    and the repair limit 4 (shared.MAX_REPAIRS) (spacetime.set_judge). --no_st_judge: the search as before the judge
+    (discs over +-0.5 s around a bin, no check), the window +-1 s and the limit 8 as for Dijkstra; the space-time
+    runs before 2026-12-04 (st_sweep*, ...) are this
+
+    --scan_robots drop (with --planner spacetime): the scan points of the other robots (scan cells within VISIBLE_DIST of
+    another robot, free on the static map) are taken out of the map of every global plan, the bids', the adopted
+    plans' and the fallback TimedDijkstra's (shared.SCAN_ROBOTS). The other robots are then only their predicted
+    discs and conflict repairs, not obstacles at every time. The results have spacetime.scan_robots: maps, dropped and
+    kept scan cells. Default keep: the map as the env gives it
 
     --dwa unicycle|recovery|unicycle_recovery: options of DWA (ma_replan/dwa_options.py), no lateral motion and/or
     turning in place towards the path when no forward candidate is chosen. The results then have dwa_recovery_steps
@@ -82,6 +104,7 @@ from ma_replan.video import grid_video
 
 # robot 0 and the others in robot 0's video, the colors of when2replan's visualizer
 ROBOT_COLORS = ["#2c962c", "#8c564b", "#e377c2", "#17becf", "#28288c", "#00806e", "#6e6e6e", "#8c1450"]
+HOLD_TIME: Optional[float] = None  # [s] --hold: T_c + T_lat + v_max / a_max, set by run_variant, None: no hold
 VARIANTS = ["time_current", "time_committed", "merit_current", "merit_committed", "merit_shared", "rr_committed",
             "rr_shared", "merit_measured", "rr_measured"]
 
@@ -141,6 +164,48 @@ def collision_record(rec: dict) -> dict:
     return dict(collision=rec["collision"],
                 robot_contacts=[dict(robot=c["robot"], start=c["start"], end=c["end"], min_dist=round(c["min_dist"], 3))
                                 for c in contacts])
+
+
+def coordination_horizon(num_robots: int, cycle_steps: int, latency_steps: int, dt: float) -> float:
+    """
+    T_d = N T_c + T_lat + v_max / a_max: a robot may wait up to N cycles for the token (the bid rule leaves out only
+    the last holder, so this is not guaranteed), its new path is used T_lat after, and stopping from v_max takes
+    v_max / a_max. Conflicts further ahead can still be cleared by a later replan
+    """
+    from ma_replan.unicycle_tracker import MAX_ACCEL
+
+    return num_robots * cycle_steps * dt + latency_steps * dt + shared.MAX_SPEED / MAX_ACCEL
+
+
+def hold_if_late(env, token, board, clock, robot_id: int, cycle: int, cycle_steps: int) -> Optional[int]:
+    """
+    --hold, in a cycle the robot does not replan: if the first conflict of its path (compute_bid) is sooner than
+    HOLD_TIME and the other robot of the conflict is still driving and had the higher (bid, robot id) in the previous
+    cycle, the robot stops for one cycle: a wait at the point its stopping distance v^2 / (2 a_max) ahead, until the
+    next cycle, when this is decided again. Its plan and the shared path stay, the others see it fall behind with
+    --progress. The holds of earlier cycles are dropped
+    :return: the other robot if the robot holds, else None
+    """
+    from ma_replan.unicycle_tracker import MAX_ACCEL
+
+    now = clock[0] * board.dt
+    waits = [w for w in env.__dict__.get("_spacetime_waits") or [] if not w.get("hold")]
+    conflict = env.__dict__.get("_last_conflict")
+    held = None
+    if conflict is not None and conflict[0] - now < HOLD_TIME:
+        other = conflict[1]
+        bids = token.bids.get(cycle - 1, {})
+        if not token.is_done(other, cycle) and (bids.get(robot_id, 0.0), robot_id) < (bids.get(other, -np.inf), other):
+            path = np.asarray(env._previous_global_path[0], dtype=float)
+            nearest = int(np.argmin(np.linalg.norm(path - np.asarray(env._simulator._robot_state.pos), axis=1)))
+            _, speed, _ = shared.tracker_state(env)
+            cum = shared.arc_length(path)
+            index = min(int(np.searchsorted(cum, cum[nearest] + speed ** 2 / (2.0 * MAX_ACCEL))), len(path) - 1)
+            waits.insert(0, dict(index=index, xy=path[index], arrive=now, depart=now + cycle_steps * board.dt,
+                                 hold=True))
+            held = int(other)
+    env.__dict__["_spacetime_waits"] = waits
+    return held
 
 
 def run_robot(robot_id, method, committed, env, recorder, planner, token, exchanger, results, cycle_steps, safe_dist,
@@ -222,6 +287,12 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
                     log.append(dict(cycle=cycle, holder=holder, bid=round(float(bid), 2), replan=action,
                                     blocked=is_blocked, conflict=is_conflict, cost_current=round(float(cost_current), 2),
                                     cost_new=round(float(cost_new), 2)))
+                    if HOLD_TIME is not None:
+                        conflict = env.__dict__.get("_last_conflict")
+                        log[-1]["conflict_time"] = None if conflict is None else round(conflict[0] - clock[0] * board.dt, 2)
+                        log[-1]["conflict_robot"] = None if conflict is None else int(conflict[1])
+                        log[-1]["hold"] = None if action else hold_if_late(env, token, board, clock, robot_id, cycle,
+                                                                           cycle_steps)
                     parts = env.__dict__.pop("_bid_parts", None)  # BID = "time" / "time_now" only
                     if parts is not None:
                         log[-1]["parts"] = parts
@@ -256,7 +327,7 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
                 timing: Optional[str] = None, positions: Optional[str] = None,
                 planner: Optional[str] = None, dwa: Optional[str] = None, bid: Optional[str] = None,
                 penalty: Optional[str] = None, coordination: Optional[str] = None,
-                order: Optional[str] = None) -> Optional[str]:
+                order: Optional[str] = None, scan_robots: Optional[str] = None) -> Optional[str]:
     """
     :param speed: assumed speed along the shared paths instead of shared.SPEED, for this robot's own path too
     :param tie_break: shared.TIE_BREAK instead of the default
@@ -268,7 +339,13 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
     :param penalty: merit_token.PENALTY, "wait" only with a time bid
     :param coordination: "cells": the robots reserve the cells of the map before entering them
         (ma_replan/cell_coordination.py), for every variant
+    :param scan_robots: shared.SCAN_ROBOTS, "drop" only with planner "spacetime": the scan points of the other robots
+        are taken out of the maps of the global plans
     """
+    if scan_robots not in (None, "keep", "drop"):
+        raise ValueError(f"unknown scan_robots {scan_robots}")
+    if scan_robots == "drop" and planner != "spacetime":
+        raise ValueError("--scan_robots drop needs --planner spacetime")
     if coordination not in (None, "cells"):
         raise ValueError(f"unknown coordination {coordination}")
     coordinator = None
@@ -309,7 +386,7 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
     if use_spacetime:
         from ma_replan import spacetime
 
-        if timing not in (None, "speed", "measured", "tracker"):
+        if timing not in (None, "speed", "measured", "tracker", "start", "start_tracker"):
             raise ValueError(f"unknown timing {timing} for --planner spacetime")
         spacetime.TIME_MODEL = timing or "speed"  # the times of the plans; shared.TIMING marks the paths with waits
         if "MA_REPLAN_MOVING_SPEED" in os.environ:  # --moving_speed
@@ -317,8 +394,8 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
                 raise ValueError("--moving_speed is for --timing measured")
             spacetime.MOVING_SPEED = float(os.environ["MA_REPLAN_MOVING_SPEED"])
         timing = "spacetime"
-    elif timing == "measured":
-        raise ValueError("--timing measured is for --planner spacetime, use the *_measured variants otherwise")
+    elif timing in ("measured", "start", "start_tracker"):
+        raise ValueError(f"--timing {timing} is for --planner spacetime" + (", use the *_measured variants otherwise" if timing == "measured" else ""))
     wait_stats = []
     if dwa is not None:
         from ma_replan.dwa_options import OPTIONS as DWA_OPTIONS
@@ -350,7 +427,26 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
     if "MA_REPLAN_LATENCY" in os.environ:  # --latency: steps from the request for a path to its use, 10 by default
         common["global_planner_calculation_interval"] = int(os.environ["MA_REPLAN_LATENCY"])
     latency_steps = common["global_planner_calculation_interval"] - 1
+    if scan_robots is not None:
+        shared.SCAN_ROBOTS = scan_robots
+        shared.MAP_LAG = latency_steps
     safe_dist = common["robot_radius"] + common["inflation_radius"]
+    global HOLD_TIME
+    dt = common["control_interval_time"]
+    horizon = os.environ.get("MA_REPLAN_HORIZON")  # --horizon
+    progress = os.environ.get("MA_REPLAN_PROGRESS") == "1"  # --progress
+    hold = os.environ.get("MA_REPLAN_HOLD") == "1"  # --hold
+    st_judge = os.environ.get("MA_REPLAN_ST_JUDGE", "1") != "0"  # on by default, "0" with --no_st_judge
+    if (horizon is not None or progress or hold) and not use_spacetime:
+        raise ValueError("--horizon, --progress and --hold are for --planner spacetime")
+    if use_spacetime:
+        spacetime.set_judge(st_judge)
+    if horizon is not None:
+        shared.HORIZON = coordination_horizon(num_robots, cycle_steps, latency_steps, dt) if horizon == "td" else float(horizon)
+    shared.PROGRESS = progress
+    from ma_replan.unicycle_tracker import MAX_ACCEL
+
+    HOLD_TIME = cycle_steps * dt + latency_steps * dt + shared.MAX_SPEED / MAX_ACCEL if hold else None
 
     set_random_seed(seed)
     exchanger = mr.RobotStateExchanger(num_robots, seed)
@@ -387,6 +483,9 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
             tracker = shared.SpeedTracker(robot_id, num_robots, board, env, clock, measured=start == "measured")
             trackers.append(tracker)
             shared.count_steps(env._simulator, clock, tracker)
+            if shared.PROGRESS:
+                shared.record_track(env._simulator, board, robot_id, clock)
+                env.__dict__["_progress"] = (board, robot_id)
             shared.patch_dwa(env._local_planner, robot_id, num_robots, board, env, clock, tracker)
             if use_spacetime:
                 from ma_replan import spacetime
@@ -492,10 +591,13 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
                 time_model=spacetime.TIME_MODEL,
                 mean_plan_speed=round(float(np.mean(st["speeds"])), 2) if st["speeds"] else None,
                 retimed=st["retimed"], retime_rejected=st["retime_rejected"],
+                judged=st["judged"], judge_repairs=st["repairs"], judge_conflicts_left=st["conflicts_left"],
                 adopted=len(planners[robot_id].adopted),
                 adopted_with_waits=sum(1 for p in planners[robot_id].adopted if p["waits"]),
                 mean_search_ms=round(1000 * float(np.mean(st["seconds"])), 1) if st["seconds"] else None,
                 max_search_ms=round(1000 * float(np.max(st["seconds"])), 1) if st["seconds"] else None)
+            if shared.SCAN_ROBOTS == "drop":
+                summary[-1]["spacetime"]["scan_robots"] = dict(planners[robot_id]._planner.scan_stats)
             lines.append(f"  spacetime: {summary[-1]['spacetime']}")
     if method in TOKEN_METHODS:
         holders = [token.holder(c) for c in sorted(token.bids)]
@@ -578,7 +680,7 @@ def main() -> None:
                         help=f"assumed speed along the shared paths [m/s], default {shared.SPEED}")
     parser.add_argument("--tie_break", type=str, default=None, choices=("order", "distance"),
                         help=f"conflicts at the same time in TimedDijkstra, default {shared.TIE_BREAK}")
-    parser.add_argument("--timing", type=str, default=None, choices=("speed", "tracker", "measured"),
+    parser.add_argument("--timing", type=str, default=None, choices=("speed", "tracker", "measured", "start", "start_tracker"),
                         help=f"times along the shared and own paths, default {shared.TIMING}. measured: only with "
                              "--planner spacetime (the plan's speed is the robot's own cruising speed)")
     parser.add_argument("--positions", type=str, default=None, choices=("exact", "none", "visible"),
@@ -614,6 +716,22 @@ def main() -> None:
                              "speed, default 0.3 (spacetime.MOVING_SPEED)")
     parser.add_argument("--dwa", type=str, default=None, choices=("unicycle", "recovery", "unicycle_recovery"),
                         help="option of DWA (ma_replan/dwa_options.py), default DWA as it is")
+    parser.add_argument("--horizon", type=str, default=None,
+                        help="with --planner spacetime: how far ahead conflicts are looked at, td: N T_c + T_lat + "
+                             "v_max / a_max (coordination_horizon), or seconds. Default shared.HORIZON (15 s)")
+    parser.add_argument("--progress", action="store_true",
+                        help="with --planner spacetime: predictions at each robot's progress rate on its times")
+    parser.add_argument("--scan_robots", type=str, default=None, choices=("keep", "drop"),
+                        help="with --planner spacetime: the other robots in the scan of a global plan's map are "
+                             "obstacles at every time (keep, default) or taken out of the map (drop): then only their "
+                             "predicted discs, in the space-time search and in the fallback TimedDijkstra")
+    parser.add_argument("--no_st_judge", action="store_true",
+                        help="with --planner spacetime: without the judge (default: ST + judge, the search avoids by "
+                             "the bid's conflict check, the check's window +-0.5 s and the repair limit 4); then the "
+                             "window +-1 s and the limit 8, as for Dijkstra")
+    parser.add_argument("--hold", action="store_true",
+                        help="with --planner spacetime: stop for a cycle when a conflict comes too soon for a replan "
+                             "and the other robot has the higher bid (hold_if_late)")
     args = parser.parse_args()
     if args.out_dir is None:
         args.out_dir = os.path.join(OUTPUT_DIR, "token_replan", f"{args.robots}robot")
@@ -629,6 +747,16 @@ def main() -> None:
             args.out_dir += f"_planner{args.planner}"
         if args.dwa is not None:
             args.out_dir += f"_dwa{args.dwa}"
+        if args.horizon is not None:
+            args.out_dir += f"_horizon{args.horizon}"
+        if args.progress:
+            args.out_dir += "_progress"
+        if args.hold:
+            args.out_dir += "_hold"
+        if args.no_st_judge:
+            args.out_dir += "_nojudge"
+        if args.scan_robots == "drop":
+            args.out_dir += "_scandrop"
         if args.bid is not None and args.bid != "length":
             args.out_dir += f"_bid{args.bid}"
         if args.penalty is not None and args.penalty != "length":
@@ -660,12 +788,26 @@ def main() -> None:
         if args.planner != "spacetime" or args.timing != "measured":
             parser.error("--moving_speed needs --planner spacetime --timing measured")
         os.environ["MA_REPLAN_MOVING_SPEED"] = str(args.moving_speed)
+    if args.scan_robots == "drop" and args.planner != "spacetime":
+        parser.error("--scan_robots drop needs --planner spacetime")
+    if (args.horizon is not None or args.progress or args.hold or args.no_st_judge) and args.planner != "spacetime":
+        parser.error("--horizon, --progress, --hold and --no_st_judge need --planner spacetime")
+    if args.horizon is not None:
+        if args.horizon != "td":
+            float(args.horizon)
+        os.environ["MA_REPLAN_HORIZON"] = args.horizon
+    if args.progress:
+        os.environ["MA_REPLAN_PROGRESS"] = "1"
+    if args.hold:
+        os.environ["MA_REPLAN_HOLD"] = "1"
+    os.environ["MA_REPLAN_ST_JUDGE"] = "0" if args.no_st_judge else "1"
     # one process per variant: the robots of a run share threads and the numpy global random state
     with multiprocessing.get_context("spawn").Pool(len(args.variants)) as pool:
         videos = pool.starmap(
             run_variant,
             [(v, args.seed, args.out_dir, args.robots, not args.no_video, args.speed, args.tie_break, args.timing,
-              args.positions, args.planner, args.dwa, args.bid, args.penalty, args.coordination, args.order) for v in args.variants],
+              args.positions, args.planner, args.dwa, args.bid, args.penalty, args.coordination, args.order,
+              args.scan_robots) for v in args.variants],
         )
     if not args.no_video and len(videos) in (3, 4):
         save_path = output_file(args.out_dir, "grid", f"grid_{'_'.join(args.variants)}_seed{args.seed}.mp4"

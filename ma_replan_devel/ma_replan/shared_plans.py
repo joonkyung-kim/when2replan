@@ -42,6 +42,10 @@ ROBOT_RADIUS = 1.0
 CONFLICT_DIST = 2.3  # [m] centers closer than this at the same time are a conflict of the global paths
 TIME_WINDOW = 1.0  # [s] a conflict is checked at t - TIME_WINDOW, t, t + TIME_WINDOW, the speed is only a guess
 HORIZON = 15.0  # [s] conflicts further in the future are not checked
+# timed paths: a prediction goes along the path at the rate the robot kept to its times over the last PROGRESS_WINDOW
+# (progress rate rho = schedule time gained / real time, 1 while the path is newer than that), not at rate 1
+PROGRESS = False
+PROGRESS_WINDOW = 1.0  # [s] one token cycle
 DISC_RADIUS = 1.3  # [m] obstacle disc for another robot, Dijkstra adds this robot's radius and inflation
 MAX_REPAIRS = 8
 DWA_DIST = 2.2  # [m]
@@ -61,6 +65,11 @@ TIMING = "speed"
 #          and when it last saw it, or from the start of the path if that path was sent after. Not with measured speeds
 POSITIONS = "exact"
 VISIBLE_DIST = ROBOT_RADIUS + 0.3  # [m] a scan point this close to another robot's center: the robot is seen
+# the other robots in the lidar scan of a global plan's map (static map + scan): "keep": obstacles at every time of
+# the plan; "drop": their scan points are taken out of the map (TimedDijkstra.set_costmap), the other robots are then
+# only their predicted discs (space-time search) and the conflict repairs (TimedDijkstra, the fallback)
+SCAN_ROBOTS = "keep"
+MAP_LAG = 9  # [steps] the map of an adopted plan is from the request, this many steps before set_costmap
 
 
 def arc_length(path: np.ndarray) -> np.ndarray:
@@ -78,6 +87,7 @@ class PlanBoard:
         self.posts: Dict[int, List[Tuple[int, np.ndarray, np.ndarray, Optional[np.ndarray], int]]] = {
             r: [] for r in range(num_robots)}
         self.done_step: Dict[int, int] = {}
+        self.track: Dict[int, Dict[int, np.ndarray]] = {r: {} for r in range(num_robots)}  # robot -> step -> position
         self.num_messages = 0
         self.num_floats = 0  # size of the messages: start time + path points
 
@@ -102,6 +112,39 @@ class PlanBoard:
             if post_step < step:
                 return path, cum, times, start_step
         return None
+
+    def record(self, robot_id: int, step: int, pos) -> None:
+        """
+        Where the robot is after a simulator step (record_track), for progress_rate
+        """
+        self.track[robot_id][step] = np.array(pos, dtype=float)
+
+    def _anchor(self, path, path_times, start_step: int, pos, step: int) -> float:
+        """
+        Time along a timed path (from path[0]) of a robot at pos at this step, as predict anchors it
+        """
+        nearest = int(np.argmin(np.linalg.norm(path - np.asarray(pos, dtype=float), axis=1)))
+        if TIMING == "spacetime":
+            return wait_anchor(path, path_times, nearest, step * self.dt - start_step * self.dt)
+        return float(path_times[nearest])
+
+    def progress_rate(self, robot_id: int, step: int, pos, path: Optional[np.ndarray] = None) -> float:
+        """
+        PROGRESS: rho = (anchor now - anchor PROGRESS_WINDOW ago) / PROGRESS_WINDOW on the robot's latest timed path,
+        at least 0. 1 without PROGRESS, without times, or if the path changed (or started) within the window
+        :param path: the path the caller means (its own schedule), 1 if the latest message has another one
+        """
+        post = self.visible(robot_id, step)
+        if not PROGRESS or post is None or post[2] is None or (path is not None and post[0] is not path):
+            return 1.0
+        back = step - int(round(PROGRESS_WINDOW / self.dt))
+        before = self.visible(robot_id, back)
+        if before is None or before[0] is not post[0] or post[3] > back or back not in self.track[robot_id]:
+            return 1.0
+        path, _, path_times, start_step = post
+        now = self._anchor(path, path_times, start_step, pos, step)
+        then = self._anchor(path, path_times, start_step, self.track[robot_id][back], back)
+        return max((now - then) / ((step - back) * self.dt), 0.0)
 
     def predict(
         self, robot_id: int, seen_pos: np.ndarray, step: int, times: np.ndarray, speed: Optional[float] = None
@@ -139,7 +182,9 @@ class PlanBoard:
                 # a wait is a point repeated with its arrival and departure times: the time of the position is
                 # the time since the start of the path, within the wait
                 anchor = wait_anchor(path, path_times, nearest, anchor_step * self.dt - start_step * self.dt)
-            t = np.clip(anchor + times - anchor_step * self.dt, anchor, path_times[-1])
+            # PROGRESS (exact positions): on at the rate the robot kept to its times over the last window
+            rate = self.progress_rate(robot_id, step, seen_pos) if PROGRESS and anchor_step == step else 1.0
+            t = np.clip(anchor + rate * (times - anchor_step * self.dt), anchor, path_times[-1])
             return np.stack((np.interp(t, path_times, path[:, 0]), np.interp(t, path_times, path[:, 1])), axis=1)
         s = np.clip(cum[nearest] + speed * (times - anchor_step * self.dt), cum[nearest], cum[-1])
         return np.stack((np.interp(s, cum, path[:, 0]), np.interp(s, cum, path[:, 1])), axis=1)
@@ -161,7 +206,8 @@ def wait_anchor(path: np.ndarray, path_times: np.ndarray, nearest: int, elapsed:
 def own_timed_remaining(env, pos: np.ndarray, now: float):
     """
     The rest of this robot's own schedule (TIMING = "spacetime", set by spacetime.SpaceTimePostingPlanner), anchored
-    at its position now as the others anchor it (PlanBoard.predict)
+    at its position now as the others anchor it (PlanBoard.predict), with PROGRESS at its progress rate as the
+    others predict it (env._progress = (board, robot id), set by experiments/token_replan.py)
     :return: (path, times from now) or None without a schedule
     """
     schedule = env.__dict__.get("_own_schedule")
@@ -173,7 +219,15 @@ def own_timed_remaining(env, pos: np.ndarray, now: float):
     while first > 0 and np.array_equal(path[first - 1], path[nearest]):
         first -= 1
     anchor = wait_anchor(path, abs_times, nearest, now)
-    return path[first:], np.maximum(abs_times[first:] - anchor, 0.0)
+    times = np.maximum(abs_times[first:] - anchor, 0.0)
+    progress = env.__dict__.get("_progress")
+    if PROGRESS and progress is not None:
+        board, robot_id = progress
+        rate = board.progress_rate(robot_id, int(round(now / board.dt)), pos, path=path)
+        if rate <= 0.0:  # predicted to stay where it is
+            return np.repeat(path[first:first + 1], 2, axis=0), np.array([0.0, HORIZON + TIME_WINDOW])
+        times = times / rate
+    return path[first:], times
 
 
 def seen_robots(env, robot_id: int, num_robots: int) -> Dict[int, np.ndarray]:
@@ -322,15 +376,16 @@ def shared_times(env, path: np.ndarray, committed_steps: int) -> Optional[np.nda
 
 def first_conflict(board: PlanBoard, path: np.ndarray, t0: float, seen: Dict[int, np.ndarray], step: int,
                    speeds: Optional[Dict[int, float]] = None, path_times: Optional[np.ndarray] = None,
-                   horizon: float = HORIZON):
+                   horizon: Optional[float] = None):
     """
     First time a path followed from t0 comes within CONFLICT_DIST of another robot's shared plan
     Robots in conflict at the same earliest time are told apart by TIE_BREAK
     :param speeds: speed of each other robot, SPEED if None
     :param path_times: times along the path from path[0] (own_times), at SPEED if None
-    :param horizon: conflicts later than t0 + horizon are not checked
+    :param horizon: conflicts later than t0 + horizon are not checked, HORIZON (as it is now) if None
     :return: (time, robot id) or None
     """
+    horizon = HORIZON if horizon is None else horizon
     cum = arc_length(path)
     times = t0 + (cum / SPEED if path_times is None else path_times)
     mask = times <= t0 + horizon
@@ -383,13 +438,56 @@ class TimedDijkstra:
         self._base = None
         self.last_conflict = False
         self.num_repairs = 0
+        # SCAN_ROBOTS = "drop": the positions of the others at the last steps, the scan cells taken out of the maps
+        # and the scan cells left in them (not within VISIBLE_DIST of another robot)
+        self._seen_history: Dict[int, Dict[int, np.ndarray]] = {}
+        self.scan_stats = dict(maps=0, dropped=0, kept=0)
 
     def __getattr__(self, name):
         return getattr(self._planner, name)
 
     def set_costmap(self, cost_map) -> None:
+        if SCAN_ROBOTS == "drop":
+            cost_map = self._drop_scan_robots(cost_map)
         self._base = cost_map
         self._planner.set_costmap(cost_map)
+
+    def _drop_scan_robots(self, cost_map):
+        """
+        The map without the scan points of the other robots: the cells occupied in the map but free in the static map
+        within VISIBLE_DIST of another robot. The map is from the scan of now (a bid) or of MAP_LAG steps ago (the env
+        sets the map of a replan after its rollout on the old path, with the observation from before it), so the
+        positions of both steps are used. The robot that sees another robot knows where it is (as POSITIONS =
+        "visible"), the positions are read from the simulator
+        """
+        from navigation_stack_py.utils import MapHandler
+
+        step = self._clock[0]
+        history = self._seen_history
+        history[step] = seen_robots(self._env, self._robot_id, self._num_robots)
+        for old in [s for s in history if s < step - MAP_LAG]:
+            del history[old]
+        occupancy = cost_map.get_map_as_np("occupancy")
+        static = self._env._simulator._static_map.get_map_as_np("occupancy")
+        scan_only = (occupancy != 0) & (static == 0)
+        self.scan_stats["maps"] += 1
+        if not scan_only.any():
+            return cost_map
+        cells = np.argwhere(scan_only)
+        points = cost_map.index_array2pose_array(cells)[0]
+        centers = [p for s in (step, step - MAP_LAG) if s in history for p in history[s].values()]
+        near = np.zeros(len(cells), dtype=bool)
+        for c in centers:
+            near |= np.linalg.norm(points - c, axis=1) < VISIBLE_DIST
+        self.scan_stats["dropped"] += int(near.sum())
+        self.scan_stats["kept"] += int((~near).sum())
+        if not near.any():
+            return cost_map
+        occupancy = occupancy.copy()
+        occupancy[cells[near, 0], cells[near, 1]] = 0.0
+        new_map = MapHandler()
+        new_map.load_map_from_occupancy_map(occupancy, cost_map.get_origin(), cost_map.get_resolution())
+        return new_map
 
     def get_costmap(self):
         return self._planner.get_costmap()
@@ -463,6 +561,21 @@ def patch_dwa(dwa, robot_id: int, num_robots: int, board: PlanBoard, env, clock:
         return cost + DWA_PENALTY * (1.0 + violation) if violation > 0 else cost
 
     dwa._eval_trajectory = eval_trajectory
+
+
+def record_track(simulator, board: PlanBoard, robot_id: int, clock: List[int]) -> None:
+    """
+    PROGRESS: the board keeps where the robot is after each simulator step (wrap after count_steps, so clock[0] is
+    the step just made)
+    """
+    original = simulator.step
+
+    def step(control_cmd):
+        result = original(control_cmd)
+        board.record(robot_id, clock[0], simulator._robot_state.pos)
+        return result
+
+    simulator.step = step
 
 
 def count_steps(simulator, clock: List[int], tracker: Optional[SpeedTracker] = None) -> None:

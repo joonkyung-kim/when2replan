@@ -152,6 +152,7 @@ def compute_bid(env, recorder: LocalPlannerRecorder, planner: CommittedStartPlan
         own = shared.own_timed_remaining(env, pos, step * board.dt)  # None unless TIMING = "spacetime"
         own_path, own_times = own if own is not None else (remaining, shared.own_times(env, remaining))
         conflict = shared.first_conflict(board, own_path, step * board.dt, seen, step, speeds, own_times)
+        env.__dict__["_last_conflict"] = conflict  # (time, robot id) or None, for the hold of experiments/token_replan.py
         is_conflict = conflict is not None
         cost_current += shared.CONFLICT_PENALTY if is_conflict else 0.0
         if is_conflict and PENALTY == "wait" and BID in TIME_BIDS:

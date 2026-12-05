@@ -1,0 +1,40 @@
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: timeout
+  collision: null
+  robot_contacts:
+  - robot: 6
+    start: 25.3
+    end: 25.3
+    min_dist: 1.998
+- robot: 6
+  outcome: timeout
+  collision: null
+  robot_contacts:
+  - robot: 5
+    start: 25.3
+    end: 25.3
+    min_dist: 1.998
+- robot: 7
+  outcome: timeout
+  collision: null
+  robot_contacts: []
