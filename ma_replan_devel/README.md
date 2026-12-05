@@ -58,7 +58,8 @@ ma_replan_devel/
 │   ├── token_replan.py             다중 로봇: time_* / merit_* / rr_* 변형과 모든 옵션 (3절)
 │   ├── token_sweep.py              공유 경로의 시각 가정 비교 (seed × 로봇 수 × 1.6 / 2.0 / 측정 속도 / tracker)
 │   ├── measure/                    visibility.py (lidar에 보인 비율), profile_variants.py (부분별 CPU 시간),
-│   │                               time_window.py (예측 시각 오차가 first_conflict의 ±1 s 안인지)
+│   │                               time_window.py (예측 시각 오차가 first_conflict의 ±1 s 안인지),
+│   │                               scan_blocking.py (lidar에 보인 다른 로봇이 space-time 계획을 얼마나 바꾸는지)
 │   ├── sparsify_path.py            sparse 경로 분석 그림
 │   ├── sparse_tracking.py          촘촘한 경로와 sparse 경로 추종 비교 영상
 │   ├── explanation/                설명 영상과 그림 (record*.py: 내부 정보 기록, make_*video.py: 렌더링,
@@ -146,6 +147,7 @@ Python으로 직접 실행하려면 `ma_replan_devel/`에서 `python -m experime
 | `--planner spacetime` | space-time A\*, 기본은 ST + 판정(아래). 실패하면 TimedDijkstra로 계획 | `*_shared` |
 | `--timing measured\|tracker\|start\|start_tracker` | space-time 계획의 시각을 만드는 속도 모델 (`spacetime.py` docstring). `start`는 아직 결과 없음, `start_tracker`는 아래 ST + 판정 실험에서만 씀 | `--planner spacetime` |
 | `--no_st_judge` | ST + 판정을 끔. `--planner spacetime`의 기본은 ST + 판정입니다: space-time 탐색이 bid의 conflict 판정 기준으로 피하고, 계획 뒤 같은 판정으로 검사해 걸리면 원판을 더해 다시 찾음. 이때 **모든 로봇의 conflict 판정 시간 창이 ±0.5 s, 최대 다시 찾기가 4번**(`spacetime.set_judge`). 끄면 판정 없는 ST, ±1 s, 8번. 2026-12-04 전의 space-time 결과(`st_sweep*` 등)는 모두 판정 없는 ST입니다 | `--planner spacetime` |
+| `--scan_robots keep\|drop` | 전역 계획의 지도(정적 지도 + 요청 때의 lidar)에 찍힌 다른 로봇: 모든 시각의 장애물로 둠(`keep`, 기본) / 지도에서 뺌(`drop`): 그러면 다른 로봇은 예측 원판과 conflict repair로만 피함 | `--planner spacetime` |
 | `--moving_speed V` | `measured`에서 이 속도 이상인 샘플만으로 순항 속도를 잼(기본 0.3 m/s) | `--timing measured` |
 | `--bid time\|time_now`, `--penalty wait` | merit bid를 남은 길이 [m] 대신 도착 시각의 개선 [s]으로. `wait`: conflict 비용을 그것을 피하는 가장 짧은 대기로 | `--planner spacetime` |
 | `--horizon td\|S`, `--progress`, `--hold` | conflict를 보는 시간 범위 $T_d = N T_c + T_{lat} + v_{max}/a_{max}$ / 시각표를 지킨 비율 ρ로 예측 / 늦은 conflict 앞에서 한 사이클 멈춤. **아직 결과 없음** | `--planner spacetime` |
@@ -183,6 +185,7 @@ outputs/
 ├── token_replan/st_sweep5_visible/<설정>/    같은 것, 보일 때만 위치 앎
 ├── token_replan/st_sweep_{6,8}robot/<설정>/  6대, 8대, 두 위치 조건, seed 0-9
 ├── token_replan/st_measured_variants/{default2,moving1}/<설정>/   measured 속도 모델의 변형, 4대, seed 0-19
+├── token_replan/scan_robots/<N>robot_<설정>/{keep,drop}/   --scan_robots 비교 (판정 없는 ST)
 ├── token_replan/time_window/, deadlock_examples/   measure/time_window.py 기록, 교착 예시 영상
 ├── sparse_path/{figures, videos, replay}/
 ├── dma_rrt_study/<step folder>/
@@ -388,6 +391,22 @@ Dijkstra의 "측정 속도"는 다른 로봇의 속도를 재는 `merit_measured
   그로 멈춘 로봇 Dijkstra 2, 나머지 0. 로봇–벽 충돌로 멈춘 로봇 Dijkstra 0, ST 0, ST + 판정 1(±1 s, ±0.5 s 모두).
 - 이 실험의 결과 파일은 저장소에 넣지 않았습니다(임시 폴더에서 실행). 지금 기본값으로 같은 설정을 다시 돌리면
   ±0.5 s · 4번 결과가 그대로 나옵니다(3개 실행으로 확인).
+
+**lidar에 보인 다른 로봇을 지도에서 빼면** (`--scan_robots drop`, 판정 없는 ST라 다시 돌리려면 `--no_st_judge`,
+`outputs/token_replan/scan_robots/`). 칸 안: 도착 로봇 · 실행별 makespan 평균.
+
+| 설정 | `keep` (기본) | `drop` |
+|---|---|---|
+| 4대, 정확한 위치, 1.6 m/s, 길이 bid (seed 0–19) | 80/80 · 27.3 s | 79/80 · 27.4 s |
+| 4대, 정확한 위치, 1.6 m/s, 시간 bid (seed 0–19) | 80/80 · 29.0 s | 80/80 · 23.2 s |
+| 4대, 보일 때만, 1.6 m/s, 시간 bid (seed 0–19) | 80/80 · 25.2 s | 80/80 · 21.1 s |
+| 8대, 정확한 위치, 1.6 m/s, 길이 bid (seed 0–9) | 78/80 · 37.7 s | **42/80** · 49.0 s |
+| 8대, 보일 때만, 1.6 m/s, 시간 bid (seed 0–9) | 80/80 · 35.8 s | **39/80** · 50.0 s |
+
+- 4대에서는 `drop`이 시간 bid 두 설정에서 빨라졌지만, 8대에서는 절반 가까이 timeout입니다. 그래서 기본은 `keep`입니다.
+- 충돌: 로봇–로봇 충돌로 멈춘 로봇과 로봇–벽 충돌로 멈춘 로봇은 모든 설정에서 0입니다. 로봇–로봇 접촉 구간(중심 거리
+  < 2.0 m, 멈추지 않음)은 8대 정확한 위치 `drop`에서만 5번 있었습니다(가장 가까울 때 1.87 m).
+- 유의성 검정은 하지 않았습니다.
 
 **measured 속도 모델의 변형** (`st_measured_variants`, 4대, seed 0-19)
 
