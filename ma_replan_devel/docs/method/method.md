@@ -840,7 +840,7 @@ while not (도착 or 충돌로 멈춤 or k ≥ 500):
     if k mod L = 0:
         c ← k / L
         h ← token.holder(c)                                      # c-1의 bid로 결정 (§3.3)
-        b ← J_cur − J_new  (≤ ε이면 0)                            # §3.2, §5.4  ([ST] 시간 bid이면 §7)
+        b ← J_cur − J_new  (≤ ε이면 0)                            # §3.2, §5.4  ([ST] 판정 §6.4, 시간 bid이면 §7)
         token.post_bid(c, i, b)
         if h = i and b > 0: a ← 1                                 # §3.4
         else if [H] and 첫 conflict가 T_h 안이고 상대의 bid가 큼:   # §8.3
@@ -848,7 +848,7 @@ while not (도착 or 충돌로 멈춤 or k ≥ 500):
     if a = 1:
         요청 시점 k의 지도 M_i(k)와 DWA 예측 τ̂_i(k)를 쓴다
         DWA(J')로 기존 경로 P_i를 9 step 따라감                       # k → k+9 (§2.3, §5.6)
-        Q ← T(M_i(k), p̂⁹, g_i; t_{k+9})                            # §5.5  ([ST] §6.1, 실패하면 §5.5)
+        Q ← T(M_i(k), p̂⁹, g_i; t_{k+9})                            # §5.5  ([ST] §6.1 + 판정 §6.4, 실패하면 §5.5)
         P ← (p_i(k), p̂¹, ..., p̂⁹, Q)                               # §4
         if P ≠ ∅: P_i ← P;  board.post(i, k+9, P_i, [T])           # §5.1  ([ST] 대기가 있는 시각표, §6.2)
         DWA(J')로 P_i를 1 step 따라감
@@ -885,7 +885,7 @@ while not (도착 or 충돌로 멈춤 or k ≥ 500):
 | tracker 시각표 | §5.7의 시각표를 메시지에 붙이고 예측과 자기 경로 시각에 씀 | `*_shared` |
 | 거리로 conflict 고르기 | 같은 시각의 conflict는 가장 가까운 로봇 (§5.3) | `*_shared` |
 | 위치 공유 X / 보일 때만 | §1.2, §5.2 | `*_shared` |
-| space-time 계획 + 시각 모델 | §6 | `*_shared`, `*_measured` |
+| space-time 계획 + 시각 모델 | §6 (기본은 ST + 판정 §6.4, `--no_st_judge`로 끔) | `*_shared`, `*_measured` |
 | 시간 bid, wait 벌점 | §7 | space-time과 함께 |
 | $T_d$, 진행률, hold | §8 (실험 전) | space-time과 함께 |
 | cell coordination + 규칙, 칸 bid, $L = 1$ | §9 | 모두 (실험은 `merit_committed`) |
@@ -1054,7 +1054,7 @@ while not (도착 or 충돌로 멈춤 or k ≥ 500):
 | Committed start, DWA 예측 기록 | [ma_replan/committed_start.py](../../ma_replan/committed_start.py) |
 | PlanBoard, 위치 예측, 진행률, conflict, TimedDijkstra, DWA penalty | [ma_replan/shared_plans.py](../../ma_replan/shared_plans.py) |
 | Tracker 시각표 | [ma_replan/unicycle_tracker.py](../../ma_replan/unicycle_tracker.py) |
-| Space-time A\*, 시각 모델, 대기 적용 | [ma_replan/spacetime.py](../../ma_replan/spacetime.py) |
+| Space-time A\*, 시각 모델, 대기 적용, 판정(`set_judge`, `_judge`) | [ma_replan/spacetime.py](../../ma_replan/spacetime.py) |
 | Cell coordination, 칸 bid, 칸을 고려한 planner | [ma_replan/cell_coordination.py](../../ma_replan/cell_coordination.py) |
 | Hybrid A\*, 시작 방향 | [ma_replan/hybrid_astar.py](../../ma_replan/hybrid_astar.py) |
 | DWA 옵션 | [ma_replan/dwa_options.py](../../ma_replan/dwa_options.py) |
@@ -1129,6 +1129,11 @@ $\hat p$에서 시작하므로 이 시각은 근사다. rollout은 $T_{\mathrm{h
 - **기록.** 채택한 계획은 `spacetime/<variant>_seed<seed>_plans.pkl`에 남는다(원판, 시각, 대기, 확장 수, 계산 시간, 그때
   다른 로봇의 위치). `experiments/explanation/plot_spacetime.py`가 이것을 그린다.
 - **결정성.** 탐색은 난수를 쓰지 않는다. heap의 동점은 (f, t, i, j, b) 순서로 깨진다.
+- **판정(§6.4).** `set_judge(True)`가 `JUDGE`를 켜고 `shared.TIME_WINDOW`, `shared.MAX_REPAIRS`를 `JUDGE_TIME_WINDOW`(0.5),
+  `JUDGE_MAX_REPAIRS`(4)로 바꾼다. `set_judge(False)`는 import 때의 값(1.0, 8)으로 되돌린다. token_replan은 실행 프로세스마다
+  `MA_REPLAN_ST_JUDGE`(기본 `1`, `--no_st_judge`이면 `0`)로 이것을 부른다. `_judge`는 탐색 뒤 `first_conflict`로 검사하고,
+  다시 찾기 원판을 `(로봇, 시각, 중심)`으로 쌓아 `_obstacles(extra=...)`가 각 원판을 자기 시각의 bin에 넣게 한다. 남은
+  conflict는 `last_conflict`로 bid에 넘긴다. 통계는 `stats`의 `judged`, `repairs`, `conflicts_left`다.
 - **hold의 대기.** hold(§8.3)는 같은 대기 목록에 `hold=True`인 대기를 맨 앞에 넣고, 다음 사이클에 지운다.
 - **진행률.** `PlanBoard.record`가 매 step 위치를 기록하고, `progress_rate`가 1 s 전과 지금의 기준 시각으로 $\rho$를 잰다.
   자기 시각표는 `own_timed_remaining`이 같은 $\rho$로 늘린다.
