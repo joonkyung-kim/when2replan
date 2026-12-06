@@ -1,0 +1,51 @@
+token: stuck
+mode: sj054
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 3
+variant: stuck_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 31.1
+  replans: 7
+  min_dist: 2.084901065882352
+- robot: 1
+  outcome: goal
+  time: 28.8
+  replans: 4
+  min_dist: 2.5120910397891474
+- robot: 2
+  outcome: goal
+  time: 33.9
+  replans: 5
+  min_dist: 2.208842031071061
+- robot: 3
+  outcome: goal
+  time: 29.900000000000002
+  replans: 1
+  min_dist: 2.0170305796337615
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 0
+- 0
+- 0
+- 0

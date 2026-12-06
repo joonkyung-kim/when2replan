@@ -1,0 +1,51 @@
+token: time
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 3
+variant: time_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 40.0
+  replans: 41
+  min_dist: 3.4869606912132673
+- robot: 1
+  outcome: goal
+  time: 30.700000000000003
+  replans: 32
+  min_dist: 3.4869606912132673
+- robot: 2
+  outcome: goal
+  time: 48.6
+  replans: 50
+  min_dist: 4.348808308974894
+- robot: 3
+  outcome: goal
+  time: 34.0
+  replans: 35
+  min_dist: 4.348808308974894
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 43
+- 20
+- 19
+- 43

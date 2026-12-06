@@ -4,7 +4,8 @@ notes: 'goal/timeout/stop_*: robots; stop_robot: stopped by a robot-robot collis
   2.0 m; time: 4 robots the last arrival, 6 and 8 the mean arrival, 50 s for a robot
   that does not arrive; repairs: Dijkstra re-searches with discs, bids included; pairs:
   a minus b of time per seed (pooled over the options where listed), faster/slower:
-  samples where a is faster/slower, sign test'
+  samples where a is faster/slower, sign test (over seeds that may repeat the same
+  run: distinct_runs)'
 configs:
   plain_orig:
     token: merit
@@ -15,6 +16,7 @@ configs:
     dijkstra: plain
     runs: 20
     robots_total: 160
+    distinct_runs: 20
     goal: 58
     timeout: 5
     stop_robot: 97
@@ -35,6 +37,7 @@ configs:
     from_config: dj_orig
     runs: 20
     robots_total: 160
+    distinct_runs: 20
     goal: 89
     timeout: 3
     stop_robot: 68
@@ -53,6 +56,7 @@ configs:
     dijkstra: plain
     runs: 20
     robots_total: 160
+    distinct_runs: 20
     goal: 82
     timeout: 78
     stop_robot: 0
@@ -73,6 +77,7 @@ configs:
     from_config: merit/dj_speed_n8
     runs: 20
     robots_total: 160
+    distinct_runs: 20
     goal: 130
     timeout: 28
     stop_robot: 2

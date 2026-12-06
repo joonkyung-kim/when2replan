@@ -3,7 +3,8 @@
     experiments.token_replan.run_variant without video, in its own process: the switches below patch module functions.
 
     A configuration:
-      token:     merit | rr
+      token:     merit | rr, or no token: time | stuck | distance | random | rl, every robot replans when when2replan's
+                 method says so (RULES, the <rule>_* variants of token_replan)
       mode:      sj054  ST + judge, +-0.5 s, 4 repairs (the default of token_replan --planner spacetime)
                  sj18   ST + judge, +-1.0 s, 8 repairs (spacetime.JUDGE_TIME_WINDOW / JUDGE_MAX_REPAIRS)
                  st     ST without the judge (--no_st_judge)
@@ -22,6 +23,8 @@
       planner_compare          merit and rr, 4/6/8 robots, the 4 modes x 4 options, seeds 0-19
       dwa_ablation             8 robots, merit, 1.6 m/s: dwa_rules none/penalty/all for sj054, none/all for dj
       timed_dijkstra_ablation  8 robots, merit, 1.6 m/s, dj: dijkstra plain/timed x dwa_rules none/all
+      replan_rules             the token replaced by when2replan's methods (RULES), 4/6/8 robots, 1.6 m/s, sj054 and dj,
+                               seeds 0-19, against merit and rr of planner_compare
     A configuration that another study already has (SAME_AS) is not run again, the summary reads it from there.
 
     Outputs of a study:
@@ -59,6 +62,7 @@ MAX_TIME = 50.0  # [s] max_episode_steps 500 of config/run/multi_robot.yaml
 MODES = ["sj054", "sj18", "st", "dj"]
 OPTIONS = ["speed", "s20", "measured", "tracker"]
 TOKENS = ["merit", "rr"]
+RULES = ["rl", "time", "stuck", "distance", "random"]
 
 
 def config(token="merit", mode="sj054", option="speed", robots=8, dwa_rules="all", dijkstra="timed") -> dict:
@@ -87,6 +91,12 @@ STUDIES = {
                      plain_pen=config(mode="dj", dijkstra="plain"), timed_pen=config(mode="dj")),
         seeds=list(range(20)),
         pairs=[("timed_pen", "plain_pen"), ("timed_orig", "plain_orig")]),
+    "replan_rules": dict(
+        configs={f"{t}/{m}_speed_n{n}": config(t, m, "speed", n) for t in TOKENS + RULES for m in ("sj054", "dj")
+                 for n in (4, 6, 8)},
+        seeds=list(range(20)),
+        pairs=[(f"{t}/{m}_speed_n{n}", f"merit/{m}_speed_n{n}") for m in ("sj054", "dj") for n in (4, 6, 8)
+               for t in RULES + ["rr"]]),
 }
 # configurations run once, read by the other studies
 SAME_AS = {
@@ -94,6 +104,8 @@ SAME_AS = {
     ("dwa_ablation", "dj_pen"): ("planner_compare", "merit/dj_speed_n8"),
     ("timed_dijkstra_ablation", "timed_orig"): ("dwa_ablation", "dj_orig"),
     ("timed_dijkstra_ablation", "timed_pen"): ("planner_compare", "merit/dj_speed_n8"),
+    **{("replan_rules", f"{t}/{m}_speed_n{n}"): ("planner_compare", f"{t}/{m}_speed_n{n}")
+       for t in TOKENS for m in ("sj054", "dj") for n in (4, 6, 8)},
 }
 
 
@@ -255,6 +267,9 @@ def stats(study: str, name: str, runs: list) -> dict:
     repairs = [repairs_of(study, name, r) for r in runs]
     return dict(
         runs=len(runs), robots_total=len(robots),
+        # runs that differ in some robot's outcome or time: the seed only changes Dijkstra's ties and the random draws
+        # of the token / random_based_replan, so a run without them is the same for every seed
+        distinct_runs=len({tuple((x["outcome"], round(x["time"], 1)) for x in r["robots"]) for r in runs}),
         goal=sum(x["outcome"] == "goal" for x in robots), timeout=sum(x["outcome"] == "timeout" for x in robots),
         stop_robot=cause("robot"), stop_static=cause("static"),
         contact_runs=len(contact),
@@ -297,14 +312,14 @@ def summary(study: str) -> None:
               "contact_runs: runs where two centers came closer than 2.0 m; time: 4 robots the last arrival, 6 and 8 "
               "the mean arrival, 50 s for a robot that does not arrive; repairs: Dijkstra re-searches with discs, bids "
               "included; pairs: a minus b of time per seed (pooled over the options where listed), faster/slower: "
-              "samples where a is faster/slower, sign test",
+              "samples where a is faster/slower, sign test (over seeds that may repeat the same run: distinct_runs)",
         configs=configs, pairs=pairs)
     with open(os.path.join(ROOT, study, "summary.yaml"), "w") as f:
         yaml.safe_dump(out, f, sort_keys=False, allow_unicode=True)
-    print(f"{'config':28} {'goal':>8} {'timeout':>7} {'stopR':>5} {'stopW':>5} {'contact':>7} {'time':>6} {'replans':>7}")
+    print(f"{'config':28} {'goal':>8} {'timeout':>7} {'stopR':>5} {'stopW':>5} {'contact':>7} {'time':>6} {'replans':>7} {'distinct':>8}")
     for name, v in configs.items():
         print(f"{name:28} {v['goal']:>4}/{v['robots_total']:<3} {v['timeout']:>7} {v['stop_robot']:>5} {v['stop_static']:>5} "
-              f"{v['contact_runs']:>4}/{v['runs']:<2} {v['time']:>6.1f} {v['replans']:>7}")
+              f"{v['contact_runs']:>4}/{v['runs']:<2} {v['time']:>6.1f} {v['replans']:>7} {v['distinct_runs']:>8}")
     for k, v in pairs.items():
         print(f"{k}: {v['mean']:+.2f} s, {v['faster']}:{v['slower']}, p = {v['sign_p']:.3f}")
 
@@ -316,7 +331,7 @@ def main() -> None:
     p.add_argument("--study", required=True, choices=list(STUDIES))
     p.add_argument("--seeds", type=int, nargs="+", default=None)
     p.add_argument("--robots", type=int, nargs="+", default=None)
-    p.add_argument("--tokens", nargs="+", default=None, choices=TOKENS)
+    p.add_argument("--tokens", nargs="+", default=None, choices=TOKENS + RULES)
     p.add_argument("--workers", type=int, default=max(1, os.cpu_count() - 2))
     q = sub.add_parser("summary")
     q.add_argument("--study", required=True, choices=list(STUDIES))

@@ -1,0 +1,91 @@
+token: random
+mode: dj
+option: speed
+num_robots: 8
+dwa_rules: all
+dijkstra: timed
+seed: 19
+variant: random_shared
+robots:
+- robot: 0
+  outcome: timeout
+  time: 50.800000000000004
+  replans: 46
+  min_dist: 3.2493340281970764
+- robot: 1
+  outcome: goal
+  time: 46.1
+  replans: 42
+  min_dist: 3.9262311579253533
+- robot: 2
+  outcome: timeout
+  time: 50.800000000000004
+  replans: 46
+  min_dist: 3.657849849574759
+- robot: 3
+  outcome: timeout
+  time: 50.800000000000004
+  replans: 46
+  min_dist: 3.7297275876887155
+- robot: 4
+  outcome: goal
+  time: 33.300000000000004
+  replans: 31
+  min_dist: 4.370255269687064
+- robot: 5
+  outcome: goal
+  time: 45.6
+  replans: 42
+  min_dist: 3.6684599020317017
+- robot: 6
+  outcome: timeout
+  time: 50.800000000000004
+  replans: 46
+  min_dist: 3.6537059129452505
+- robot: 7
+  outcome: timeout
+  time: 50.800000000000004
+  replans: 46
+  min_dist: 3.2493340281970764
+collisions:
+- robot: 0
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 6
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 7
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+repairs:
+- 175
+- 114
+- 184
+- 125
+- 76
+- 149
+- 144
+- 160

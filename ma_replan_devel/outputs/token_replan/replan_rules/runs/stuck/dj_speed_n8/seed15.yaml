@@ -1,0 +1,91 @@
+token: stuck
+mode: dj
+option: speed
+num_robots: 8
+dwa_rules: all
+dijkstra: timed
+seed: 15
+variant: stuck_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 48.1
+  replans: 6
+  min_dist: 2.3152843767715363
+- robot: 1
+  outcome: goal
+  time: 37.6
+  replans: 10
+  min_dist: 2.3006619935170454
+- robot: 2
+  outcome: goal
+  time: 34.6
+  replans: 6
+  min_dist: 2.2305878229512386
+- robot: 3
+  outcome: goal
+  time: 46.1
+  replans: 12
+  min_dist: 2.2339490614040405
+- robot: 4
+  outcome: goal
+  time: 25.1
+  replans: 5
+  min_dist: 2.2771666767654097
+- robot: 5
+  outcome: goal
+  time: 33.1
+  replans: 10
+  min_dist: 2.055316025604106
+- robot: 6
+  outcome: goal
+  time: 32.0
+  replans: 5
+  min_dist: 3.0212526600678085
+- robot: 7
+  outcome: goal
+  time: 37.9
+  replans: 15
+  min_dist: 2.142582161571484
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 6
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 7
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 24
+- 21
+- 21
+- 16
+- 9
+- 49
+- 26
+- 34

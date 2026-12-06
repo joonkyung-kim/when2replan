@@ -23,6 +23,7 @@ when2replan 본체는 상위 repo에 두고 그대로 사용합니다. `navigati
 | 5 | 회전 반경이 있는 경로(Hybrid A\*)를 쓰면? | `ma_replan/hybrid_astar.py` (`--planner hybrid_astar`) | `outputs/token_replan/sweep/*_plannerhybrid_astar/` |
 | 6 | DWA가 기둥 옆에서 옆걸음으로 갇히는 것을 막으면? | `ma_replan/dwa_options.py` (`--dwa ...`) | 작업 보류 (7절) |
 | 7 | 공간뿐 아니라 시간까지 계획해서, 다른 로봇을 **기다릴 수** 있게 하면? (space-time A\*, 시간 bid, ST + 판정) | `ma_replan/spacetime.py` (`--planner spacetime`, `--bid time`), `experiments/ablation_sweep.py` | `outputs/token_replan/st_sweep*/`, `st_measured_variants/`, `planner_compare/`, `dwa_ablation/`, `timed_dijkstra_ablation/`, `docs/results/{planner_compare,ablations}.md` |
+| 7b | 토큰 대신 when2replan의 재계획 방법(RL, time, stuck, distance, random)으로 로봇마다 정하면? | `experiments/token_replan.py` (`rl_shared`, `time_shared`, ...), `experiments/ablation_sweep.py` | `outputs/token_replan/replan_rules/`, `docs/results/replan_rules.md` |
 | 8 | 시각을 공유하지 않고, 기둥 사이의 칸을 예약해서 지나가면? (PIBT 방식) | `ma_replan/cell_coordination.py` (`--coordination cells`) | `outputs/token_replan/4robot_*coordcells*/` |
 | ref | DMA-RRT 논문 자체의 재현 (steps 0-11) | `dma_rrt/`, `experiments/dma_rrt_study/` | `outputs/dma_rrt_study/` |
 
@@ -57,7 +58,8 @@ ma_replan_devel/
 │   ├── committed_start.py          단일 로봇: current와 committed 비교 (여러 seed 병렬 실행)
 │   ├── token_replan.py             다중 로봇: time_* / merit_* / rr_* 변형과 모든 옵션 (3절)
 │   ├── token_sweep.py              공유 경로의 시각 가정 비교 (seed × 로봇 수 × 1.6 / 2.0 / 측정 속도 / tracker)
-│   ├── ablation_sweep.py           계획 방식 비교(ST + 판정 / ST / Dijkstra)와 DWA 규칙·TimedDijkstra를 하나씩 끈 실험
+│   ├── ablation_sweep.py           계획 방식 비교(ST + 판정 / ST / Dijkstra), DWA 규칙·TimedDijkstra를 하나씩 끈 실험,
+│   │                               토큰 대신 when2replan 재계획 방법 (replan_rules)
 │   ├── measure/                    visibility.py (lidar에 보인 비율), profile_variants.py (부분별 CPU 시간),
 │   │                               time_window.py (예측 시각 오차가 first_conflict의 ±1 s 안인지),
 │   │                               scan_blocking.py (lidar에 보인 다른 로봇이 space-time 계획을 얼마나 바꾸는지)
@@ -85,6 +87,7 @@ ma_replan_devel/
 │   ├── results/timing_sweep.md     공유 경로의 시각 가정 비교 결과 (seed 10개, 4/6/8대)
 │   ├── results/planner_compare.md  ST + 판정 / ST / Dijkstra × merit / rr 비교 (seed 20개, 4/6/8대)
 │   ├── results/ablations.md        DWA 규칙 ①②와 TimedDijkstra 다시 찾기를 하나씩 끈 결과 (8대, seed 20개)
+│   ├── results/replan_rules.md     토큰 대신 RL / time / stuck / distance / random (4/6/8대, seed 20개)
 │   └── paper/                      DMA-RRT 논문 PDF (git에는 올리지 않음)
 ├── video/explanation/             설명 영상(committed vs shared, 빨간 원, DWA, bid, tracker, 갇힘)과 단계별 설명 README
 └── outputs/                        모든 결과 (아래 4절)
@@ -144,6 +147,7 @@ Python으로 직접 실행하려면 `ma_replan_devel/`에서 `python -m experime
 | 옵션 | 뜻 | 쓸 수 있는 변형 |
 |---|---|---|
 | `--robots N`, `--seed S`, `--speed V` | 로봇 수(2–8), seed(Dijkstra 동점 처리만 바뀜), 공유 경로의 가정 속도(기본 1.6 m/s) | 모두 |
+| `--variants <방법>_<시작>` | 토큰 대신 로봇마다 when2replan의 재계획 방법: 방법 `rl`(DQN `trained_model/DijkstraxDWA/16pillar.zip`), `time`, `stuck`, `distance`, `random` × 시작 `current`, `committed`, `shared`, `measured`. 예: `rl_shared` = `merit_shared`에서 토큰과 bid만 RL로 | 모두 |
 | `--timing tracker` | 공유 경로의 시각을 unicycle tracker rollout으로 만듦 | `*_shared` |
 | `--positions none\|visible` | 다른 로봇의 위치: 모름(시작 시각부터 경로 위로 예측) / lidar에 보일 때만 앎. 기본은 정확한 위치(`exact`) | `*_shared` |
 | `--planner hybrid_astar` | Dijkstra 대신 Hybrid A\* | 모두 |
@@ -190,7 +194,7 @@ outputs/
 ├── token_replan/st_measured_variants/{default2,moving1}/<설정>/   measured 속도 모델의 변형, 4대, seed 0-19
 ├── token_replan/scan_robots/<N>robot_<설정>/{keep,drop}/   --scan_robots 비교 (판정 없는 ST)
 ├── token_replan/time_window/, deadlock_examples/   measure/time_window.py 기록, 교착 예시 영상
-├── token_replan/{planner_compare,dwa_ablation,timed_dijkstra_ablation}/   ablation_sweep.py (docs/results/{planner_compare,ablations}.md)
+├── token_replan/{planner_compare,dwa_ablation,timed_dijkstra_ablation,replan_rules}/   ablation_sweep.py (docs/results/{planner_compare,ablations,replan_rules}.md)
 │   ├── runs/<설정>/seed<S>.yaml          로봇별 outcome/time/replans/min_dist, 충돌 기록, Dijkstra 다시 찾기 횟수
 │   ├── summary.yaml                      설정별 값과 짝 비교 (runs만 읽어서 만듦)
 │   ├── seed<S>/<설정>/                    영상을 남기며 다시 돌린 실행 (영상은 git 제외)
@@ -429,6 +433,26 @@ ST + 판정 − Dijkstra(음수면 ST + 판정이 빠름):
   ST + 판정에 ①을 켜면 −10.77 s(20:0)입니다. ②(space-time 계획의 대기)는 도착 154 → 158대, 시간은 구분되지 않습니다.
 - TimedDijkstra의 다시 찾기는 ① 유무와 상관없이 약 5 s 빠릅니다(16:4, p = 0.012).
 
+**토큰 대신 when2replan의 재계획 방법** (`replan_rules/`, [docs/results/replan_rules.md](docs/results/replan_rules.md)).
+merit_shared에서 토큰과 bid만 빼고, 로봇마다 RL(학습된 DQN 그대로)이나 규칙으로 다시 계획할 때를 정했습니다
+(`rl_shared`, `time_shared`, `stuck_shared`, `distance_shared`, `random_shared`). 1.6 m/s, seed 0–19, 같은 seed끼리
+그 방법 − merit(음수면 빠름):
+
+| ST + 판정 | 4대 | 6대 | 8대 | 8대 도착 /160 |
+|---|---|---|---|---|
+| merit (기준) | 28.7 s | 26.1 s | 27.1 s | 158 |
+| RL | −0.05 s | −4.74 s | −1.35 s | 152 |
+| time-based | +17.38 s | +6.45 s | +5.44 s | 160 |
+| stuck-based | +7.82 s | +8.39 s | +9.84 s | 142 |
+| distance-based | +8.23 s | −0.33 s | +4.75 s | 143 |
+| random | +13.33 s | +9.72 s | +10.79 s | 135 |
+
+- RL만 merit와 비슷하거나 빠르고, 규칙 기반 넷은 느립니다. RL은 4–5배 자주 다시 계획합니다.
+- time-based는 모든 로봇이 같은 순간에 바꿔서 서로 엇갈리며 두 방향을 오갑니다(4대 seed 0의 robot 2: 13 s 동안 0.7 m).
+- ST + 판정에서 time-based는 20개 seed가 모두 같은 실행이고 RL은 4가지뿐이라, 이 둘의 seed 비교는 독립 표본이 아닙니다.
+- Dijkstra에서는 time과 random 8대가 대부분 막힙니다(도착 45, 39/160). RL은 −1.51 s(p = 0.115).
+- 충돌: 로봇–로봇 충돌로 멈춘 로봇 0–2대, 로봇–벽 충돌로 멈춘 로봇 0–2대(설정마다 20번).
+
 **lidar에 보인 다른 로봇을 지도에서 빼면** (`--scan_robots drop`, 판정 없는 ST라 다시 돌리려면 `--no_st_judge`,
 `outputs/token_replan/scan_robots/`). 칸 안: 도착 로봇 · 실행별 makespan 평균.
 
@@ -522,6 +546,8 @@ hybrid_astar와 dwa_options를 import한 프로세스에서 기본 설정으로 
     정리하고, sweep을 돌린 스크립트(4절의 설정표)를 `ablation_sweep.py`의 study로 넣습니다. 지금은 YAML만 있습니다.
     ST + 판정과 Dijkstra의 비교는 `planner_compare`로 정리했습니다.
   - Dijkstra 4대에서 rr이 merit보다 빠른 이유(1.6 m/s와 2.0 m/s에서 20 seed 모두)를 확인합니다.
+  - `replan_rules`를 seed마다 실제로 달라지는 조건(출발·목표 변화, 초기 위치 흔들림)으로 다시 돌리고, 다른 시각 옵션도
+    돌립니다. RL을 다중 로봇 세팅에서 다시 학습하거나 토큰과 결합합니다.
   - space-time의 로봇–로봇 접촉 구간을 보려면 충돌 기록과 함께 다시 돌립니다.
   - 보일 때만(`--positions visible`)을 rr로 돌리고, 정확한 위치 대신 lidar 점으로 추정한 위치와 데이터 연관을
     넣습니다. 6대 tracker의 robot 3 timeout도 확인합니다(timing_sweep.md 7절).

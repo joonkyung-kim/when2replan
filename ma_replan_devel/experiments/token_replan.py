@@ -19,6 +19,12 @@
       rr_committed, rr_shared: the same with a round-robin token (the baseline of Sec. 7.2.1 of DMA-RRT): the token
                         goes to the next active robot in a fixed order, whatever the bids. The holder still replans only
                         if its bid is above 0
+      <rule>_<start>:   no token, every robot decides when to replan by itself with a replanning method of when2replan
+                        (REPLAN_METHODS): time / stuck / distance / random (the env's *_based_replan) or rl (the DQN of
+                        when2replan, ma_replan.paths.MODEL, on the robot's own observation). start: current / committed /
+                        shared / measured as above, so e.g. rl_shared is merit_shared with the DQN in place of the token
+                        and the bids. A replan always takes the new path (no bid compares it with the current one), and
+                        robots may replan in the same cycle
 
     --timing tracker: the times along the shared paths and the own paths come from a rollout of a unicycle
     tracker (ma_replan/unicycle_tracker.py) instead of SPEED
@@ -105,8 +111,28 @@ from ma_replan.video import grid_video
 # robot 0 and the others in robot 0's video, the colors of when2replan's visualizer
 ROBOT_COLORS = ["#2c962c", "#8c564b", "#e377c2", "#17becf", "#28288c", "#00806e", "#6e6e6e", "#8c1450"]
 HOLD_TIME: Optional[float] = None  # [s] --hold: T_c + T_lat + v_max / a_max, set by run_variant, None: no hold
+# a replanning method of when2replan in place of the token: the env method, "rl_based_replan" runs the DQN
+REPLAN_METHODS = dict(time="time_based_replan", stuck="stuck_based_replan", distance="distance_based_replan",
+                      random="random_based_replan", rl="rl_based_replan")
 VARIANTS = ["time_current", "time_committed", "merit_current", "merit_committed", "merit_shared", "rr_committed",
             "rr_shared", "merit_measured", "rr_measured"]
+VARIANTS += [f"{m}_{s}" for m in REPLAN_METHODS for s in ("current", "committed", "shared", "measured")
+             if f"{m}_{s}" not in VARIANTS]
+
+
+def load_rl_model(env):
+    """
+    when2replan's DQN (ma_replan.paths.MODEL) for the observation of env. Only the policy is used: the replay buffer
+    is made with one entry instead of the 800k of training
+    """
+    from navigation_stack_py.rl_modules.dqn.dqn import DQN
+    from ma_replan.paths import MODEL, REPO_DIR
+
+    model = DQN.load(str(REPO_DIR / MODEL), env=env, custom_objects=dict(buffer_size=1, learning_starts=0))
+    if model.observation_space.shape != env.observation_space.shape:
+        raise ValueError(f"the model's observation {model.observation_space.shape} != the env's "
+                         f"{env.observation_space.shape} (config/rl_params/default.yaml)")
+    return model
 
 
 def watch_collisions(env, rec: dict) -> None:
@@ -209,7 +235,7 @@ def hold_if_late(env, token, board, clock, robot_id: int, cycle: int, cycle_step
 
 
 def run_robot(robot_id, method, committed, env, recorder, planner, token, exchanger, results, cycle_steps, safe_dist,
-              board=None, clock=None, num_robots=0, coordinator=None, order=None):
+              board=None, clock=None, num_robots=0, coordinator=None, order=None, model=None):
     """
     run_multi_robot.run_robot with the replanning method of the variant
     """
@@ -222,7 +248,7 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
         recorder.clear()
         if clock is not None:
             clock[0] = 0
-        env.reset()
+        obs = env.reset()
         done = False
         while not done and env._step_count < env.get_max_steps():
             step = env._step_count
@@ -296,9 +322,11 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
                     parts = env.__dict__.pop("_bid_parts", None)  # BID = "time" / "time_now" only
                     if parts is not None:
                         log[-1]["parts"] = parts
+            elif method == "rl":
+                action, _ = model.predict(obs, deterministic=True)
             else:
-                action = env.time_based_replan()
-            _, _, done, info = env.step(action)
+                action = getattr(env, REPLAN_METHODS[method])()
+            obs, _, done, info = env.step(action)
             frames.extend(info["visualized_data_list"])
             min_dist = min(min_dist, env.get_dist_to_other_robots())
         token.done_step[robot_id] = env._step_count
@@ -512,12 +540,13 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
         recorders.append(recorder)
         planners.append(planner)
 
+    model = load_rl_model(envs[0]) if method == "rl" else None  # one model: the robots compute one at a time
     results = [None] * num_robots
     threads = [
         threading.Thread(
             target=run_robot,
             args=(i, method, committed, envs[i], recorders[i], planners[i], token, exchanger, results, cycle_steps,
-                  safe_dist, board, clocks[i] if is_shared else None, num_robots, coordinator, order),
+                  safe_dist, board, clocks[i] if is_shared else None, num_robots, coordinator, order, model),
         )
         for i in range(num_robots)
     ]
