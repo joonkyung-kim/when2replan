@@ -1,0 +1,108 @@
+sj054|merit|4:
+  total: 1145
+  robots: 320
+  mean: 3.578125
+  per_o:
+    speed: 265
+    s20: 348
+    measured: 277
+    tracker: 255
+sj054|merit|6:
+  total: 2041
+  robots: 480
+  mean: 4.252083333333333
+  per_o:
+    speed: 504
+    s20: 444
+    measured: 588
+    tracker: 505
+sj054|merit|8:
+  total: 2554
+  robots: 640
+  mean: 3.990625
+  per_o:
+    speed: 594
+    s20: 710
+    measured: 625
+    tracker: 625
+sj054|rr|4:
+  total: 1079
+  robots: 320
+  mean: 3.371875
+  per_o:
+    speed: 262
+    s20: 280
+    measured: 291
+    tracker: 246
+sj054|rr|6:
+  total: 1863
+  robots: 480
+  mean: 3.88125
+  per_o:
+    speed: 469
+    s20: 552
+    measured: 458
+    tracker: 384
+sj054|rr|8:
+  total: 2325
+  robots: 640
+  mean: 3.6328125
+  per_o:
+    speed: 577
+    s20: 658
+    measured: 480
+    tracker: 610
+dj|merit|4:
+  total: 1455
+  robots: 320
+  mean: 4.546875
+  per_o:
+    speed: 367
+    s20: 358
+    measured: 376
+    tracker: 354
+dj|merit|6:
+  total: 2216
+  robots: 480
+  mean: 4.616666666666666
+  per_o:
+    speed: 508
+    s20: 582
+    measured: 542
+    tracker: 584
+dj|merit|8:
+  total: 3043
+  robots: 640
+  mean: 4.7546875
+  per_o:
+    speed: 804
+    s20: 774
+    measured: 718
+    tracker: 747
+dj|rr|4:
+  total: 1140
+  robots: 320
+  mean: 3.5625
+  per_o:
+    speed: 256
+    s20: 270
+    measured: 341
+    tracker: 273
+dj|rr|6:
+  total: 2027
+  robots: 480
+  mean: 4.222916666666666
+  per_o:
+    speed: 537
+    s20: 449
+    measured: 538
+    tracker: 503
+dj|rr|8:
+  total: 2912
+  robots: 640
+  mean: 4.55
+  per_o:
+    speed: 697
+    s20: 776
+    measured: 713
+    tracker: 726

@@ -1,0 +1,74 @@
+token: merit
+mode: dj
+variant: merit_shared
+time_window: 1.0
+max_repairs: 8
+judge: false
+seed: 12
+num_robots: 6
+speed: null
+timing: null
+robots:
+- robot: 0
+  outcome: goal
+  time: 22.1
+  replans: 3
+  min_dist: 3.920619868552365
+- robot: 1
+  outcome: goal
+  time: 23.900000000000002
+  replans: 4
+  min_dist: 3.648612613347406
+- robot: 2
+  outcome: goal
+  time: 32.800000000000004
+  replans: 7
+  min_dist: 4.480221762646801
+- robot: 3
+  outcome: goal
+  time: 19.8
+  replans: 4
+  min_dist: 3.8068652967640357
+- robot: 4
+  outcome: goal
+  time: 11.700000000000001
+  replans: 1
+  min_dist: 4.157929691628296
+- robot: 5
+  outcome: goal
+  time: 24.1
+  replans: 4
+  min_dist: 4.157929691628296
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+spacetime:
+- null
+- null
+- null
+- null
+- null
+- null
+repairs: [46, 19, 49, 22, 23, 76]

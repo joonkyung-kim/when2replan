@@ -1,0 +1,1344 @@
+4|dj|speed:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 27.360000000000003
+    n_runs: 20
+  rr:
+    goal: 79
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 1
+    time: 22.595000000000002
+    n_runs: 20
+  pair:
+    d: 4.764999999999999
+    ci: 1.2532611195134915
+    faster: 0
+    slower: 20
+    same: 0
+    p: 1.9073486328125e-06
+4|dj|s20:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 28.21
+    n_runs: 20
+  rr:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 22.715
+    n_runs: 20
+  pair:
+    d: 5.495
+    ci: 1.7879350153032318
+    faster: 0
+    slower: 20
+    same: 0
+    p: 1.9073486328125e-06
+4|dj|measured:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 27.72
+    n_runs: 20
+  rr:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 27.340000000000003
+    n_runs: 20
+  pair:
+    d: 0.37999999999999917
+    ci: 1.9481837501145842
+    faster: 6
+    slower: 13
+    same: 1
+    p: 0.1670684814453125
+4|dj|tracker:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 25.415
+    n_runs: 20
+  rr:
+    goal: 79
+    total: 80
+    timeout: 1
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 24.880000000000003
+    n_runs: 20
+  pair:
+    d: 0.5349999999999996
+    ci: 3.2455385705043747
+    faster: 6
+    slower: 13
+    same: 1
+    p: 0.1670684814453125
+4|st|speed:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 27.255000000000003
+    n_runs: 20
+  rr:
+    goal: 77
+    total: 80
+    timeout: 1
+    rr: 1
+    rrmin: 1.759
+    stop_robot: 2
+    stop_static: 0
+    time: 24.470000000000006
+    n_runs: 20
+  pair:
+    d: 2.7849999999999993
+    ci: 3.4926423991615647
+    faster: 2
+    slower: 18
+    same: 0
+    p: 0.0004024505615234375
+4|st|s20:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 28.610000000000003
+    n_runs: 20
+  rr:
+    goal: 78
+    total: 80
+    timeout: 2
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 28.935000000000002
+    n_runs: 20
+  pair:
+    d: -0.32499999999999946
+    ci: 3.82174540312614
+    faster: 8
+    slower: 12
+    same: 0
+    p: 0.5034446716308594
+4|st|measured:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 1
+    rrmin: 1.828
+    stop_robot: 0
+    stop_static: 0
+    time: 24.744999999999997
+    n_runs: 20
+  rr:
+    goal: 77
+    total: 80
+    timeout: 2
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 1
+    time: 31.249999999999993
+    n_runs: 20
+  pair:
+    d: -6.505
+    ci: 4.691593408820101
+    faster: 16
+    slower: 4
+    same: 0
+    p: 0.01181793212890625
+4|st|tracker:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 23.695
+    n_runs: 20
+  rr:
+    goal: 79
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 1
+    time: 24.1
+    n_runs: 20
+  pair:
+    d: -0.4050000000000004
+    ci: 1.1523342890343107
+    faster: 12
+    slower: 6
+    same: 2
+    p: 0.237884521484375
+4|sj18|speed:
+  merit:
+    goal: 78
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 2
+    time: 27.450000000000006
+    n_runs: 20
+  rr:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 23.390000000000008
+    n_runs: 20
+  pair:
+    d: 4.0600000000000005
+    ci: 1.4040035807421725
+    faster: 0
+    slower: 20
+    same: 0
+    p: 1.9073486328125e-06
+4|sj18|s20:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 25.475
+    n_runs: 20
+  rr:
+    goal: 79
+    total: 80
+    timeout: 1
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 28.610000000000003
+    n_runs: 20
+  pair:
+    d: -3.1350000000000002
+    ci: 3.121598163896517
+    faster: 17
+    slower: 3
+    same: 0
+    p: 0.0025768280029296875
+4|sj18|measured:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 25.150000000000002
+    n_runs: 20
+  rr:
+    goal: 78
+    total: 80
+    timeout: 2
+    rr: 2
+    rrmin: 1.76
+    stop_robot: 0
+    stop_static: 0
+    time: 32.97
+    n_runs: 20
+  pair:
+    d: -7.8199999999999985
+    ci: 3.203537486821979
+    faster: 18
+    slower: 2
+    same: 0
+    p: 0.0004024505615234375
+4|sj18|tracker:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 23.720000000000002
+    n_runs: 20
+  rr:
+    goal: 79
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 1
+    time: 25.805
+    n_runs: 20
+  pair:
+    d: -2.085
+    ci: 2.1100397656517234
+    faster: 16
+    slower: 4
+    same: 0
+    p: 0.01181793212890625
+4|sj054|speed:
+  merit:
+    goal: 78
+    total: 80
+    timeout: 2
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 28.715000000000003
+    n_runs: 20
+  rr:
+    goal: 77
+    total: 80
+    timeout: 1
+    rr: 1
+    rrmin: 1.759
+    stop_robot: 2
+    stop_static: 0
+    time: 24.68
+    n_runs: 20
+  pair:
+    d: 4.034999999999998
+    ci: 4.088331300562357
+    faster: 1
+    slower: 19
+    same: 0
+    p: 4.00543212890625e-05
+4|sj054|s20:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 30.075000000000006
+    n_runs: 20
+  rr:
+    goal: 78
+    total: 80
+    timeout: 2
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 28.935000000000002
+    n_runs: 20
+  pair:
+    d: 1.1400000000000008
+    ci: 4.225281886828131
+    faster: 7
+    slower: 13
+    same: 0
+    p: 0.26317596435546875
+4|sj054|measured:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 1
+    rrmin: 1.828
+    stop_robot: 0
+    stop_static: 0
+    time: 22.985000000000007
+    n_runs: 20
+  rr:
+    goal: 75
+    total: 80
+    timeout: 4
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 1
+    time: 31.574999999999996
+    n_runs: 20
+  pair:
+    d: -8.589999999999996
+    ci: 4.125026243233904
+    faster: 18
+    slower: 1
+    same: 1
+    p: 7.62939453125e-05
+4|sj054|tracker:
+  merit:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 23.355
+    n_runs: 20
+  rr:
+    goal: 80
+    total: 80
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 23.880000000000003
+    n_runs: 20
+  pair:
+    d: -0.5250000000000007
+    ci: 0.7771194787228836
+    faster: 12
+    slower: 5
+    same: 3
+    p: 0.143463134765625
+6|dj|speed:
+  merit:
+    goal: 118
+    total: 120
+    timeout: 2
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 23.7325
+    n_runs: 20
+  rr:
+    goal: 112
+    total: 120
+    timeout: 8
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 31.302500000000002
+    n_runs: 20
+  pair:
+    d: -7.57
+    ci: 1.5556198175030373
+    faster: 19
+    slower: 1
+    same: 0
+    p: 4.00543212890625e-05
+6|dj|s20:
+  merit:
+    goal: 113
+    total: 120
+    timeout: 5
+    rr: 4
+    rrmin: 1.822
+    stop_robot: 2
+    stop_static: 0
+    time: 30.299166666666668
+    n_runs: 20
+  rr:
+    goal: 117
+    total: 120
+    timeout: 3
+    rr: 2
+    rrmin: 1.98
+    stop_robot: 0
+    stop_static: 0
+    time: 27.34916666666667
+    n_runs: 20
+  pair:
+    d: 2.95
+    ci: 3.087116891873965
+    faster: 4
+    slower: 16
+    same: 0
+    p: 0.01181793212890625
+6|dj|measured:
+  merit:
+    goal: 113
+    total: 120
+    timeout: 7
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 26.291666666666668
+    n_runs: 20
+  rr:
+    goal: 117
+    total: 120
+    timeout: 3
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 24.858333333333334
+    n_runs: 20
+  pair:
+    d: 1.4333333333333338
+    ci: 2.5803119009981623
+    faster: 11
+    slower: 9
+    same: 0
+    p: 0.8238029479980469
+6|dj|tracker:
+  merit:
+    goal: 118
+    total: 120
+    timeout: 2
+    rr: 3
+    rrmin: 1.922
+    stop_robot: 0
+    stop_static: 0
+    time: 27.35
+    n_runs: 20
+  rr:
+    goal: 113
+    total: 120
+    timeout: 7
+    rr: 1
+    rrmin: 1.894
+    stop_robot: 0
+    stop_static: 0
+    time: 28.363333333333337
+    n_runs: 20
+  pair:
+    d: -1.0133333333333334
+    ci: 2.3543182386106962
+    faster: 9
+    slower: 11
+    same: 0
+    p: 0.8238029479980469
+6|st|speed:
+  merit:
+    goal: 120
+    total: 120
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 26.539166666666667
+    n_runs: 20
+  rr:
+    goal: 120
+    total: 120
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 27.16166666666667
+    n_runs: 20
+  pair:
+    d: -0.6224999999999996
+    ci: 0.9406378317226228
+    faster: 14
+    slower: 6
+    same: 0
+    p: 0.11531829833984375
+6|st|s20:
+  merit:
+    goal: 120
+    total: 120
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 24.479166666666664
+    n_runs: 20
+  rr:
+    goal: 120
+    total: 120
+    timeout: 0
+    rr: 1
+    rrmin: 1.997
+    stop_robot: 0
+    stop_static: 0
+    time: 26.7
+    n_runs: 20
+  pair:
+    d: -2.2208333333333328
+    ci: 0.8002679797878234
+    faster: 18
+    slower: 2
+    same: 0
+    p: 0.0004024505615234375
+6|st|measured:
+  merit:
+    goal: 110
+    total: 120
+    timeout: 10
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 30.084166666666665
+    n_runs: 20
+  rr:
+    goal: 117
+    total: 120
+    timeout: 1
+    rr: 5
+    rrmin: 1.858
+    stop_robot: 2
+    stop_static: 0
+    time: 29.635833333333334
+    n_runs: 20
+  pair:
+    d: 0.4483333333333336
+    ci: 1.8399756881816165
+    faster: 8
+    slower: 12
+    same: 0
+    p: 0.5034446716308594
+6|st|tracker:
+  merit:
+    goal: 118
+    total: 120
+    timeout: 2
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 27.297500000000003
+    n_runs: 20
+  rr:
+    goal: 118
+    total: 120
+    timeout: 2
+    rr: 4
+    rrmin: 1.805
+    stop_robot: 0
+    stop_static: 0
+    time: 25.95416666666667
+    n_runs: 20
+  pair:
+    d: 1.343333333333335
+    ci: 1.942993134075447
+    faster: 6
+    slower: 14
+    same: 0
+    p: 0.11531829833984375
+6|sj18|speed:
+  merit:
+    goal: 114
+    total: 120
+    timeout: 6
+    rr: 1
+    rrmin: 1.948
+    stop_robot: 0
+    stop_static: 0
+    time: 27.380833333333335
+    n_runs: 20
+  rr:
+    goal: 120
+    total: 120
+    timeout: 0
+    rr: 1
+    rrmin: 1.975
+    stop_robot: 0
+    stop_static: 0
+    time: 25.806666666666665
+    n_runs: 20
+  pair:
+    d: 1.5741666666666658
+    ci: 1.94309730050756
+    faster: 9
+    slower: 11
+    same: 0
+    p: 0.8238029479980469
+6|sj18|s20:
+  merit:
+    goal: 118
+    total: 120
+    timeout: 1
+    rr: 1
+    rrmin: 1.975
+    stop_robot: 0
+    stop_static: 1
+    time: 23.60333333333333
+    n_runs: 20
+  rr:
+    goal: 120
+    total: 120
+    timeout: 0
+    rr: 1
+    rrmin: 1.999
+    stop_robot: 0
+    stop_static: 0
+    time: 25.518333333333338
+    n_runs: 20
+  pair:
+    d: -1.915000000000002
+    ci: 1.2925217329605867
+    faster: 17
+    slower: 3
+    same: 0
+    p: 0.0025768280029296875
+6|sj18|measured:
+  merit:
+    goal: 117
+    total: 120
+    timeout: 3
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 26.876666666666672
+    n_runs: 20
+  rr:
+    goal: 117
+    total: 120
+    timeout: 3
+    rr: 3
+    rrmin: 1.96
+    stop_robot: 0
+    stop_static: 0
+    time: 30.351666666666677
+    n_runs: 20
+  pair:
+    d: -3.475
+    ci: 1.4473960555150296
+    faster: 17
+    slower: 3
+    same: 0
+    p: 0.0025768280029296875
+6|sj18|tracker:
+  merit:
+    goal: 116
+    total: 120
+    timeout: 4
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 26.507500000000004
+    n_runs: 20
+  rr:
+    goal: 111
+    total: 120
+    timeout: 9
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 26.2625
+    n_runs: 20
+  pair:
+    d: 0.24500000000000152
+    ci: 1.5553192245620828
+    faster: 9
+    slower: 11
+    same: 0
+    p: 0.8238029479980469
+6|sj054|speed:
+  merit:
+    goal: 120
+    total: 120
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 26.1175
+    n_runs: 20
+  rr:
+    goal: 119
+    total: 120
+    timeout: 1
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 28.051666666666666
+    n_runs: 20
+  pair:
+    d: -1.934166666666668
+    ci: 1.0527629762449129
+    faster: 15
+    slower: 5
+    same: 0
+    p: 0.04138946533203125
+6|sj054|s20:
+  merit:
+    goal: 120
+    total: 120
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 23.66583333333333
+    n_runs: 20
+  rr:
+    goal: 110
+    total: 120
+    timeout: 10
+    rr: 3
+    rrmin: 1.983
+    stop_robot: 0
+    stop_static: 0
+    time: 28.55583333333334
+    n_runs: 20
+  pair:
+    d: -4.889999999999999
+    ci: 1.9010800589163406
+    faster: 19
+    slower: 1
+    same: 0
+    p: 4.00543212890625e-05
+6|sj054|measured:
+  merit:
+    goal: 113
+    total: 120
+    timeout: 7
+    rr: 2
+    rrmin: 1.95
+    stop_robot: 0
+    stop_static: 0
+    time: 29.860833333333336
+    n_runs: 20
+  rr:
+    goal: 112
+    total: 120
+    timeout: 6
+    rr: 5
+    rrmin: 1.858
+    stop_robot: 2
+    stop_static: 0
+    time: 29.433333333333344
+    n_runs: 20
+  pair:
+    d: 0.4274999999999993
+    ci: 2.3274703192936705
+    faster: 9
+    slower: 11
+    same: 0
+    p: 0.8238029479980469
+6|sj054|tracker:
+  merit:
+    goal: 114
+    total: 120
+    timeout: 6
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 27.543333333333333
+    n_runs: 20
+  rr:
+    goal: 120
+    total: 120
+    timeout: 0
+    rr: 3
+    rrmin: 1.985
+    stop_robot: 0
+    stop_static: 0
+    time: 25.207500000000003
+    n_runs: 20
+  pair:
+    d: 2.3358333333333343
+    ci: 2.2839304550380444
+    faster: 6
+    slower: 14
+    same: 0
+    p: 0.11531829833984375
+8|dj|speed:
+  merit:
+    goal: 130
+    total: 160
+    timeout: 28
+    rr: 2
+    rrmin: 1.804
+    stop_robot: 2
+    stop_static: 0
+    time: 36.52875
+    n_runs: 20
+  rr:
+    goal: 149
+    total: 160
+    timeout: 11
+    rr: 1
+    rrmin: 1.987
+    stop_robot: 0
+    stop_static: 0
+    time: 30.003750000000004
+    n_runs: 20
+  pair:
+    d: 6.524999999999999
+    ci: 2.847377908523448
+    faster: 3
+    slower: 17
+    same: 0
+    p: 0.0025768280029296875
+8|dj|s20:
+  merit:
+    goal: 146
+    total: 160
+    timeout: 14
+    rr: 2
+    rrmin: 1.985
+    stop_robot: 0
+    stop_static: 0
+    time: 33.77374999999999
+    n_runs: 20
+  rr:
+    goal: 133
+    total: 160
+    timeout: 27
+    rr: 2
+    rrmin: 1.847
+    stop_robot: 0
+    stop_static: 0
+    time: 37.099375
+    n_runs: 20
+  pair:
+    d: -3.325625000000001
+    ci: 2.0747384351549494
+    faster: 15
+    slower: 5
+    same: 0
+    p: 0.04138946533203125
+8|dj|measured:
+  merit:
+    goal: 155
+    total: 160
+    timeout: 5
+    rr: 1
+    rrmin: 1.941
+    stop_robot: 0
+    stop_static: 0
+    time: 29.461875000000003
+    n_runs: 20
+  rr:
+    goal: 150
+    total: 160
+    timeout: 10
+    rr: 2
+    rrmin: 1.902
+    stop_robot: 0
+    stop_static: 0
+    time: 33.533125
+    n_runs: 20
+  pair:
+    d: -4.071250000000001
+    ci: 2.0004872419974933
+    faster: 18
+    slower: 2
+    same: 0
+    p: 0.0004024505615234375
+8|dj|tracker:
+  merit:
+    goal: 143
+    total: 160
+    timeout: 15
+    rr: 3
+    rrmin: 1.68
+    stop_robot: 2
+    stop_static: 0
+    time: 33.63625
+    n_runs: 20
+  rr:
+    goal: 134
+    total: 160
+    timeout: 26
+    rr: 9
+    rrmin: 1.839
+    stop_robot: 0
+    stop_static: 0
+    time: 35.635000000000005
+    n_runs: 20
+  pair:
+    d: -1.9987500000000005
+    ci: 3.2591775819054005
+    faster: 11
+    slower: 9
+    same: 0
+    p: 0.8238029479980469
+8|st|speed:
+  merit:
+    goal: 151
+    total: 160
+    timeout: 6
+    rr: 2
+    rrmin: 1.81
+    stop_robot: 2
+    stop_static: 1
+    time: 30.035625
+    n_runs: 20
+  rr:
+    goal: 155
+    total: 160
+    timeout: 5
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 29.619375
+    n_runs: 20
+  pair:
+    d: 0.41624999999999923
+    ci: 2.114199082861801
+    faster: 7
+    slower: 13
+    same: 0
+    p: 0.26317596435546875
+8|st|s20:
+  merit:
+    goal: 149
+    total: 160
+    timeout: 11
+    rr: 7
+    rrmin: 1.973
+    stop_robot: 0
+    stop_static: 0
+    time: 31.705000000000002
+    n_runs: 20
+  rr:
+    goal: 144
+    total: 160
+    timeout: 14
+    rr: 4
+    rrmin: 1.61
+    stop_robot: 2
+    stop_static: 0
+    time: 32.876875000000005
+    n_runs: 20
+  pair:
+    d: -1.1718749999999996
+    ci: 2.5071003632512348
+    faster: 11
+    slower: 9
+    same: 0
+    p: 0.8238029479980469
+8|st|measured:
+  merit:
+    goal: 150
+    total: 160
+    timeout: 9
+    rr: 2
+    rrmin: 1.978
+    stop_robot: 0
+    stop_static: 1
+    time: 32.704375
+    n_runs: 20
+  rr:
+    goal: 160
+    total: 160
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 27.5725
+    n_runs: 20
+  pair:
+    d: 5.131875000000001
+    ci: 1.4266197467933739
+    faster: 0
+    slower: 20
+    same: 0
+    p: 1.9073486328125e-06
+8|st|tracker:
+  merit:
+    goal: 158
+    total: 160
+    timeout: 2
+    rr: 2
+    rrmin: 1.98
+    stop_robot: 0
+    stop_static: 0
+    time: 27.44625
+    n_runs: 20
+  rr:
+    goal: 152
+    total: 160
+    timeout: 7
+    rr: 7
+    rrmin: 1.837
+    stop_robot: 0
+    stop_static: 1
+    time: 31.265625000000007
+    n_runs: 20
+  pair:
+    d: -3.819375000000001
+    ci: 1.8442123238287509
+    faster: 18
+    slower: 2
+    same: 0
+    p: 0.0004024505615234375
+8|sj18|speed:
+  merit:
+    goal: 158
+    total: 160
+    timeout: 1
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 1
+    time: 27.478125
+    n_runs: 20
+  rr:
+    goal: 158
+    total: 160
+    timeout: 2
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 30.635624999999997
+    n_runs: 20
+  pair:
+    d: -3.1575
+    ci: 1.8304894263556946
+    faster: 16
+    slower: 4
+    same: 0
+    p: 0.01181793212890625
+8|sj18|s20:
+  merit:
+    goal: 158
+    total: 160
+    timeout: 2
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 30.998124999999998
+    n_runs: 20
+  rr:
+    goal: 158
+    total: 160
+    timeout: 2
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 29.050625000000004
+    n_runs: 20
+  pair:
+    d: 1.9474999999999987
+    ci: 1.7646532123904686
+    faster: 7
+    slower: 13
+    same: 0
+    p: 0.26317596435546875
+8|sj18|measured:
+  merit:
+    goal: 151
+    total: 160
+    timeout: 8
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 1
+    time: 30.301874999999995
+    n_runs: 20
+  rr:
+    goal: 136
+    total: 160
+    timeout: 24
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 30.204375
+    n_runs: 20
+  pair:
+    d: 0.09749999999999943
+    ci: 2.9848425724597973
+    faster: 12
+    slower: 8
+    same: 0
+    p: 0.5034446716308594
+8|sj18|tracker:
+  merit:
+    goal: 159
+    total: 160
+    timeout: 1
+    rr: 2
+    rrmin: 1.994
+    stop_robot: 0
+    stop_static: 0
+    time: 28.303749999999997
+    n_runs: 20
+  rr:
+    goal: 141
+    total: 160
+    timeout: 19
+    rr: 1
+    rrmin: 1.943
+    stop_robot: 0
+    stop_static: 0
+    time: 32.516875000000006
+    n_runs: 20
+  pair:
+    d: -4.213125000000001
+    ci: 1.2560320303046875
+    faster: 18
+    slower: 2
+    same: 0
+    p: 0.0004024505615234375
+8|sj054|speed:
+  merit:
+    goal: 158
+    total: 160
+    timeout: 2
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 27.133125000000007
+    n_runs: 20
+  rr:
+    goal: 149
+    total: 160
+    timeout: 11
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 30.010625000000005
+    n_runs: 20
+  pair:
+    d: -2.8775
+    ci: 1.2339415875879
+    faster: 16
+    slower: 4
+    same: 0
+    p: 0.01181793212890625
+8|sj054|s20:
+  merit:
+    goal: 146
+    total: 160
+    timeout: 14
+    rr: 1
+    rrmin: 1.985
+    stop_robot: 0
+    stop_static: 0
+    time: 32.944375
+    n_runs: 20
+  rr:
+    goal: 139
+    total: 160
+    timeout: 19
+    rr: 4
+    rrmin: 1.61
+    stop_robot: 2
+    stop_static: 0
+    time: 33.416250000000005
+    n_runs: 20
+  pair:
+    d: -0.47187500000000127
+    ci: 2.9145250788699415
+    faster: 10
+    slower: 10
+    same: 0
+    p: 1.0
+8|sj054|measured:
+  merit:
+    goal: 155
+    total: 160
+    timeout: 4
+    rr: 1
+    rrmin: 1.935
+    stop_robot: 0
+    stop_static: 1
+    time: 28.602500000000003
+    n_runs: 20
+  rr:
+    goal: 160
+    total: 160
+    timeout: 0
+    rr: 0
+    rrmin: null
+    stop_robot: 0
+    stop_static: 0
+    time: 27.5725
+    n_runs: 20
+  pair:
+    d: 1.03
+    ci: 1.321290820910012
+    faster: 8
+    slower: 12
+    same: 0
+    p: 0.5034446716308594
+8|sj054|tracker:
+  merit:
+    goal: 147
+    total: 160
+    timeout: 12
+    rr: 1
+    rrmin: 1.98
+    stop_robot: 0
+    stop_static: 1
+    time: 29.891249999999996
+    n_runs: 20
+  rr:
+    goal: 150
+    total: 160
+    timeout: 9
+    rr: 7
+    rrmin: 1.837
+    stop_robot: 0
+    stop_static: 1
+    time: 31.4775
+    n_runs: 20
+  pair:
+    d: -1.5862500000000017
+    ci: 2.7312205127638634
+    faster: 13
+    slower: 7
+    same: 0
+    p: 0.26317596435546875

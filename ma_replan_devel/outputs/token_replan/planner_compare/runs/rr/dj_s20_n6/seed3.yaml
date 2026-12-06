@@ -1,0 +1,74 @@
+token: rr
+mode: dj
+variant: rr_shared
+time_window: 1.0
+max_repairs: 8
+judge: false
+seed: 3
+num_robots: 6
+speed: 2.0
+timing: null
+robots:
+- robot: 0
+  outcome: goal
+  time: 32.1
+  replans: 3
+  min_dist: 2.5464566214247846
+- robot: 1
+  outcome: goal
+  time: 23.200000000000003
+  replans: 4
+  min_dist: 4.887501062336414
+- robot: 2
+  outcome: goal
+  time: 32.300000000000004
+  replans: 5
+  min_dist: 2.9511655503542844
+- robot: 3
+  outcome: goal
+  time: 20.5
+  replans: 3
+  min_dist: 3.270812465833044
+- robot: 4
+  outcome: goal
+  time: 23.700000000000003
+  replans: 5
+  min_dist: 2.4356017450296545
+- robot: 5
+  outcome: goal
+  time: 24.0
+  replans: 5
+  min_dist: 2.4356017450296545
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+spacetime:
+- null
+- null
+- null
+- null
+- null
+- null
+repairs: [96, 13, 89, 45, 74, 58]

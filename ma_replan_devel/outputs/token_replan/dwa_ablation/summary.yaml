@@ -1,0 +1,131 @@
+study: dwa_ablation
+notes: 'goal/timeout/stop_*: robots; stop_robot: stopped by a robot-robot collision,
+  stop_static: by an obstacle; contact_runs: runs where two centers came closer than
+  2.0 m; time: 4 robots the last arrival, 6 and 8 the mean arrival, 50 s for a robot
+  that does not arrive; repairs: Dijkstra re-searches with discs, bids included; pairs:
+  a minus b of time per seed (pooled over the options where listed), faster/slower:
+  samples where a is faster/slower, sign test'
+configs:
+  st_orig:
+    token: merit
+    mode: sj054
+    option: speed
+    num_robots: 8
+    dwa_rules: none
+    dijkstra: timed
+    runs: 20
+    robots_total: 160
+    goal: 72
+    timeout: 0
+    stop_robot: 88
+    stop_static: 0
+    contact_runs: 20
+    contact_min_dist: 1.602
+    time: 39.004374999999996
+    replans: 390
+    repairs: 0
+  st_pen:
+    token: merit
+    mode: sj054
+    option: speed
+    num_robots: 8
+    dwa_rules: penalty
+    dijkstra: timed
+    runs: 20
+    robots_total: 160
+    goal: 154
+    timeout: 6
+    stop_robot: 0
+    stop_static: 0
+    contact_runs: 3
+    contact_min_dist: 1.973
+    time: 28.235625
+    replans: 631
+    repairs: 0
+  st_full:
+    token: merit
+    mode: sj054
+    option: speed
+    num_robots: 8
+    dwa_rules: all
+    dijkstra: timed
+    from_study: planner_compare
+    from_config: merit/sj054_speed_n8
+    runs: 20
+    robots_total: 160
+    goal: 158
+    timeout: 2
+    stop_robot: 0
+    stop_static: 0
+    contact_runs: 0
+    contact_min_dist: null
+    time: 27.133125000000007
+    replans: 594
+    repairs: 0
+  dj_orig:
+    token: merit
+    mode: dj
+    option: speed
+    num_robots: 8
+    dwa_rules: none
+    dijkstra: timed
+    runs: 20
+    robots_total: 160
+    goal: 89
+    timeout: 3
+    stop_robot: 68
+    stop_static: 0
+    contact_runs: 20
+    contact_min_dist: 1.625
+    time: 37.579375000000006
+    replans: 510
+    repairs: 8941
+  dj_pen:
+    token: merit
+    mode: dj
+    option: speed
+    num_robots: 8
+    dwa_rules: all
+    dijkstra: timed
+    from_study: planner_compare
+    from_config: merit/dj_speed_n8
+    runs: 20
+    robots_total: 160
+    goal: 130
+    timeout: 28
+    stop_robot: 2
+    stop_static: 0
+    contact_runs: 2
+    contact_min_dist: 1.804
+    time: 36.52875
+    replans: 804
+    repairs: 28726
+pairs:
+  st_full - st_orig:
+    samples: 20
+    mean: -11.871249999999998
+    ci95: 1.5116186510440426
+    faster: 20
+    slower: 0
+    sign_p: 1.9073486328125e-06
+  st_full - st_pen:
+    samples: 20
+    mean: -1.1024999999999996
+    ci95: 1.8469273147724656
+    faster: 11
+    slower: 9
+    sign_p: 0.8238029479980469
+  st_pen - st_orig:
+    samples: 20
+    mean: -10.768749999999997
+    ci95: 1.9965261095014648
+    faster: 20
+    slower: 0
+    sign_p: 1.9073486328125e-06
+  dj_pen - dj_orig:
+    samples: 20
+    mean: -1.0506249999999981
+    ci95: 2.579788388015728
+    faster: 11
+    slower: 9
+    sign_p: 0.8238029479980469

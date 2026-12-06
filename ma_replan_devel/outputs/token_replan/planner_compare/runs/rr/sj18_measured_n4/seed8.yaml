@@ -1,0 +1,114 @@
+token: rr
+mode: sj18
+variant: rr_shared
+time_window: 1.0
+max_repairs: 8
+judge: true
+seed: 8
+num_robots: 4
+speed: null
+timing: measured
+robots:
+- robot: 0
+  outcome: goal
+  time: 30.8
+  replans: 6
+  min_dist: 1.7600694785405988
+- robot: 1
+  outcome: goal
+  time: 25.400000000000002
+  replans: 2
+  min_dist: 6.355839321187418
+- robot: 2
+  outcome: timeout
+  time: 50.0
+  replans: 29
+  min_dist: 1.7600694785405988
+- robot: 3
+  outcome: goal
+  time: 23.8
+  replans: 5
+  min_dist: 2.5238117101236313
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts:
+  - robot: 2
+    start: 20.8
+    end: 23.3
+    min_dist: 1.76
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: timeout
+  collision: null
+  robot_contacts:
+  - robot: 0
+    start: 20.8
+    end: 23.3
+    min_dist: 1.76
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+spacetime:
+- plans: 35
+  fallbacks: 0
+  wait_steps: 0
+  time_model: measured
+  mean_plan_speed: 1.52
+  retimed: 0
+  retime_rejected: 0
+  judged: 35
+  judge_repairs: 40
+  judge_conflicts_left: 8
+  adopted: 5
+  adopted_with_waits: 0
+  mean_search_ms: 20.6
+  max_search_ms: 155.3
+- plans: 26
+  fallbacks: 0
+  wait_steps: 90
+  time_model: measured
+  mean_plan_speed: 1.6
+  retimed: 0
+  retime_rejected: 0
+  judged: 26
+  judge_repairs: 0
+  judge_conflicts_left: 0
+  adopted: 1
+  adopted_with_waits: 1
+  mean_search_ms: 23.4
+  max_search_ms: 78.6
+- plans: 77
+  fallbacks: 0
+  wait_steps: 0
+  time_model: measured
+  mean_plan_speed: 1.62
+  retimed: 0
+  retime_rejected: 0
+  judged: 77
+  judge_repairs: 40
+  judge_conflicts_left: 7
+  adopted: 28
+  adopted_with_waits: 0
+  mean_search_ms: 15.5
+  max_search_ms: 61.9
+- plans: 27
+  fallbacks: 0
+  wait_steps: 60
+  time_model: measured
+  mean_plan_speed: 1.65
+  retimed: 0
+  retime_rejected: 0
+  judged: 27
+  judge_repairs: 0
+  judge_conflicts_left: 0
+  adopted: 4
+  adopted_with_waits: 2
+  mean_search_ms: 42.2
+  max_search_ms: 530.7
+repairs: [0, 0, 0, 0]

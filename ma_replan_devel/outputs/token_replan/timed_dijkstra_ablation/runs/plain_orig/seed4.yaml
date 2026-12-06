@@ -1,0 +1,197 @@
+gp: plain
+dwa: orig
+seed: 4
+num_robots: 8
+robots:
+- robot: 0
+  outcome: collision
+  time: 29.0
+  replans: 4
+  min_dist: 1.7178045942488591
+  conflicts: 28
+- robot: 1
+  outcome: goal
+  time: 41.1
+  replans: 10
+  min_dist: 1.831333525868805
+  conflicts: 26
+- robot: 2
+  outcome: goal
+  time: 39.5
+  replans: 6
+  min_dist: 1.9563331091271112
+  conflicts: 26
+- robot: 3
+  outcome: collision
+  time: 29.0
+  replans: 10
+  min_dist: 1.7178045942488591
+  conflicts: 27
+- robot: 4
+  outcome: collision
+  time: 5.800000000000001
+  replans: 1
+  min_dist: 1.6245340876449101
+  conflicts: 5
+- robot: 5
+  outcome: collision
+  time: 5.7
+  replans: 1
+  min_dist: 1.6245159640849207
+  conflicts: 5
+- robot: 6
+  outcome: collision
+  time: 5.800000000000001
+  replans: 1
+  min_dist: 1.7107180442727166
+  conflicts: 5
+- robot: 7
+  outcome: collision
+  time: 5.7
+  replans: 1
+  min_dist: 1.6245159640849207
+  conflicts: 5
+collisions:
+- robot: 0
+  outcome: collision
+  collision:
+    time: 28.9
+    cause: robot
+    pos:
+    - 19.495
+    - 15.052
+    nearest_robot: 3
+    nearest_robot_dist: 1.734
+  robot_contacts:
+  - robot: 3
+    start: 16.1
+    end: 16.6
+    min_dist: 1.962
+  - robot: 3
+    start: 28.6
+    end: 29.0
+    min_dist: 1.718
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts:
+  - robot: 3
+    start: 9.4
+    end: 17.8
+    min_dist: 1.831
+  - robot: 2
+    start: 13.1
+    end: 14.6
+    min_dist: 1.956
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts:
+  - robot: 1
+    start: 13.1
+    end: 14.6
+    min_dist: 1.956
+- robot: 3
+  outcome: collision
+  collision:
+    time: 28.9
+    cause: robot
+    pos:
+    - 17.809
+    - 14.647
+    nearest_robot: 0
+    nearest_robot_dist: 1.734
+  robot_contacts:
+  - robot: 1
+    start: 9.4
+    end: 17.8
+    min_dist: 1.831
+  - robot: 0
+    start: 16.1
+    end: 16.6
+    min_dist: 1.962
+  - robot: 7
+    start: 25.3
+    end: 25.6
+    min_dist: 1.947
+  - robot: 0
+    start: 28.6
+    end: 29.0
+    min_dist: 1.718
+- robot: 4
+  outcome: collision
+  collision:
+    time: 5.7
+    cause: robot
+    pos:
+    - 12.683
+    - 11.302
+    nearest_robot: 7
+    nearest_robot_dist: 1.674
+  robot_contacts:
+  - robot: 6
+    start: 5.5
+    end: 5.8
+    min_dist: 1.719
+  - robot: 7
+    start: 5.5
+    end: 5.8
+    min_dist: 1.625
+- robot: 5
+  outcome: collision
+  collision:
+    time: 5.6
+    cause: robot
+    pos:
+    - 12.473
+    - 13.757
+    nearest_robot: 7
+    nearest_robot_dist: 1.716
+  robot_contacts:
+  - robot: 6
+    start: 5.5
+    end: 5.7
+    min_dist: 1.711
+  - robot: 7
+    start: 5.5
+    end: 5.7
+    min_dist: 1.625
+- robot: 6
+  outcome: collision
+  collision:
+    time: 5.7
+    cause: robot
+    pos:
+    - 11.31
+    - 12.404
+    nearest_robot: 5
+    nearest_robot_dist: 1.711
+  robot_contacts:
+  - robot: 4
+    start: 5.5
+    end: 5.8
+    min_dist: 1.719
+  - robot: 5
+    start: 5.5
+    end: 5.8
+    min_dist: 1.711
+- robot: 7
+  outcome: collision
+  collision:
+    time: 5.6
+    cause: robot
+    pos:
+    - 13.748
+    - 12.61
+    nearest_robot: 5
+    nearest_robot_dist: 1.716
+  robot_contacts:
+  - robot: 4
+    start: 5.5
+    end: 5.7
+    min_dist: 1.674
+  - robot: 5
+    start: 5.5
+    end: 5.7
+    min_dist: 1.625
+repairs: [0, 0, 0, 0, 0, 0, 0, 0]

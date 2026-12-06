@@ -1,0 +1,74 @@
+penalty: 50.0
+seed: 2
+num_robots: 6
+speed: null
+timing: measured
+bid: null
+robots:
+- robot: 0
+  outcome: goal
+  time: 38.2
+  replans: 6
+  min_dist: 2.0864614470182565
+- robot: 1
+  outcome: goal
+  time: 24.1
+  replans: 3
+  min_dist: 2.509858329056736
+- robot: 2
+  outcome: goal
+  time: 20.5
+  replans: 3
+  min_dist: 4.752147593193372
+- robot: 3
+  outcome: goal
+  time: 28.200000000000003
+  replans: 6
+  min_dist: 2.0864614470182565
+- robot: 4
+  outcome: goal
+  time: 32.9
+  replans: 8
+  min_dist: 2.026600884719119
+- robot: 5
+  outcome: goal
+  time: 33.5
+  replans: 6
+  min_dist: 2.310619646797328
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+kinds:
+  C: 11
+  CB: 8
+  B: 5
+  I: 2
+min_center:
+  dist: 2.026600884719119
+  pair:
+  - 0
+  - 4
+  - 27.9
+repairs: [0, 0, 0, 0, 0, 0]

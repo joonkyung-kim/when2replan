@@ -1,0 +1,96 @@
+token: merit
+mode: dj
+variant: merit_shared
+time_window: 1.0
+max_repairs: 8
+judge: false
+seed: 14
+num_robots: 6
+speed: 2.0
+timing: null
+robots:
+- robot: 0
+  outcome: goal
+  time: 29.5
+  replans: 2
+  min_dist: 4.245112469311001
+- robot: 1
+  outcome: collision
+  time: 20.8
+  replans: 2
+  min_dist: 1.822019072365216
+- robot: 2
+  outcome: goal
+  time: 21.200000000000003
+  replans: 4
+  min_dist: 4.691398088988901
+- robot: 3
+  outcome: collision
+  time: 20.8
+  replans: 2
+  min_dist: 1.822019072365216
+- robot: 4
+  outcome: goal
+  time: 28.900000000000002
+  replans: 3
+  min_dist: 2.092521718577047
+- robot: 5
+  outcome: goal
+  time: 28.700000000000003
+  replans: 6
+  min_dist: 2.0964433322862464
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: collision
+  collision:
+    time: 20.7
+    cause: robot
+    pos:
+    - 16.254
+    - 13.5
+    nearest_robot: 3
+    nearest_robot_dist: 1.823
+  robot_contacts:
+  - robot: 3
+    start: 8.0
+    end: 20.8
+    min_dist: 1.822
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: collision
+  collision:
+    time: 20.7
+    cause: robot
+    pos:
+    - 15.594
+    - 11.8
+    nearest_robot: 1
+    nearest_robot_dist: 1.823
+  robot_contacts:
+  - robot: 1
+    start: 8.0
+    end: 20.8
+    min_dist: 1.822
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+spacetime:
+- null
+- null
+- null
+- null
+- null
+- null
+repairs: [139, 44, 76, 70, 168, 176]

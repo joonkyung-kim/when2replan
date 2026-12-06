@@ -1,0 +1,87 @@
+gp: plain
+dwa: pen
+seed: 19
+num_robots: 8
+robots:
+- robot: 0
+  outcome: goal
+  time: 26.3
+  replans: 3
+  min_dist: 2.2406795291269077
+  conflicts: 21
+- robot: 1
+  outcome: goal
+  time: 33.6
+  replans: 5
+  min_dist: 2.1814358812736545
+  conflicts: 27
+- robot: 2
+  outcome: goal
+  time: 37.6
+  replans: 5
+  min_dist: 2.2494752161317013
+  conflicts: 27
+- robot: 3
+  outcome: goal
+  time: 43.7
+  replans: 10
+  min_dist: 2.2746480912824065
+  conflicts: 28
+- robot: 4
+  outcome: goal
+  time: 33.5
+  replans: 2
+  min_dist: 2.3539875344872043
+  conflicts: 25
+- robot: 5
+  outcome: timeout
+  time: 50.0
+  replans: 4
+  min_dist: 2.498813124815704
+  conflicts: 49
+- robot: 6
+  outcome: goal
+  time: 37.1
+  replans: 4
+  min_dist: 2.6578235520492948
+  conflicts: 28
+- robot: 7
+  outcome: timeout
+  time: 50.0
+  replans: 4
+  min_dist: 2.1814358812736545
+  conflicts: 49
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 6
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 7
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+repairs: [0, 0, 0, 0, 0, 0, 0, 0]

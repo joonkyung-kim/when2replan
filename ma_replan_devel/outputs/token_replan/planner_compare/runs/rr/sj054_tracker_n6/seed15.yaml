@@ -1,0 +1,152 @@
+token: rr
+mode: sj054
+variant: rr_shared
+time_window: 0.5
+max_repairs: 4
+judge: true
+seed: 15
+num_robots: 6
+speed: null
+timing: tracker
+robots:
+- robot: 0
+  outcome: goal
+  time: 22.5
+  replans: 4
+  min_dist: 3.281630883453238
+- robot: 1
+  outcome: goal
+  time: 21.200000000000003
+  replans: 2
+  min_dist: 5.517347832541157
+- robot: 2
+  outcome: goal
+  time: 24.8
+  replans: 3
+  min_dist: 2.8276341293307183
+- robot: 3
+  outcome: goal
+  time: 31.6
+  replans: 5
+  min_dist: 2.477349015203449
+- robot: 4
+  outcome: goal
+  time: 20.6
+  replans: 3
+  min_dist: 2.617585164571435
+- robot: 5
+  outcome: goal
+  time: 22.400000000000002
+  replans: 3
+  min_dist: 2.46179104657155
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+spacetime:
+- plans: 25
+  fallbacks: 0
+  wait_steps: 0
+  time_model: tracker
+  mean_plan_speed: 1.97
+  retimed: 20
+  retime_rejected: 5
+  judged: 25
+  judge_repairs: 0
+  judge_conflicts_left: 0
+  adopted: 3
+  adopted_with_waits: 0
+  mean_search_ms: 41.6
+  max_search_ms: 311.6
+- plans: 22
+  fallbacks: 0
+  wait_steps: 0
+  time_model: tracker
+  mean_plan_speed: 1.91
+  retimed: 16
+  retime_rejected: 6
+  judged: 22
+  judge_repairs: 0
+  judge_conflicts_left: 0
+  adopted: 1
+  adopted_with_waits: 0
+  mean_search_ms: 25.4
+  max_search_ms: 59.2
+- plans: 26
+  fallbacks: 0
+  wait_steps: 60
+  time_model: tracker
+  mean_plan_speed: 1.89
+  retimed: 22
+  retime_rejected: 8
+  judged: 26
+  judge_repairs: 4
+  judge_conflicts_left: 2
+  adopted: 2
+  adopted_with_waits: 1
+  mean_search_ms: 44.2
+  max_search_ms: 239.4
+- plans: 35
+  fallbacks: 0
+  wait_steps: 120
+  time_model: tracker
+  mean_plan_speed: 1.86
+  retimed: 35
+  retime_rejected: 5
+  judged: 35
+  judge_repairs: 5
+  judge_conflicts_left: 1
+  adopted: 4
+  adopted_with_waits: 2
+  mean_search_ms: 38.5
+  max_search_ms: 109.0
+- plans: 22
+  fallbacks: 0
+  wait_steps: 51
+  time_model: tracker
+  mean_plan_speed: 1.94
+  retimed: 35
+  retime_rejected: 3
+  judged: 22
+  judge_repairs: 16
+  judge_conflicts_left: 7
+  adopted: 2
+  adopted_with_waits: 1
+  mean_search_ms: 38.7
+  max_search_ms: 95.1
+- plans: 24
+  fallbacks: 0
+  wait_steps: 91
+  time_model: tracker
+  mean_plan_speed: 1.84
+  retimed: 47
+  retime_rejected: 1
+  judged: 24
+  judge_repairs: 24
+  judge_conflicts_left: 10
+  adopted: 2
+  adopted_with_waits: 2
+  mean_search_ms: 76.0
+  max_search_ms: 734.7
+repairs: [0, 0, 0, 0, 0, 0]

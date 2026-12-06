@@ -1,0 +1,50 @@
+penalty: 50.0
+seed: 3
+num_robots: 4
+speed: null
+timing: null
+variant: merit_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.200000000000003
+  replans: 2
+  min_dist: 4.838085434726527
+- robot: 1
+  outcome: goal
+  time: 21.6
+  replans: 4
+  min_dist: 3.286195124606356
+- robot: 2
+  outcome: goal
+  time: 26.0
+  replans: 4
+  min_dist: 3.286195124606356
+- robot: 3
+  outcome: goal
+  time: 18.8
+  replans: 5
+  min_dist: 3.6782030166618638
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+kinds:
+  C: 3
+  CB: 0
+  B: 2
+  I: 6
+repairs: [20, 25, 23, 16]

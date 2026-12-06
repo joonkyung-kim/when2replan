@@ -1,0 +1,111 @@
+variant: merit_shared
+time_window: 0.5
+max_repairs: 4
+seed: 7
+num_robots: 4
+speed: 2.0
+timing: null
+judge: true
+counts:
+  bids: 96
+  pen: 10
+  rep: 15
+  rep_pen: 4
+  rep_c: 8
+  rep_c_pen: 4
+robots:
+- robot: 0
+  outcome: goal
+  time: 26.8
+  replans: 8
+  min_dist: 3.0056262201867643
+- robot: 1
+  outcome: goal
+  time: 22.900000000000002
+  replans: 4
+  min_dist: 2.389469677067124
+- robot: 2
+  outcome: goal
+  time: 20.200000000000003
+  replans: 3
+  min_dist: 3.8062257143436162
+- robot: 3
+  outcome: goal
+  time: 29.200000000000003
+  replans: 4
+  min_dist: 2.389469677067124
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+spacetime:
+- plans: 33
+  fallbacks: 0
+  wait_steps: 80
+  time_model: speed
+  mean_plan_speed: 2.0
+  retimed: 0
+  retime_rejected: 0
+  judged: 33
+  judge_repairs: 17
+  judge_conflicts_left: 4
+  adopted: 7
+  adopted_with_waits: 2
+  mean_search_ms: 39.3
+  max_search_ms: 221.3
+- plans: 25
+  fallbacks: 0
+  wait_steps: 0
+  time_model: speed
+  mean_plan_speed: 2.0
+  retimed: 0
+  retime_rejected: 0
+  judged: 25
+  judge_repairs: 0
+  judge_conflicts_left: 1
+  adopted: 3
+  adopted_with_waits: 0
+  mean_search_ms: 26.3
+  max_search_ms: 91.1
+- plans: 22
+  fallbacks: 0
+  wait_steps: 0
+  time_model: speed
+  mean_plan_speed: 2.0
+  retimed: 0
+  retime_rejected: 0
+  judged: 22
+  judge_repairs: 0
+  judge_conflicts_left: 0
+  adopted: 2
+  adopted_with_waits: 0
+  mean_search_ms: 34.5
+  max_search_ms: 183.6
+- plans: 32
+  fallbacks: 0
+  wait_steps: 50
+  time_model: speed
+  mean_plan_speed: 2.0
+  retimed: 0
+  retime_rejected: 0
+  judged: 32
+  judge_repairs: 13
+  judge_conflicts_left: 6
+  adopted: 3
+  adopted_with_waits: 1
+  mean_search_ms: 21.5
+  max_search_ms: 83.6
+repairs: [0, 0, 0, 0]

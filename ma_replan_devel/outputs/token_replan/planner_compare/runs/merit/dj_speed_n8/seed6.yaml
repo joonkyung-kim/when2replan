@@ -1,0 +1,86 @@
+penalty: 50.0
+seed: 6
+num_robots: 8
+speed: null
+timing: null
+variant: merit_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 21.8
+  replans: 2
+  min_dist: 4.330556486909864
+- robot: 1
+  outcome: goal
+  time: 39.300000000000004
+  replans: 11
+  min_dist: 3.9258204585880447
+- robot: 2
+  outcome: goal
+  time: 35.1
+  replans: 7
+  min_dist: 3.0444295741779244
+- robot: 3
+  outcome: goal
+  time: 20.200000000000003
+  replans: 4
+  min_dist: 3.1371196854991052
+- robot: 4
+  outcome: goal
+  time: 24.6
+  replans: 2
+  min_dist: 2.7423111305217662
+- robot: 5
+  outcome: goal
+  time: 24.400000000000002
+  replans: 3
+  min_dist: 2.276986458688413
+- robot: 6
+  outcome: goal
+  time: 28.700000000000003
+  replans: 5
+  min_dist: 2.778956359770489
+- robot: 7
+  outcome: goal
+  time: 17.1
+  replans: 2
+  min_dist: 2.276986458688413
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 6
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 7
+  outcome: goal
+  collision: null
+  robot_contacts: []
+kinds:
+  C: 5
+  CB: 12
+  B: 3
+  I: 8
+repairs: [36, 131, 103, 92, 108, 164, 134, 74]

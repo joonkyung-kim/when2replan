@@ -8,6 +8,9 @@ outputs/**
 outputs/hydra/
 # re-runs made only to render videos (the results are in the sweep folders)
 outputs/token_replan/scan_robots/videos/
+# experiments/ablation_sweep.py: the raw token_replan outputs of each run stay local (planner_compare alone ~400 MB),
+# runs/<config>/seed<S>.yaml and summary.yaml carry what the summaries and the docs use
+outputs/token_replan/*/raw/
 
 __pycache__/
 

@@ -1,0 +1,99 @@
+study: timed_dijkstra_ablation
+notes: 'goal/timeout/stop_*: robots; stop_robot: stopped by a robot-robot collision,
+  stop_static: by an obstacle; contact_runs: runs where two centers came closer than
+  2.0 m; time: 4 robots the last arrival, 6 and 8 the mean arrival, 50 s for a robot
+  that does not arrive; repairs: Dijkstra re-searches with discs, bids included; pairs:
+  a minus b of time per seed (pooled over the options where listed), faster/slower:
+  samples where a is faster/slower, sign test'
+configs:
+  plain_orig:
+    token: merit
+    mode: dj
+    option: speed
+    num_robots: 8
+    dwa_rules: none
+    dijkstra: plain
+    runs: 20
+    robots_total: 160
+    goal: 58
+    timeout: 5
+    stop_robot: 97
+    stop_static: 0
+    contact_runs: 20
+    contact_min_dist: 1.575
+    time: 42.63250000000001
+    replans: 535
+    repairs: 0
+  timed_orig:
+    token: merit
+    mode: dj
+    option: speed
+    num_robots: 8
+    dwa_rules: none
+    dijkstra: timed
+    from_study: dwa_ablation
+    from_config: dj_orig
+    runs: 20
+    robots_total: 160
+    goal: 89
+    timeout: 3
+    stop_robot: 68
+    stop_static: 0
+    contact_runs: 20
+    contact_min_dist: 1.625
+    time: 37.579375000000006
+    replans: 510
+    repairs: 8941
+  plain_pen:
+    token: merit
+    mode: dj
+    option: speed
+    num_robots: 8
+    dwa_rules: all
+    dijkstra: plain
+    runs: 20
+    robots_total: 160
+    goal: 82
+    timeout: 78
+    stop_robot: 0
+    stop_static: 0
+    contact_runs: 3
+    contact_min_dist: 1.866
+    time: 42.283750000000005
+    replans: 810
+    repairs: 0
+  timed_pen:
+    token: merit
+    mode: dj
+    option: speed
+    num_robots: 8
+    dwa_rules: all
+    dijkstra: timed
+    from_study: planner_compare
+    from_config: merit/dj_speed_n8
+    runs: 20
+    robots_total: 160
+    goal: 130
+    timeout: 28
+    stop_robot: 2
+    stop_static: 0
+    contact_runs: 2
+    contact_min_dist: 1.804
+    time: 36.52875
+    replans: 804
+    repairs: 28726
+pairs:
+  timed_pen - plain_pen:
+    samples: 20
+    mean: -5.754999999999998
+    ci95: 3.517427667755904
+    faster: 16
+    slower: 4
+    sign_p: 0.01181793212890625
+  timed_orig - plain_orig:
+    samples: 20
+    mean: -5.053125
+    ci95: 1.8084147186340769
+    faster: 16
+    slower: 4
+    sign_p: 0.01181793212890625
