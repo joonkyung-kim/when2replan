@@ -1,0 +1,92 @@
+token: rl
+mode: sj054
+option: speed
+num_robots: 8
+dwa_rules: all
+dijkstra: timed
+scenarios: t15
+seed: 8
+variant: rl_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 42.2
+  replans: 29
+  min_dist: 2.365873486422701
+- robot: 1
+  outcome: goal
+  time: 28.200000000000003
+  replans: 27
+  min_dist: 2.328682681474448
+- robot: 2
+  outcome: goal
+  time: 20.8
+  replans: 20
+  min_dist: 2.434025697191816
+- robot: 3
+  outcome: goal
+  time: 40.2
+  replans: 32
+  min_dist: 2.186312274731004
+- robot: 4
+  outcome: goal
+  time: 33.2
+  replans: 28
+  min_dist: 2.3029722381721416
+- robot: 5
+  outcome: goal
+  time: 19.900000000000002
+  replans: 18
+  min_dist: 3.2187997034666536
+- robot: 6
+  outcome: goal
+  time: 16.900000000000002
+  replans: 14
+  min_dist: 2.365873486422701
+- robot: 7
+  outcome: goal
+  time: 29.8
+  replans: 25
+  min_dist: 2.076665797311834
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 6
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 7
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0

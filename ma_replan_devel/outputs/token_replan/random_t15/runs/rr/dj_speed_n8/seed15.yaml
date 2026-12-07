@@ -1,0 +1,92 @@
+token: rr
+mode: dj
+option: speed
+num_robots: 8
+dwa_rules: all
+dijkstra: timed
+scenarios: t15
+seed: 15
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: timeout
+  time: 50.0
+  replans: 8
+  min_dist: 2.2000214048495863
+- robot: 1
+  outcome: goal
+  time: 15.100000000000001
+  replans: 3
+  min_dist: 2.2508904686239584
+- robot: 2
+  outcome: goal
+  time: 21.0
+  replans: 2
+  min_dist: 2.2508904686239584
+- robot: 3
+  outcome: goal
+  time: 29.3
+  replans: 5
+  min_dist: 2.228670095591517
+- robot: 4
+  outcome: goal
+  time: 32.1
+  replans: 3
+  min_dist: 2.063770132333589
+- robot: 5
+  outcome: goal
+  time: 38.1
+  replans: 6
+  min_dist: 2.316503763622934
+- robot: 6
+  outcome: goal
+  time: 26.6
+  replans: 2
+  min_dist: 2.3062758581326848
+- robot: 7
+  outcome: goal
+  time: 44.400000000000006
+  replans: 6
+  min_dist: 2.063770132333589
+collisions:
+- robot: 0
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 6
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 7
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 205
+- 76
+- 33
+- 194
+- 244
+- 109
+- 127
+- 137
