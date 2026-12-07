@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="900" viewBox="0 0 960 900">
+<rect width="100%" height="100%" fill="white"/>
+<text x="30.0" y="44.0" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="rgb(31,42,68)">Step 3.</text>
+<text x="134.0" y="44.0" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="rgb(31,42,68)">Actions: move to one of 8 neighbours, or wait</text>
+<text x="30.0" y="80.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">A move takes its length / 1.6 m/s (0.25 m: +0.16 s, diagonal: +0.22 s) and lands in the bin of its new time.</text>
+<text x="30.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">A wait stays in the cell until the start of the next bin. Moves into cells blocked in that bin are not taken.</text>
+<polygon points="203.6,595.2 272.1,611.2 304.1,576.9 235.5,560.9" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="235.5,560.9 304.1,576.9 336.1,542.6 267.5,526.6" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="267.5,526.6 336.1,542.6 368.1,508.3 299.5,492.3" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="299.5,492.3 368.1,508.3 400.1,474.0 331.5,458.0" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="331.5,458.0 400.1,474.0 432.1,439.7 363.5,423.7" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="272.1,611.2 340.7,627.2 372.7,592.9 304.1,576.9" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="304.1,576.9 372.7,592.9 404.7,558.6 336.1,542.6" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="336.1,542.6 404.7,558.6 436.7,524.3 368.1,508.3" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="368.1,508.3 436.7,524.3 468.7,490.0 400.1,474.0" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="400.1,474.0 468.7,490.0 500.7,455.7 432.1,439.7" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="340.7,627.2 409.3,643.1 441.3,608.8 372.7,592.9" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="372.7,592.9 441.3,608.8 473.3,574.6 404.7,558.6" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="404.7,558.6 473.3,574.6 505.3,540.3 436.7,524.3" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="436.7,524.3 505.3,540.3 537.3,506.0 468.7,490.0" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="468.7,490.0 537.3,506.0 569.3,471.7 500.7,455.7" fill="white" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="409.3,643.1 477.9,659.1 509.9,624.8 441.3,608.8" fill="rgba(214,39,40,0.30)" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="441.3,608.8 509.9,624.8 541.9,590.5 473.3,574.6" fill="rgba(214,39,40,0.30)" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="473.3,574.6 541.9,590.5 573.9,556.2 505.3,540.3" fill="rgba(214,39,40,0.30)" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="505.3,540.3 573.9,556.2 605.9,522.0 537.3,506.0" fill="rgba(214,39,40,0.30)" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="537.3,506.0 605.9,522.0 637.9,487.7 569.3,471.7" fill="rgba(214,39,40,0.30)" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="477.9,659.1 546.5,675.1 578.5,640.8 509.9,624.8" fill="rgba(214,39,40,0.30)" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="509.9,624.8 578.5,640.8 610.5,606.5 541.9,590.5" fill="rgba(214,39,40,0.30)" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="541.9,590.5 610.5,606.5 642.5,572.2 573.9,556.2" fill="rgba(214,39,40,0.30)" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="573.9,556.2 642.5,572.2 674.5,537.9 605.9,522.0" fill="rgba(214,39,40,0.30)" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="605.9,522.0 674.5,537.9 706.4,503.6 637.9,487.7" fill="rgba(214,39,40,0.30)" stroke="rgba(31,42,68,0.35)" stroke-width="1"/>
+<polygon points="203.6,490.3 546.5,570.3 706.4,398.8 363.5,318.8" fill="rgba(31,42,68,0.04)" stroke="rgba(31,42,68,0.50)" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="702.4" y="384.8" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="end" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">bin 4 starts (t = 4.00 s)</text>
+<text x="702.4" y="384.8" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">bin 4 starts (t = 4.00 s)</text>
+<text x="556.5" y="681.1" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">cells at t = 3.75 s (bin 3)</text>
+<text x="556.5" y="681.1" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">cells at t = 3.75 s (bin 3)</text>
+<line x1="203.6" y1="700.0" x2="203.6" y2="343.5" stroke="rgba(31,42,68,0.15)" stroke-width="1"/>
+<line x1="546.5" y1="780.0" x2="546.5" y2="423.4" stroke="rgba(31,42,68,0.15)" stroke-width="1"/>
+<line x1="706.4" y1="608.5" x2="706.4" y2="252.0" stroke="rgba(31,42,68,0.15)" stroke-width="1"/>
+<line x1="363.5" y1="528.6" x2="363.5" y2="172.0" stroke="rgba(31,42,68,0.15)" stroke-width="1"/>
+<line x1="418.4" y1="406.4" x2="418.4" y2="499.1" stroke="rgba(44,150,44,0.50)" stroke-width="1" stroke-dasharray="2 3"/><line x1="455.0" y1="549.4" x2="418.4" y2="406.4" stroke="rgb(44,150,44)" stroke-width="3"/><circle cx="418.4" cy="406.4" r="6" fill="rgb(44,150,44)" stroke="white" stroke-width="1.5"/>
+<line x1="487.0" y1="449.6" x2="487.0" y2="515.1" stroke="rgba(44,150,44,0.50)" stroke-width="1" stroke-dasharray="2 3"/><line x1="455.0" y1="549.4" x2="487.0" y2="449.6" stroke="rgb(44,150,44)" stroke-width="3"/><circle cx="487.0" cy="449.6" r="6" fill="rgb(44,150,44)" stroke="white" stroke-width="1.5"/>
+<line x1="386.4" y1="467.9" x2="386.4" y2="533.4" stroke="rgba(44,150,44,0.50)" stroke-width="1" stroke-dasharray="2 3"/><line x1="455.0" y1="549.4" x2="386.4" y2="467.9" stroke="rgb(44,150,44)" stroke-width="3"/><circle cx="386.4" cy="467.9" r="6" fill="rgb(44,150,44)" stroke="white" stroke-width="1.5"/>
+<line x1="555.6" y1="438.4" x2="555.6" y2="531.1" stroke="rgba(214,39,40,0.50)" stroke-width="1" stroke-dasharray="2 3"/><line x1="455.0" y1="549.4" x2="555.6" y2="438.4" stroke="rgb(214,39,40)" stroke-width="3" stroke-dasharray="6 4"/><path d="M548.6,431.4L562.6,445.4M548.6,445.4L562.6,431.4" stroke="rgb(214,39,40)" stroke-width="3.5"/>
+<line x1="523.6" y1="499.9" x2="523.6" y2="565.4" stroke="rgba(214,39,40,0.50)" stroke-width="1" stroke-dasharray="2 3"/><line x1="455.0" y1="549.4" x2="523.6" y2="499.9" stroke="rgb(214,39,40)" stroke-width="3" stroke-dasharray="6 4"/><path d="M516.6,492.9L530.6,506.9M516.6,506.9L530.6,492.9" stroke="rgb(214,39,40)" stroke-width="3.5"/>
+<line x1="354.4" y1="475.0" x2="354.4" y2="567.7" stroke="rgba(44,150,44,0.50)" stroke-width="1" stroke-dasharray="2 3"/><line x1="455.0" y1="549.4" x2="354.4" y2="475.0" stroke="rgb(44,150,44)" stroke-width="3"/><circle cx="354.4" cy="475.0" r="6" fill="rgb(44,150,44)" stroke="white" stroke-width="1.5"/>
+<line x1="423.0" y1="518.2" x2="423.0" y2="583.7" stroke="rgba(44,150,44,0.50)" stroke-width="1" stroke-dasharray="2 3"/><line x1="455.0" y1="549.4" x2="423.0" y2="518.2" stroke="rgb(44,150,44)" stroke-width="3"/><circle cx="423.0" cy="518.2" r="6" fill="rgb(44,150,44)" stroke="white" stroke-width="1.5"/>
+<line x1="491.6" y1="507.0" x2="491.6" y2="599.7" stroke="rgba(214,39,40,0.50)" stroke-width="1" stroke-dasharray="2 3"/><line x1="455.0" y1="549.4" x2="491.6" y2="507.0" stroke="rgb(214,39,40)" stroke-width="3" stroke-dasharray="6 4"/><path d="M484.6,500.0L498.6,514.0M484.6,514.0L498.6,500.0" stroke="rgb(214,39,40)" stroke-width="3.5"/>
+<line x1="455.0" y1="549.4" x2="455.0" y2="444.5" stroke="rgb(230,160,0)" stroke-width="6" stroke-linecap="round"/>
+<circle cx="455.0" cy="444.5" r="7" fill="rgb(230,160,0)" stroke="white" stroke-width="1.5"/>
+<circle cx="455.0" cy="549.4" r="8" fill="rgb(20,90,20)" stroke="white" stroke-width="2"/>
+<text x="469.0" y="428.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">wait → (4.00 s, bin 4)</text>
+<text x="469.0" y="428.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="rgb(150,100,0)">wait → (4.00 s, bin 4)</text>
+<text x="441.0" y="577.4" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="end" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">A at (7.625, 6.125), 3.75 s</text>
+<text x="441.0" y="577.4" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="end" fill="rgb(20,90,20)">A at (7.625, 6.125), 3.75 s</text>
+<g transform="translate(0,36.0)">
+<line x1="34" y1="805.0" x2="52" y2="805.0" stroke="rgb(44,150,44)" stroke-width="3"/><circle cx="53" cy="805.0" r="5" fill="rgb(44,150,44)"/>
+<text x="64.0" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">move, open</text>
+<line x1="186.0" y1="805.0" x2="196.0" y2="805.0" stroke="rgb(214,39,40)" stroke-width="3" stroke-dasharray="4 2"/><path d="M197.0,800.0L207.0,810.0M197.0,810.0L207.0,800.0" stroke="rgb(214,39,40)" stroke-width="3"/>
+<text x="216.0" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">move into a blocked cell</text>
+<line x1="472.4" y1="805.0" x2="494.4" y2="805.0" stroke="rgb(230,160,0)" stroke-width="4"/>
+<text x="502.4" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">wait</text>
+<circle cx="577.8" cy="805.0" r="9" fill="rgba(214,39,40,0.35)"/>
+<text x="596.8" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">blocked in bin 3</text>
+<text x="34.0" y="846.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">B blocks the cells toward the crossing in bin 3, so the only way on is to wait for bin 4.</text>
+</g>
+</svg>

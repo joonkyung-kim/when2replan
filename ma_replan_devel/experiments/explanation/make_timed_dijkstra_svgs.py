@@ -219,13 +219,16 @@ class Svg:
         self.add(f'<circle cx="{X(p[0]):.1f}" cy="{Y(p[1]):.1f}" r="{r_px:.1f}" fill="{fill}" stroke="{stroke}" '
                  f'stroke-width="{width}"{d}/>')
 
-    def save(self, name: str) -> str:
-        path = os.path.join(OUT_DIR, name)
+    def document(self, size: Tuple[int, int] = (CANVAS_W, CANVAS_H)) -> str:
         body = "\n".join(self.parts)
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size[0]}" height="{size[1]}" '
+                f'viewBox="0 0 {size[0]} {size[1]}">\n<rect width="100%" height="100%" fill="white"/>\n'
+                f"{body}\n</svg>\n")
+
+    def save(self, name: str, out_dir: str = OUT_DIR, size: Tuple[int, int] = (CANVAS_W, CANVAS_H)) -> str:
+        path = os.path.join(out_dir, name)
         with open(path, "w") as f:
-            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_W}" height="{CANVAS_H}" '
-                    f'viewBox="0 0 {CANVAS_W} {CANVAS_H}">\n<rect width="100%" height="100%" fill="white"/>\n'
-                    f"{body}\n</svg>\n")
+            f.write(self.document(size))
         return path
 
 
@@ -297,9 +300,12 @@ def draw_time(s: Svg, text: str) -> None:
     s.text(X(0) + 12, Y(H_MAP) + 44, text, size=40, color=BLACK, halo=True)
 
 
-def header(s: Svg, step: int, title: str, *lines: str) -> None:
+def header(s: Svg, step, title: str, *lines: str) -> None:
+    """
+    step: 1, 2, ... or a sub-step such as "2a"
+    """
     s.text(MARGIN, 44, f"Step {step}.", size=30, color=INK, weight="bold", halo=False)
-    s.text(MARGIN + 104, 44, title, size=30, color=INK, weight="bold", halo=False)
+    s.text(MARGIN + 104 + 17 * (len(str(step)) - 1), 44, title, size=30, color=INK, weight="bold", halo=False)
     for k, line in enumerate(lines):
         s.text(MARGIN, 80 + 28 * k, line, size=20, color=MUTED, halo=False)
 
@@ -331,6 +337,28 @@ def legend(s: Svg, items, row: int = 0) -> None:
                   f'stroke-dasharray="3 3"/>')
         elif kind == "line":
             s.add(f'<line x1="{x}" y1="{cy}" x2="{x + 22}" y2="{cy}" stroke="{rgb(color)}" stroke-width="4"/>')
+        elif kind == "dot":
+            s.add(f'<circle cx="{x + 11}" cy="{cy}" r="6" fill="{rgb(color)}"/>')
+        elif kind == "dash":
+            s.add(f'<line x1="{x}" y1="{cy}" x2="{x + 22}" y2="{cy}" stroke="{rgb(color, 0.6)}" stroke-width="2" '
+                  f'stroke-dasharray="4 4"/>')
+        elif kind == "slab":
+            s.add(f'<rect x="{x + 2}" y="{cy - 9}" width="18" height="18" fill="{rgb(color, 0.18)}" '
+                  f'stroke="{rgb(color, 0.5)}"/>')
+        elif kind == "waitring":
+            s.add(f'<circle cx="{x + 11}" cy="{cy}" r="8" fill="none" stroke="{rgb(color)}" stroke-width="4"/>')
+        elif kind == "dotline":
+            s.add(f'<line x1="{x}" y1="{cy}" x2="{x + 18}" y2="{cy}" stroke="{rgb(color)}" stroke-width="3"/>'
+                  f'<circle cx="{x + 19}" cy="{cy}" r="5" fill="{rgb(color)}"/>')
+        elif kind == "xline":
+            s.add(f'<line x1="{x}" y1="{cy}" x2="{x + 10}" y2="{cy}" stroke="{rgb(color)}" stroke-width="3" '
+                  f'stroke-dasharray="4 2"/><path d="M{x + 11},{cy - 5}L{x + 21},{cy + 5}M{x + 11},{cy + 5}'
+                  f'L{x + 21},{cy - 5}" stroke="{rgb(color)}" stroke-width="3"/>')
+        elif kind == "heat":
+            s.add(f'<defs><linearGradient id="heat"><stop offset="0" stop-color="rgb(235,242,250)"/>'
+                  f'<stop offset="1" stop-color="rgb(31,119,180)"/></linearGradient></defs>'
+                  f'<rect x="{x - 6}" y="{cy - 7}" width="34" height="14" fill="url(#heat)"/>')
+            x += 8
         elif kind == "goal":
             s.add(f'<circle cx="{x + 11}" cy="{cy}" r="7" fill="none" stroke="{rgb(color)}" stroke-width="2"/>')
         s.text(x + 30, y, lab, size=18, color=INK, halo=False)

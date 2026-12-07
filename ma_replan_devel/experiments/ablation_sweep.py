@@ -29,6 +29,8 @@
                                per robot (plan_timing in the runs: replan / bid / reset plans, rl's decisions)
       random_t15, random_t20   distance, time, rl, merit and rr as replan_rules on random start/goal: seed k runs set
                                k of SCENARIO_DIRS (min travel 15 / 20 m), 4/6/8 robots, sj054 and dj, seeds 0-19
+      replan_rules_plain       the five methods of random_t* on the fixed swap with Dijkstra without the re-search
+                               (dijkstra plain), 4/6/8 robots, seeds 0-19
     A configuration that another study already has (SAME_AS) is not run again, the summary reads it from there.
 
     Outputs of a study:
@@ -124,6 +126,14 @@ STUDIES = {
         seeds=list(range(20)),
         pairs=[(f"{t}/{m}_speed_n{n}", f"merit/{m}_speed_n{n}") for m in ("sj054", "dj") for n in (4, 6, 8)
                for t in RANDOM_METHODS if t != "merit"]) for s in SCENARIO_DIRS},
+    # replan_rules' five methods (RANDOM_METHODS) with Dijkstra without the re-search (dijkstra plain, as
+    # timed_dijkstra_ablation plain_pen): only the global planner differs from replan_rules' dj
+    "replan_rules_plain": dict(
+        configs={f"{t}/djplain_speed_n{n}": config(t, "dj", "speed", n, dijkstra="plain") for t in RANDOM_METHODS
+                 for n in (4, 6, 8)},
+        seeds=list(range(20)),
+        pairs=[(f"{t}/djplain_speed_n{n}", f"merit/djplain_speed_n{n}") for n in (4, 6, 8)
+               for t in RANDOM_METHODS if t != "merit"]),
 }
 # configurations run once, read by the other studies
 SAME_AS = {
@@ -133,6 +143,7 @@ SAME_AS = {
     ("timed_dijkstra_ablation", "timed_pen"): ("planner_compare", "merit/dj_speed_n8"),
     **{("replan_rules", f"{t}/{m}_speed_n{n}"): ("planner_compare", f"{t}/{m}_speed_n{n}")
        for t in TOKENS for m in ("sj054", "dj") for n in (4, 6, 8)},
+    ("replan_rules_plain", "merit/djplain_speed_n8"): ("timed_dijkstra_ablation", "plain_pen"),
 }
 
 

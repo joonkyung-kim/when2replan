@@ -1,0 +1,52 @@
+token: merit
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+scenarios: t20
+seed: 8
+variant: merit_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 13.700000000000001
+  replans: 3
+  min_dist: 2.9482312663408217
+- robot: 1
+  outcome: goal
+  time: 16.5
+  replans: 4
+  min_dist: 2.9482312663408217
+- robot: 2
+  outcome: goal
+  time: 22.1
+  replans: 5
+  min_dist: 3.5532342376647232
+- robot: 3
+  outcome: goal
+  time: 11.100000000000001
+  replans: 2
+  min_dist: 3.5066199476085766
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 50
+- 10
+- 17
+- 0

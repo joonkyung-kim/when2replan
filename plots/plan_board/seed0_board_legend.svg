@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1851" height="80" viewBox="0 0 1851 80">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="2" y="2" width="1846.9" height="75.6" rx="8" fill="white" stroke="rgb(150,155,170)" stroke-width="2"/>
+<circle cx="38.0" cy="39.8" r="16.8" fill="none" stroke="rgb(20,24,36)" stroke-width="6.6"/>
+<text x="71.6" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">robot</text>
+<circle cx="208.3" cy="39.8" r="15.6" fill="none" stroke="rgb(20,24,36)" stroke-width="3.6"/>
+<text x="241.9" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">goal</text>
+<circle cx="349.5" cy="39.8" r="4.1" fill="rgb(44,150,44)" stroke="none" stroke-width="0.0"/>
+<circle cx="354.3" cy="39.8" r="4.1" fill="rgb(44,150,44)" stroke="none" stroke-width="0.0"/>
+<circle cx="359.1" cy="39.8" r="4.1" fill="rgb(140,86,75)" stroke="none" stroke-width="0.0"/>
+<circle cx="363.9" cy="39.8" r="4.1" fill="rgb(140,86,75)" stroke="none" stroke-width="0.0"/>
+<circle cx="368.7" cy="39.8" r="4.1" fill="rgb(227,119,194)" stroke="none" stroke-width="0.0"/>
+<circle cx="373.5" cy="39.8" r="4.1" fill="rgb(227,119,194)" stroke="none" stroke-width="0.0"/>
+<circle cx="378.3" cy="39.8" r="4.1" fill="rgb(23,190,207)" stroke="none" stroke-width="0.0"/>
+<circle cx="383.1" cy="39.8" r="4.1" fill="rgb(23,190,207)" stroke="none" stroke-width="0.0"/>
+<text x="398.7" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">trajectory</text>
+<line x1="582.9" y1="39.8" x2="623.7" y2="39.8" stroke="rgba(20,24,36,0.85)" stroke-width="3.6" stroke-dasharray="10.8 7.2"/>
+<text x="635.7" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">shared plan (from the board)</text>
+<polygon points="1165.9,30.2 1175.5,39.8 1165.9,49.4 1156.3,39.8" fill="rgba(20,24,36,0.40)" stroke="white" stroke-width="1.4"/>
+<polygon points="1151.5,30.2 1161.1,39.8 1151.5,49.4 1141.9,39.8" fill="rgba(20,24,36,0.70)" stroke="white" stroke-width="1.4"/>
+<polygon points="1137.1,30.2 1146.7,39.8 1137.1,49.4 1127.5,39.8" fill="rgb(20,24,36)" stroke="white" stroke-width="1.4"/>
+<text x="1180.3" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">predicted +1 … +5 s</text>
+<rect x="1545.9" y="26.6" width="26.4" height="26.4" fill="none" stroke="rgb(230,160,0)" stroke-width="4.8"/>
+<text x="1592.7" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">wait in the plan</text>
+</svg>
