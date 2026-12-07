@@ -1,0 +1,115 @@
+token: rl
+mode: sj054
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 17
+variant: rl_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.6
+  replans: 16
+  min_dist: 4.120681570257414
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.93
+      cpu_ms: 13.93
+      max_wall_ms: 10.3
+    decide:
+      calls: 76
+      wall_ms: 29.96
+      cpu_ms: 21.96
+      max_wall_ms: 1.98
+    replan:
+      calls: 15
+      wall_ms: 428.9
+      cpu_ms: 428.69
+      max_wall_ms: 118.14
+- robot: 1
+  outcome: goal
+  time: 19.1
+  replans: 11
+  min_dist: 3.3827137592172973
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.97
+      cpu_ms: 14.97
+      max_wall_ms: 10.95
+    decide:
+      calls: 104
+      wall_ms: 49.72
+      cpu_ms: 33.56
+      max_wall_ms: 12.98
+    replan:
+      calls: 10
+      wall_ms: 108.36
+      cpu_ms: 105.33
+      max_wall_ms: 13.37
+- robot: 2
+  outcome: goal
+  time: 20.8
+  replans: 11
+  min_dist: 3.739472535621613
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.03
+      cpu_ms: 15.03
+      max_wall_ms: 10.92
+    decide:
+      calls: 124
+      wall_ms: 54.89
+      cpu_ms: 37.93
+      max_wall_ms: 2.58
+    replan:
+      calls: 10
+      wall_ms: 285.57
+      cpu_ms: 285.56
+      max_wall_ms: 63.12
+- robot: 3
+  outcome: goal
+  time: 31.700000000000003
+  replans: 26
+  min_dist: 3.3921513086284207
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 21.17
+      cpu_ms: 15.17
+      max_wall_ms: 17.1
+    decide:
+      calls: 93
+      wall_ms: 52.42
+      cpu_ms: 25.33
+      max_wall_ms: 6.91
+    replan:
+      calls: 25
+      wall_ms: 584.59
+      cpu_ms: 584.55
+      max_wall_ms: 165.43
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 0
+- 0
+- 0
+- 0

@@ -1,0 +1,95 @@
+token: time
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 8
+variant: time_shared
+robots:
+- robot: 0
+  outcome: timeout
+  time: 50.1
+  replans: 51
+  min_dist: 10.16637527919665
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 184.13
+      cpu_ms: 183.95
+      max_wall_ms: 135.66
+    replan:
+      calls: 50
+      wall_ms: 784.09
+      cpu_ms: 784.03
+      max_wall_ms: 207.17
+- robot: 1
+  outcome: timeout
+  time: 50.1
+  replans: 51
+  min_dist: 8.984313250142401
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.85
+      cpu_ms: 14.85
+      max_wall_ms: 10.83
+    replan:
+      calls: 50
+      wall_ms: 766.98
+      cpu_ms: 763.95
+      max_wall_ms: 86.14
+- robot: 2
+  outcome: timeout
+  time: 50.1
+  replans: 51
+  min_dist: 4.887244152953285
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.86
+      cpu_ms: 14.86
+      max_wall_ms: 10.73
+    replan:
+      calls: 50
+      wall_ms: 578.38
+      cpu_ms: 578.34
+      max_wall_ms: 43.16
+- robot: 3
+  outcome: timeout
+  time: 50.1
+  replans: 51
+  min_dist: 4.887244152953285
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.89
+      cpu_ms: 14.89
+      max_wall_ms: 10.84
+    replan:
+      calls: 50
+      wall_ms: 509.87
+      cpu_ms: 509.85
+      max_wall_ms: 29.85
+collisions:
+- robot: 0
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+repairs:
+- 28
+- 40
+- 27
+- 27

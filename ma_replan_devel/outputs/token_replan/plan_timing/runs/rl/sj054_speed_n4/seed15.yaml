@@ -1,0 +1,115 @@
+token: rl
+mode: sj054
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 15
+variant: rl_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.6
+  replans: 16
+  min_dist: 4.120681570257414
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.12
+      cpu_ms: 14.13
+      max_wall_ms: 10.45
+    decide:
+      calls: 76
+      wall_ms: 35.99
+      cpu_ms: 22.69
+      max_wall_ms: 3.47
+    replan:
+      calls: 15
+      wall_ms: 322.19
+      cpu_ms: 321.07
+      max_wall_ms: 82.32
+- robot: 1
+  outcome: goal
+  time: 19.1
+  replans: 11
+  min_dist: 3.3827137592172973
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.94
+      cpu_ms: 14.9
+      max_wall_ms: 10.9
+    decide:
+      calls: 104
+      wall_ms: 52.59
+      cpu_ms: 31.32
+      max_wall_ms: 10.16
+    replan:
+      calls: 10
+      wall_ms: 213.1
+      cpu_ms: 213.06
+      max_wall_ms: 117.24
+- robot: 2
+  outcome: goal
+  time: 20.8
+  replans: 11
+  min_dist: 3.739472535621613
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.11
+      cpu_ms: 15.11
+      max_wall_ms: 10.97
+    decide:
+      calls: 124
+      wall_ms: 50.62
+      cpu_ms: 37.05
+      max_wall_ms: 1.98
+    replan:
+      calls: 10
+      wall_ms: 285.39
+      cpu_ms: 285.38
+      max_wall_ms: 62.85
+- robot: 3
+  outcome: goal
+  time: 31.700000000000003
+  replans: 26
+  min_dist: 3.3921513086284207
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.9
+      cpu_ms: 14.9
+      max_wall_ms: 10.85
+    decide:
+      calls: 93
+      wall_ms: 35.81
+      cpu_ms: 26.21
+      max_wall_ms: 4.62
+    replan:
+      calls: 25
+      wall_ms: 551.0
+      cpu_ms: 550.96
+      max_wall_ms: 167.97
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 0
+- 0
+- 0
+- 0

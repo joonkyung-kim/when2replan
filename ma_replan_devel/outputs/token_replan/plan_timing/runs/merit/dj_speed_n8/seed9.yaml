@@ -1,0 +1,227 @@
+token: merit
+mode: dj
+option: speed
+num_robots: 8
+dwa_rules: all
+dijkstra: timed
+seed: 9
+variant: merit_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 49.400000000000006
+  replans: 4
+  min_dist: 2.442248363236045
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.01
+      cpu_ms: 14.01
+      max_wall_ms: 10.38
+    bid:
+      calls: 49
+      wall_ms: 4931.41
+      cpu_ms: 4866.23
+      max_wall_ms: 1044.35
+    replan:
+      calls: 3
+      wall_ms: 191.39
+      cpu_ms: 191.37
+      max_wall_ms: 106.61
+- robot: 1
+  outcome: goal
+  time: 45.0
+  replans: 2
+  min_dist: 1.8766811276777342
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.91
+      cpu_ms: 14.91
+      max_wall_ms: 10.88
+    bid:
+      calls: 44
+      wall_ms: 3501.59
+      cpu_ms: 3492.2
+      max_wall_ms: 1049.11
+    replan:
+      calls: 1
+      wall_ms: 59.24
+      cpu_ms: 59.24
+      max_wall_ms: 59.24
+- robot: 2
+  outcome: goal
+  time: 42.7
+  replans: 6
+  min_dist: 1.8766811276777342
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.02
+      cpu_ms: 15.02
+      max_wall_ms: 10.9
+    bid:
+      calls: 42
+      wall_ms: 2462.11
+      cpu_ms: 2461.93
+      max_wall_ms: 367.96
+    replan:
+      calls: 5
+      wall_ms: 73.49
+      cpu_ms: 73.48
+      max_wall_ms: 44.1
+- robot: 3
+  outcome: timeout
+  time: 50.0
+  replans: 10
+  min_dist: 2.0429660713107536
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.85
+      cpu_ms: 14.85
+      max_wall_ms: 10.82
+    bid:
+      calls: 49
+      wall_ms: 4509.9
+      cpu_ms: 4504.08
+      max_wall_ms: 669.68
+    replan:
+      calls: 9
+      wall_ms: 823.51
+      cpu_ms: 821.96
+      max_wall_ms: 153.4
+- robot: 4
+  outcome: timeout
+  time: 50.0
+  replans: 7
+  min_dist: 2.3346104127264313
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.71
+      cpu_ms: 13.71
+      max_wall_ms: 10.21
+    bid:
+      calls: 49
+      wall_ms: 3977.81
+      cpu_ms: 3977.31
+      max_wall_ms: 1005.84
+    replan:
+      calls: 6
+      wall_ms: 240.75
+      cpu_ms: 240.75
+      max_wall_ms: 110.59
+- robot: 5
+  outcome: timeout
+  time: 50.0
+  replans: 6
+  min_dist: 2.2648865668908744
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.83
+      cpu_ms: 13.83
+      max_wall_ms: 10.27
+    bid:
+      calls: 49
+      wall_ms: 3398.05
+      cpu_ms: 3394.62
+      max_wall_ms: 539.43
+    replan:
+      calls: 5
+      wall_ms: 160.85
+      cpu_ms: 160.84
+      max_wall_ms: 104.06
+- robot: 6
+  outcome: goal
+  time: 47.7
+  replans: 9
+  min_dist: 2.098952514896475
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.0
+      cpu_ms: 14.0
+      max_wall_ms: 10.35
+    bid:
+      calls: 47
+      wall_ms: 3107.38
+      cpu_ms: 3106.25
+      max_wall_ms: 566.52
+    replan:
+      calls: 8
+      wall_ms: 377.56
+      cpu_ms: 377.54
+      max_wall_ms: 110.16
+- robot: 7
+  outcome: goal
+  time: 35.9
+  replans: 5
+  min_dist: 2.0429660713107536
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.82
+      cpu_ms: 13.82
+      max_wall_ms: 10.27
+    bid:
+      calls: 35
+      wall_ms: 3381.2
+      cpu_ms: 3376.94
+      max_wall_ms: 918.57
+    replan:
+      calls: 4
+      wall_ms: 227.5
+      cpu_ms: 227.48
+      max_wall_ms: 110.7
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts:
+  - robot: 2
+    start: 20.1
+    end: 21.4
+    min_dist: 1.877
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts:
+  - robot: 1
+    start: 20.1
+    end: 21.4
+    min_dist: 1.877
+- robot: 3
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 6
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 7
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 235
+- 201
+- 175
+- 363
+- 199
+- 228
+- 205
+- 226

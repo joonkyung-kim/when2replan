@@ -1,0 +1,137 @@
+token: random
+mode: dj
+option: speed
+num_robots: 6
+dwa_rules: all
+dijkstra: timed
+seed: 11
+variant: random_shared
+robots:
+- robot: 0
+  outcome: timeout
+  time: 50.300000000000004
+  replans: 46
+  min_dist: 3.447926413894864
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.09
+      cpu_ms: 14.09
+      max_wall_ms: 10.46
+    replan:
+      calls: 45
+      wall_ms: 2567.45
+      cpu_ms: 2567.29
+      max_wall_ms: 333.1
+- robot: 1
+  outcome: timeout
+  time: 50.300000000000004
+  replans: 46
+  min_dist: 3.447926413894864
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 24.1
+      cpu_ms: 15.1
+      max_wall_ms: 16.99
+    replan:
+      calls: 45
+      wall_ms: 1604.63
+      cpu_ms: 1604.35
+      max_wall_ms: 155.33
+- robot: 2
+  outcome: timeout
+  time: 50.300000000000004
+  replans: 46
+  min_dist: 3.485298665527353
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.02
+      cpu_ms: 15.02
+      max_wall_ms: 10.91
+    replan:
+      calls: 45
+      wall_ms: 1692.78
+      cpu_ms: 1692.73
+      max_wall_ms: 124.98
+- robot: 3
+  outcome: timeout
+  time: 50.300000000000004
+  replans: 46
+  min_dist: 2.2441932427326248
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 20.88
+      cpu_ms: 14.88
+      max_wall_ms: 16.81
+    replan:
+      calls: 45
+      wall_ms: 2685.82
+      cpu_ms: 2685.68
+      max_wall_ms: 820.26
+- robot: 4
+  outcome: timeout
+  time: 50.300000000000004
+  replans: 46
+  min_dist: 3.601851048744092
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.79
+      cpu_ms: 13.79
+      max_wall_ms: 10.25
+    replan:
+      calls: 45
+      wall_ms: 2780.28
+      cpu_ms: 2776.28
+      max_wall_ms: 483.27
+- robot: 5
+  outcome: goal
+  time: 44.5
+  replans: 41
+  min_dist: 2.2441932427326248
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.59
+      cpu_ms: 14.59
+      max_wall_ms: 11.03
+    replan:
+      calls: 40
+      wall_ms: 1013.51
+      cpu_ms: 1013.46
+      max_wall_ms: 108.47
+collisions:
+- robot: 0
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: timeout
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 169
+- 79
+- 114
+- 128
+- 163
+- 60

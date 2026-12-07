@@ -1,0 +1,137 @@
+token: distance
+mode: dj
+option: speed
+num_robots: 6
+dwa_rules: all
+dijkstra: timed
+seed: 8
+variant: distance_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 30.900000000000002
+  replans: 25
+  min_dist: 3.8482242188820543
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.07
+      cpu_ms: 14.07
+      max_wall_ms: 10.45
+    replan:
+      calls: 24
+      wall_ms: 770.58
+      cpu_ms: 769.29
+      max_wall_ms: 205.95
+- robot: 1
+  outcome: goal
+  time: 25.200000000000003
+  replans: 22
+  min_dist: 2.097421467177457
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.9
+      cpu_ms: 14.9
+      max_wall_ms: 10.89
+    replan:
+      calls: 21
+      wall_ms: 1481.22
+      cpu_ms: 1445.32
+      max_wall_ms: 1042.38
+- robot: 2
+  outcome: goal
+  time: 35.6
+  replans: 34
+  min_dist: 3.4766256903067205
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.95
+      cpu_ms: 14.95
+      max_wall_ms: 10.85
+    replan:
+      calls: 33
+      wall_ms: 1094.56
+      cpu_ms: 1094.52
+      max_wall_ms: 119.07
+- robot: 3
+  outcome: goal
+  time: 31.1
+  replans: 23
+  min_dist: 2.343285554278528
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 17.87
+      cpu_ms: 14.87
+      max_wall_ms: 10.77
+    replan:
+      calls: 22
+      wall_ms: 635.41
+      cpu_ms: 605.59
+      max_wall_ms: 119.04
+- robot: 4
+  outcome: goal
+  time: 33.800000000000004
+  replans: 24
+  min_dist: 2.083771237236294
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.81
+      cpu_ms: 13.81
+      max_wall_ms: 10.29
+    replan:
+      calls: 23
+      wall_ms: 593.37
+      cpu_ms: 584.21
+      max_wall_ms: 116.23
+- robot: 5
+  outcome: goal
+  time: 12.4
+  replans: 13
+  min_dist: 4.268014828801548
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.18
+      cpu_ms: 14.02
+      max_wall_ms: 11.58
+    replan:
+      calls: 12
+      wall_ms: 134.93
+      cpu_ms: 134.92
+      max_wall_ms: 53.81
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 34
+- 31
+- 74
+- 40
+- 40
+- 3

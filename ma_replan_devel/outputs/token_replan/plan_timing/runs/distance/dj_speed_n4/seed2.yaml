@@ -1,0 +1,95 @@
+token: distance
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 2
+variant: distance_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 22.3
+  replans: 22
+  min_dist: 4.919300271267344
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.16
+      cpu_ms: 14.16
+      max_wall_ms: 10.53
+    replan:
+      calls: 21
+      wall_ms: 561.55
+      cpu_ms: 561.5
+      max_wall_ms: 324.38
+- robot: 1
+  outcome: goal
+  time: 24.900000000000002
+  replans: 23
+  min_dist: 2.9788405351423113
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.1
+      cpu_ms: 15.1
+      max_wall_ms: 11.08
+    replan:
+      calls: 22
+      wall_ms: 390.19
+      cpu_ms: 390.18
+      max_wall_ms: 182.89
+- robot: 2
+  outcome: goal
+  time: 20.5
+  replans: 20
+  min_dist: 2.5837538544319365
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.01
+      cpu_ms: 15.01
+      max_wall_ms: 10.92
+    replan:
+      calls: 19
+      wall_ms: 136.54
+      cpu_ms: 136.53
+      max_wall_ms: 16.24
+- robot: 3
+  outcome: goal
+  time: 19.5
+  replans: 20
+  min_dist: 3.869713435744226
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.16
+      cpu_ms: 15.14
+      max_wall_ms: 11.08
+    replan:
+      calls: 19
+      wall_ms: 138.39
+      cpu_ms: 138.38
+      max_wall_ms: 29.88
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 16
+- 12
+- 5
+- 5

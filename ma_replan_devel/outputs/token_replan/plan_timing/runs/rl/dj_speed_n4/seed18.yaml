@@ -1,0 +1,115 @@
+token: rl
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 18
+variant: rl_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.5
+  replans: 17
+  min_dist: 5.733381344245146
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.04
+      cpu_ms: 14.04
+      max_wall_ms: 10.35
+    decide:
+      calls: 60
+      wall_ms: 52.53
+      cpu_ms: 23.91
+      max_wall_ms: 14.19
+    replan:
+      calls: 16
+      wall_ms: 270.58
+      cpu_ms: 264.56
+      max_wall_ms: 55.88
+- robot: 1
+  outcome: goal
+  time: 23.8
+  replans: 20
+  min_dist: 5.205701377799711
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.86
+      cpu_ms: 15.86
+      max_wall_ms: 11.73
+    decide:
+      calls: 69
+      wall_ms: 45.3
+      cpu_ms: 23.27
+      max_wall_ms: 2.46
+    replan:
+      calls: 19
+      wall_ms: 520.87
+      cpu_ms: 520.84
+      max_wall_ms: 382.43
+- robot: 2
+  outcome: goal
+  time: 21.5
+  replans: 16
+  min_dist: 5.6499565219219345
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.22
+      cpu_ms: 15.22
+      max_wall_ms: 10.99
+    decide:
+      calls: 86
+      wall_ms: 47.16
+      cpu_ms: 27.93
+      max_wall_ms: 3.39
+    replan:
+      calls: 15
+      wall_ms: 140.33
+      cpu_ms: 140.32
+      max_wall_ms: 18.47
+- robot: 3
+  outcome: goal
+  time: 23.700000000000003
+  replans: 21
+  min_dist: 5.051678933952041
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.28
+      cpu_ms: 15.27
+      max_wall_ms: 11.15
+    decide:
+      calls: 56
+      wall_ms: 32.46
+      cpu_ms: 17.89
+      max_wall_ms: 3.33
+    replan:
+      calls: 20
+      wall_ms: 324.35
+      cpu_ms: 324.35
+      max_wall_ms: 154.46
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 16
+- 7
+- 6
+- 10

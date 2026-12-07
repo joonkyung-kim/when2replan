@@ -1,0 +1,115 @@
+token: rl
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 12
+variant: rl_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 21.3
+  replans: 18
+  min_dist: 3.587789333950283
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 21.76
+      cpu_ms: 14.35
+      max_wall_ms: 18.02
+    decide:
+      calls: 67
+      wall_ms: 43.24
+      cpu_ms: 20.63
+      max_wall_ms: 3.25
+    replan:
+      calls: 17
+      wall_ms: 430.85
+      cpu_ms: 430.71
+      max_wall_ms: 113.14
+- robot: 1
+  outcome: goal
+  time: 24.8
+  replans: 22
+  min_dist: 3.858817197515767
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.48
+      cpu_ms: 15.48
+      max_wall_ms: 11.33
+    decide:
+      calls: 60
+      wall_ms: 36.27
+      cpu_ms: 21.53
+      max_wall_ms: 3.11
+    replan:
+      calls: 21
+      wall_ms: 297.28
+      cpu_ms: 297.26
+      max_wall_ms: 104.84
+- robot: 2
+  outcome: goal
+  time: 34.2
+  replans: 30
+  min_dist: 5.41414251204251
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.63
+      cpu_ms: 15.63
+      max_wall_ms: 11.4
+    decide:
+      calls: 88
+      wall_ms: 63.52
+      cpu_ms: 33.03
+      max_wall_ms: 4.47
+    replan:
+      calls: 29
+      wall_ms: 539.88
+      cpu_ms: 538.37
+      max_wall_ms: 118.67
+- robot: 3
+  outcome: goal
+  time: 24.1
+  replans: 22
+  min_dist: 5.975226305082951
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.63
+      cpu_ms: 15.63
+      max_wall_ms: 11.43
+    decide:
+      calls: 51
+      wall_ms: 40.18
+      cpu_ms: 17.47
+      max_wall_ms: 3.9
+    replan:
+      calls: 21
+      wall_ms: 433.39
+      cpu_ms: 407.35
+      max_wall_ms: 114.0
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 30
+- 14
+- 23
+- 25
