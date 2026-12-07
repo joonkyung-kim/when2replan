@@ -10,6 +10,7 @@
     python3 -m experiments.explanation.make_st_astar_grid --words
     -> ../plots/st_astar/st_astar_grid.svg, .png: robot A / B as Ⓐ / Ⓑ
        ../plots/st_astar/st_astar_grid_words.svg, .png (--words): written "robot A" / "robot B"
+       and each also *_framed.svg, .png: a frame around every panel
 """
 
 from __future__ import annotations
@@ -31,6 +32,7 @@ from experiments.explanation.make_timed_dijkstra_svgs import (
 GAP, PAD, CAPTION, CAPTION_SIZE, LEGEND_SIZE, LEGEND_ROW, CROP_PAD = 80, 60, 150, 48, 46, 74, 14
 CAPTION_GAP = 10  # px between a caption's two lines; the first is bold
 LEGEND_PAD = 28  # px inside the legend's frame
+FRAME_PAD = 16  # px between a panel and its frame (framed version)
 NOTE = ("Time is split into 1-second bins",  # over the grid, one line each, centered
         "(e.g., bin 0 = 0–1 s, bin 1 = 1–2 s, bin 2 = 2–3 s, …)")
 NOTE_SIZE, NOTE_GAP = 48, 16  # px, the font and the space between the lines
@@ -163,13 +165,17 @@ def symbol_svg(doc: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--words", action="store_true", help='write "robot A" / "robot B" instead of Ⓐ / Ⓑ')
-    build(not parser.parse_args().words)
+    args = parser.parse_args()
+    for framed in (False, True):
+        build(not args.words, framed)
 
 
-def build(symbols: bool) -> None:
+def build(symbols: bool, framed: bool = False) -> None:
     """
-    symbols: robot A / B as Ⓐ / Ⓑ (-> st_astar_grid.*), else written out (-> st_astar_grid_words.*)
+    symbols: robot A / B as Ⓐ / Ⓑ (-> st_astar_grid.*), else written out (-> st_astar_grid_words.*);
+    framed: a frame around every panel (-> *_framed.*)
     """
+    fp = FRAME_PAD if framed else 0
     rd = st.space_time()[-1]
     label = symbol_label if symbols else (lambda x: x)
     items = []
@@ -182,19 +188,23 @@ def build(symbols: bool) -> None:
     body, y = [], PAD
     svg, h = note(width / 2, y)
     body.append(svg)
-    y += h + 50
+    y += h + 50 + fp
     for r in range(2):
         for c in range(2):
             caption, doc, (bx, by, bw, bh) = items[2 * r + c]
             x = PAD + c * (cell_w + GAP)
             px, py = x + (cell_w - bw) / 2, y + (row_h[r] - bh) / 2
+            if framed:  # the same frame for every panel: the cell, FRAME_PAD around it
+                body.append(f'<rect x="{x - fp:.1f}" y="{y - fp:.1f}" width="{cell_w + 2 * fp:.1f}" '
+                            f'height="{row_h[r] + 2 * fp:.1f}" rx="16" fill="white" stroke="{rgb(INK, 0.45)}" '
+                            f'stroke-width="2.5"/>')
             inner = re.sub(r'^<svg [^>]*>', f'<svg x="{px:.1f}" y="{py:.1f}" width="{bw}" height="{bh}" '
                                             f'viewBox="{bx} {by} {bw} {bh}">', doc.strip())
             body.append(inner)
             for k, line in enumerate(caption):
-                base = y + row_h[r] + 20 + CAPTION_SIZE * 0.9 + k * (CAPTION_SIZE + CAPTION_GAP)
+                base = y + row_h[r] + fp + 20 + CAPTION_SIZE * 0.9 + k * (CAPTION_SIZE + CAPTION_GAP)
                 body.append(text(x + cell_w / 2, base, line, CAPTION_SIZE, "middle", "bold" if k == 0 else "normal"))
-        y += row_h[r] + CAPTION + (GAP if r == 0 else 30)
+        y += row_h[r] + fp + CAPTION + (GAP + fp if r == 0 else 30)
     # shared legend, each row centered, in a rounded frame as wide as the longest row
     rows = []
     for row in LEGEND:
@@ -219,7 +229,7 @@ def build(symbols: bool) -> None:
     if symbols:  # every Ⓐ / Ⓑ in its robot's color
         for ch, color in (("Ⓐ", GREEN), ("Ⓑ", PURPLE)):  # bold: regular text would fall back to a light face
             doc = doc.replace(ch, f'<tspan fill="{rgb(color)}" font-weight="bold">{ch}</tspan>')
-    out = OUT + ("" if symbols else "_words")
+    out = OUT + ("" if symbols else "_words") + ("_framed" if framed else "")
     with open(out + ".svg", "w") as f:
         f.write(doc)
     Image.fromarray(raster(doc, (width, height))).save(out + ".png")
