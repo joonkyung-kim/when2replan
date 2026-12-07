@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2513" height="80" viewBox="0 0 2513 80">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="2" y="2" width="2508.7" height="75.6" rx="8" fill="white" stroke="rgb(150,155,170)" stroke-width="2"/>
+<circle cx="38.0" cy="39.8" r="16.8" fill="none" stroke="rgb(20,24,36)" stroke-width="6.6"/>
+<text x="71.6" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">robot</text>
+<circle cx="208.3" cy="39.8" r="15.6" fill="none" stroke="rgb(20,24,36)" stroke-width="3.6"/>
+<text x="241.9" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">goal</text>
+<circle cx="349.5" cy="39.8" r="4.1" fill="rgb(44,150,44)"/>
+<circle cx="354.3" cy="39.8" r="4.1" fill="rgb(44,150,44)"/>
+<circle cx="359.1" cy="39.8" r="4.1" fill="rgb(44,150,44)"/>
+<circle cx="363.9" cy="39.8" r="4.1" fill="rgb(44,150,44)"/>
+<circle cx="368.7" cy="39.8" r="4.1" fill="rgb(44,150,44)"/>
+<circle cx="373.5" cy="39.8" r="4.1" fill="rgb(44,150,44)"/>
+<circle cx="378.3" cy="39.8" r="4.1" fill="rgb(44,150,44)"/>
+<circle cx="383.1" cy="39.8" r="4.1" fill="rgb(44,150,44)"/>
+<text x="398.7" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">ego trajectory</text>
+<line x1="653.0" y1="39.8" x2="693.8" y2="39.8" stroke="rgba(20,24,36,0.85)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="10.8 7.2"/>
+<text x="705.8" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">others' shared plan</text>
+<polygon points="1079.7,30.2 1089.3,39.8 1079.7,49.4 1070.1,39.8" fill="rgba(20,24,36,0.40)" stroke="white" stroke-width="1.4"/>
+<polygon points="1067.7,30.2 1077.3,39.8 1067.7,49.4 1058.1,39.8" fill="rgba(20,24,36,0.70)" stroke="white" stroke-width="1.4"/>
+<polygon points="1055.7,30.2 1065.3,39.8 1055.7,49.4 1046.1,39.8" fill="rgb(20,24,36)" stroke="white" stroke-width="1.4"/>
+<text x="1098.9" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">others +1 … +5 s</text>
+<line x1="1410.7" y1="39.8" x2="1451.5" y2="39.8" stroke="rgba(150,150,160,0.90)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="4.8 7.2"/>
+<text x="1463.5" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">ego path before</text>
+<line x1="1750.0" y1="39.8" x2="1790.8" y2="39.8" stroke="rgba(44,150,44,0.90)" stroke-width="6.0" stroke-linecap="round"/>
+<text x="1802.8" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">ego new plan</text>
+<polygon points="2086.2,29.6 2096.4,39.8 2086.2,50.0 2076.0,39.8" fill="rgba(44,150,44,0.40)" stroke="rgb(20,24,36)" stroke-width="2.4"/>
+<polygon points="2074.2,29.6 2084.4,39.8 2074.2,50.0 2064.0,39.8" fill="rgba(44,150,44,0.70)" stroke="rgb(20,24,36)" stroke-width="2.4"/>
+<polygon points="2062.2,29.6 2072.4,39.8 2062.2,50.0 2052.0,39.8" fill="rgb(44,150,44)" stroke="rgb(20,24,36)" stroke-width="2.4"/>
+<text x="2105.4" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">ego +1 … +5 s</text>
+<rect x="2383.6" y="26.6" width="26.4" height="26.4" fill="none" stroke="rgb(230,160,0)" stroke-width="4.8"/>
+<text x="2430.4" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">wait</text>
+</svg>

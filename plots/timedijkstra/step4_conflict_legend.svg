@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2213" height="80" viewBox="0 0 2213 80">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="2" y="2" width="2208.9" height="75.6" rx="8" fill="white" stroke="rgb(150,155,170)" stroke-width="2"/>
+<circle cx="38.0" cy="39.8" r="16.8" fill="none" stroke="rgb(44,150,44)" stroke-width="6.6"/>
+<text x="71.6" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="rgb(31,42,68)">robot A</text>
+<circle cx="242.3" cy="39.8" r="16.8" fill="none" stroke="rgb(148,103,189)" stroke-width="6.6"/>
+<text x="275.9" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="rgb(31,42,68)">robot B</text>
+<circle cx="446.7" cy="39.8" r="14.4" fill="none" stroke="rgb(31,42,68)" stroke-width="3.0"/>
+<text x="480.3" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="rgb(31,42,68)">goal</text>
+<circle cx="589.1" cy="39.8" r="3.6" fill="rgb(44,150,44)" stroke="none" stroke-width="0.0"/>
+<circle cx="596.9" cy="39.8" r="3.6" fill="rgb(44,150,44)" stroke="none" stroke-width="0.0"/>
+<circle cx="604.7" cy="39.8" r="3.6" fill="rgb(44,150,44)" stroke="none" stroke-width="0.0"/>
+<circle cx="612.5" cy="39.8" r="3.6" fill="rgb(44,150,44)" stroke="none" stroke-width="0.0"/>
+<circle cx="620.3" cy="39.8" r="3.6" fill="rgb(44,150,44)" stroke="none" stroke-width="0.0"/>
+<text x="637.1" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="rgb(31,42,68)">path of A</text>
+<circle cx="821.4" cy="39.8" r="3.6" fill="rgb(148,103,189)" stroke="none" stroke-width="0.0"/>
+<circle cx="829.2" cy="39.8" r="3.6" fill="rgb(148,103,189)" stroke="none" stroke-width="0.0"/>
+<circle cx="837.0" cy="39.8" r="3.6" fill="rgb(148,103,189)" stroke="none" stroke-width="0.0"/>
+<circle cx="844.8" cy="39.8" r="3.6" fill="rgb(148,103,189)" stroke="none" stroke-width="0.0"/>
+<circle cx="852.6" cy="39.8" r="3.6" fill="rgb(148,103,189)" stroke="none" stroke-width="0.0"/>
+<text x="869.4" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="rgb(31,42,68)">shared path of B</text>
+<circle cx="1187.8" cy="39.8" r="8.4" fill="white" stroke="rgb(44,150,44)" stroke-width="3.6"/>
+<text x="1221.4" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="rgb(31,42,68)">A every 1 s</text>
+<circle cx="1456.3" cy="39.8" r="16.8" fill="rgba(31,42,68,0.10)" stroke="rgb(31,42,68)" stroke-width="3.6" stroke-dasharray="6.0 4.2"/>
+<text x="1489.9" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="rgb(31,42,68)">A and B at the conflict</text>
+<line x1="1876.1" y1="39.8" x2="1914.5" y2="39.8" stroke="rgb(214,39,40)" stroke-width="4.8"/>
+<circle cx="1876.1" cy="39.8" r="4.8" fill="rgb(214,39,40)" stroke="none" stroke-width="0.0"/>
+<circle cx="1914.5" cy="39.8" r="4.8" fill="rgb(214,39,40)" stroke="none" stroke-width="0.0"/>
+<text x="1928.9" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" fill="rgb(31,42,68)">distance &lt; 2.3 m</text>
+</svg>

@@ -11,8 +11,13 @@
       2.5 m of A's start or goal, and plan again (at most 8 repairs).
     The y axis points up, as in the artifact (the videos draw y down).
 
-    python3 -m experiments.explanation.make_timed_dijkstra_svgs
-    -> ../plots/timedijkstra/step{3,4,5,6}_*.svg
+    By default the figures have no text (only the robot letters A, B inside the robots) and are cropped to the map;
+    the legend of each is a file of its own, one row (as plot_mutual_wait.py). --annotated: the old figures with the
+    step title, the formulas, the labels and the legend under the map (as the explainer video draws them).
+
+    python3 -m experiments.explanation.make_timed_dijkstra_svgs [--annotated]
+    -> ../plots/timedijkstra/step{3,4,5,6}_*.svg (and .png), step{3,4,5,6}_*_legend.svg (and .png),
+       steps3to6_grid.svg (and .png): the four in 2x2, (a)-(d) under them, one legend over them
 """
 
 from __future__ import annotations
@@ -45,6 +50,8 @@ AMBER = (255, 190, 0)
 DISC_RED = (214, 39, 40)  # experiments/explanation/make_repair_replay.py
 INK, MUTED = (31, 42, 68), (110, 118, 135)
 FONT = "Helvetica, Arial, sans-serif"
+
+TEXT = True  # False: Svg.text draws nothing (the text-free figures of main); the other scripts keep the text
 
 # canvas: header, map, footer
 MARGIN, HEADER, FOOTER = 30, 142, 92
@@ -205,7 +212,10 @@ class Svg:
     def add(self, s: str) -> None:
         self.parts.append(s)
 
-    def text(self, x, y, s, size=22, color=INK, anchor="start", weight="normal", halo=True, italic=False) -> None:
+    def text(self, x, y, s, size=22, color=INK, anchor="start", weight="normal", halo=True, italic=False,
+             always: bool = False) -> None:
+        if not (TEXT or always):
+            return
         style = f'font-family="{FONT}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}"'
         style += ' font-style="italic"' if italic else ""
         s = html.escape(s, quote=False)
@@ -389,12 +399,196 @@ def scene(s: Svg, goal_a: str = "goal A") -> None:
 def robots(s: Svg) -> None:
     draw_robot(s, A_START_C, 0.0, GREEN)
     draw_robot(s, B_START_C, -math.pi / 2, PURPLE)
+    if not TEXT:  # the letters inside the robots (on white, as the robot numbers of the other figures)
+        for p in (A_START_C, B_START_C):
+            s.circle(p, m(ROBOT_RADIUS) - LINE_WIDTH, fill=rgb(WHITE, 0.85))
+        s.text(X(A_START_C[0]), Y(A_START_C[1]) + 9, "A", size=26, color=DARKGREEN, anchor="middle", weight="bold",
+               halo=False, always=True)
+        s.text(X(B_START_C[0]), Y(B_START_C[1]) + 9, "B", size=26, color=DARKPURPLE, anchor="middle", weight="bold",
+               halo=False, always=True)
+        return
     s.text(X(A_START_C[0]), Y(A_START_C[1]) + m(1.0) + 30, "A", size=24, color=DARKGREEN, anchor="middle", weight="bold")
     s.text(X(B_START_C[0]) - m(1.0) - 10, Y(B_START_C[1]) + 8, "B", size=24, color=DARKPURPLE, anchor="end",
            weight="bold")
 
 
+CROP_PAD = 6  # px around the map in the text-free figures
+
+
+def png(svg: str, w: int, h: int, path: str) -> None:
+    from PIL import Image
+    from experiments.explanation import make_planner_videos as mv
+    mv.W, mv.H = w, h
+    Image.fromarray(mv.Raster()(svg)).save(path)
+
+
+def save_clean(s: Svg, name: str) -> str:
+    """
+    the figure cropped to the map (with CROP_PAD), SVG and PNG
+    """
+    x0, y0 = X(0) - CROP_PAD, Y(H_MAP) - CROP_PAD
+    w, h = int(round(m(W_MAP) + 2 * CROP_PAD)), int(round(m(H_MAP) + 2 * CROP_PAD))
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{x0:.1f} {y0:.1f} {w} {h}">\n'
+           f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{w}" height="{h}" fill="white"/>\n' + "\n".join(s.parts) +
+           "\n</svg>\n")
+    path = os.path.join(OUT_DIR, name)
+    with open(path, "w") as f:
+        f.write(svg)
+    png(svg, w, h, path[:-4] + ".png")
+    return path
+
+
+def legend_icon(out: List[str], kind: str, color, x: float, cy: float, K: Optional[float] = None) -> None:
+    """
+    the icon of a legend item (kind as legend()) from x, centered on cy, scaled by K (plot_mutual_wait's legends: K)
+    """
+    if K is None:
+        from experiments.explanation.plot_mutual_wait import K
+    mx = x + 16 * K
+
+    def circle(cx_, r, fill="none", stroke="none", width=0.0, dash=""):
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        out.append(f'<circle cx="{cx_:.1f}" cy="{cy:.1f}" r="{r * K:.1f}" fill="{fill}" stroke="{stroke}" '
+                   f'stroke-width="{width * K:.1f}"{d}/>')
+
+    if kind == "robot":
+        circle(mx, 14, stroke=rgb(color), width=5.5)
+    elif kind == "ghost":
+        circle(mx, 14, fill=rgb(color, 0.1), stroke=rgb(color), width=3, dash=f"{5 * K:.1f} {3.5 * K:.1f}")
+    elif kind in ("dots", "faded"):
+        for k in range(5):
+            circle(x + (4 + 6.5 * k) * K, 3.0, fill=rgb(color, 1.0 if kind == "dots" else 0.35))
+    elif kind == "tick":
+        circle(mx, 7, fill="white", stroke=rgb(color), width=3)
+    elif kind == "disc":
+        circle(mx, 13, fill=rgb(color, 0.3))
+        circle(mx, 2.5, fill=rgb(color))
+    elif kind == "ring":
+        circle(mx, 14, stroke=rgb(color, 0.65), width=2, dash=f"{4 * K:.1f} {3 * K:.1f}")
+    elif kind == "line":
+        out.append(f'<line x1="{x:.1f}" y1="{cy:.1f}" x2="{x + 32 * K:.1f}" y2="{cy:.1f}" stroke="{rgb(color)}" '
+                   f'stroke-width="{4 * K:.1f}"/>')
+        for xx in (x, x + 32 * K):
+            circle(xx, 4, fill=rgb(color))
+    elif kind == "goal":
+        circle(mx, 12, stroke=rgb(color), width=2.5)
+    else:
+        raise ValueError(kind)
+
+
+def legend_file(items, name: str) -> str:
+    """
+    the legend of a figure as a file of its own: one row in a box, as plot_mutual_wait.legend_figure
+    items: (kind, color, label) as legend()
+    """
+    from experiments.explanation.plot_mutual_wait import BOX_PAD, ICON, ITEM_GAP, K, LEGEND_MARGIN, LEGEND_SIZE, text_width
+    widths = [ICON + text_width(lab, LEGEND_SIZE) for _, _, lab in items]
+    inner = sum(widths) + ITEM_GAP * (len(items) - 1)
+    box_h = LEGEND_SIZE + 2 * BOX_PAD + 6
+    w, h = int(round(inner + 2 * BOX_PAD + 2 * LEGEND_MARGIN)), int(round(box_h + 2 * LEGEND_MARGIN))
+    y0 = LEGEND_MARGIN + box_h / 2 + 0.36 * LEGEND_SIZE
+    cy = y0 - 0.36 * LEGEND_SIZE
+    out = [f'<rect x="{LEGEND_MARGIN}" y="{LEGEND_MARGIN}" width="{inner + 2 * BOX_PAD:.1f}" height="{box_h}" rx="8" '
+           f'fill="white" stroke="{rgb((150, 155, 170))}" stroke-width="2"/>']
+    x = LEGEND_MARGIN + BOX_PAD
+    for (kind, color, lab), wd in zip(items, widths):
+        legend_icon(out, kind, color, x, cy)
+        out.append(f'<text x="{x + ICON:.1f}" y="{y0:.1f}" font-family="{FONT}" font-size="{LEGEND_SIZE}" '
+                   f'fill="{rgb(INK)}">{html.escape(lab, quote=False)}</text>')
+        x += wd + ITEM_GAP
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
+           f'<rect width="100%" height="100%" fill="white"/>\n' + "\n".join(out) + "\n</svg>\n")
+    path = os.path.join(OUT_DIR, name)
+    with open(path, "w") as f:
+        f.write(svg)
+    png(svg, w, h, path[:-4] + ".png")
+    return path
+
+
+def finish(s: Svg, name: str, items, files: List[str]) -> None:
+    """
+    TEXT: the legend under the map, the whole canvas; else the map only and the legend as <name>_legend
+    """
+    if TEXT:
+        legend(s, items)
+        files.append(s.save(name))
+        return
+    files.append(save_clean(s, name))
+    files.append(legend_file(items, name[:-4] + "_legend.svg"))
+    PANELS[name] = list(s.parts)
+
+
+PANELS = {}  # the text-free figures of main, for the 2x2 figure
+GRID_LEGEND = [  # rows of the 2x2 figure's legend, the columns aligned
+    [("robot", GREEN, "robot A"), ("robot", PURPLE, "robot B"), ("goal", INK, "goal"), ("tick", INK, "every 1 s")],
+    [("dots", GREEN, "path of A"), ("faded", GREEN, "old path of A"), ("dots", PURPLE, "shared path of B")],
+    [("ghost", INK, "A and B at the conflict"), ("line", DISC_RED, "distance < 2.3 m"),
+     ("disc", DISC_RED, "B's predicted position"), ("ring", DISC_RED, "safety buffer")],
+]
+GRID_LEGEND_SIZE = 46  # px, the largest font of the 2x2 figure's legend (smaller if the columns do not fit)
+GRID_GAP, GRID_PAD, CAPTION_H, CAPTION_SIZE = 30, 10, 84, 56  # px
+
+
+def grid_figure(names: Sequence[str], out_name: str) -> str:
+    """
+    the four text-free figures in 2x2 with (a)-(d) under each, and one legend over them (rows of GRID_LEGEND, as
+    wide as the grid)
+    """
+    from experiments.explanation.plot_mutual_wait import text_width
+    pw, ph = int(round(m(W_MAP) + 2 * CROP_PAD)), int(round(m(H_MAP) + 2 * CROP_PAD))
+    gw = 2 * pw + GRID_GAP
+    out: List[str] = []
+    # the legend: the largest font up to GRID_LEGEND_SIZE with which the aligned columns fit the grid's width; the
+    # icons, gaps and padding scale with it (as plot_mutual_wait's legends: 44, 30, 14 px at 30 px)
+    ncol = max(len(r) for r in GRID_LEGEND)
+    for LEGEND_SIZE in range(GRID_LEGEND_SIZE, 19, -1):
+        K = LEGEND_SIZE / 30
+        ICON, ITEM_GAP, BOX_PAD = 44 * K, 30 * K, 14 * K
+        widths = [[ICON + text_width(lab, LEGEND_SIZE) for _, _, lab in row] for row in GRID_LEGEND]
+        cols = [max(w[c] for w in widths if c < len(w)) for c in range(ncol)]
+        gap = (gw - 2 * BOX_PAD - sum(cols)) / (ncol - 1)
+        if gap >= ITEM_GAP:
+            break
+    print(f"  grid legend: {LEGEND_SIZE} px font, {gap:.0f} px between the columns")
+    row_h = LEGEND_SIZE * 1.45
+    box_h = len(GRID_LEGEND) * row_h + 2 * BOX_PAD - (row_h - LEGEND_SIZE) + 6
+    out.append(f'<rect x="{GRID_PAD}" y="{GRID_PAD}" width="{gw}" height="{box_h:.1f}" rx="8" fill="white" '
+               f'stroke="{rgb((150, 155, 170))}" stroke-width="2"/>')
+    for i, row in enumerate(GRID_LEGEND):
+        y0 = GRID_PAD + BOX_PAD + 3 + i * row_h + 0.86 * LEGEND_SIZE
+        x = GRID_PAD + BOX_PAD
+        for c, (kind, color, lab) in enumerate(row):
+            legend_icon(out, kind, color, x, y0 - 0.36 * LEGEND_SIZE, K)
+            out.append(f'<text x="{x + ICON:.1f}" y="{y0:.1f}" font-family="{FONT}" font-size="{LEGEND_SIZE}" '
+                       f'fill="{rgb(INK)}">{html.escape(lab, quote=False)}</text>')
+            x += cols[c] + gap
+    # the panels
+    top = GRID_PAD + box_h + GRID_GAP
+    x0, y0 = X(0) - CROP_PAD, Y(H_MAP) - CROP_PAD
+    for k, name in enumerate(names):
+        px, py = GRID_PAD + (k % 2) * (pw + GRID_GAP), top + (k // 2) * (ph + CAPTION_H)
+        body = "\n".join(PANELS[name]).replace('id="map"', f'id="map{k}"').replace("url(#map)", f"url(#map{k})")
+        out.append(f'<svg x="{px:.1f}" y="{py:.1f}" width="{pw}" height="{ph}" viewBox="{x0:.1f} {y0:.1f} {pw} {ph}">'
+                   f'\n{body}\n</svg>')
+        out.append(f'<text x="{px + pw / 2:.1f}" y="{py + ph + CAPTION_H * 0.72:.1f}" font-family="{FONT}" '
+                   f'font-size="{CAPTION_SIZE}" text-anchor="middle" fill="{rgb(INK)}">({"abcd"[k]})</text>')
+    w = int(round(gw + 2 * GRID_PAD))
+    h = int(round(top + 2 * (ph + CAPTION_H) + GRID_PAD - 10))
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
+           f'<rect width="100%" height="100%" fill="white"/>\n' + "\n".join(out) + "\n</svg>\n")
+    path = os.path.join(OUT_DIR, out_name)
+    with open(path, "w") as f:
+        f.write(svg)
+    png(svg, w, h, path[:-4] + ".png")
+    return path
+
+
 def main() -> None:
+    global TEXT
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--annotated", action="store_true", help="the old figures, with the text and the legend")
+    TEXT = parser.parse_args().annotated
     os.makedirs(OUT_DIR, exist_ok=True)
     steps = timed_dijkstra()
     first, last = steps[0], steps[-1]
@@ -420,13 +614,14 @@ def main() -> None:
     k = next(k for k, p in enumerate(B_PATH) if p[1] <= 6.0)
     t_cross = B_TIMES[k - 1] + (B_PATH[k - 1][1] - 6.0) / (B_PATH[k - 1][1] - B_PATH[k][1]) * (B_TIMES[k] - B_TIMES[k - 1])
     draw_time(s, "Time: 0.0 s")
-    legend(s, [("robot", GREEN, "robot A (planning)"), ("dots", GREEN, "path of A"),
-               ("robot", PURPLE, "robot B"), ("dots", PURPLE, "shared path of B"),
-               ("tick", INK, "position every 1 s")])
     s.text(MARGIN + 4, HEADER + m(H_MAP) + 74, f"Example: after 3 s, B is 1.6 × 3 = 4.8 m down its path, at "
            f"({b3[0]:.2f}, {b3[1]:.2f}); it reaches the crossing (y = 6 m) at {t_cross:.2f} s.", size=17,
            color=MUTED, halo=False)
-    files.append(s.save("step3_predict_B.svg"))
+    finish(s, "step3_predict_B.svg", [("robot", GREEN, "robot A (planning)"), ("dots", GREEN, "path of A"),
+                 ("robot", PURPLE, "robot B"), ("dots", PURPLE, "shared path of B"),
+                 ("tick", INK, "position every 1 s")] if TEXT else
+           [("robot", GREEN, "robot A (planning)"), ("robot", PURPLE, "robot B"), ("goal", INK, "goal"),
+                 ("dots", GREEN, "path of A"), ("dots", PURPLE, "shared path of B"), ("tick", INK, "every 1 s")], files)
 
     # step 4: the earliest conflict
     s = Svg()
@@ -452,9 +647,11 @@ def main() -> None:
     s.text(X(c["q"][0]) + m(1.0) + 10, Y(c["q"][1]) - 16, f"B predicted at {c['t']:.2f} s", size=18,
            color=DARKPURPLE)
     draw_time(s, f"Time: {c['t']:.2f} s")
-    legend(s, [("ghost", GREEN, "predicted collision (A)"), ("ghost", PURPLE, "predicted collision (B)"),
-               ("line", DISC_RED, "d < 2r")])
-    files.append(s.save("step4_conflict.svg"))
+    finish(s, "step4_conflict.svg", [("ghost", GREEN, "predicted collision (A)"), ("ghost", PURPLE, "predicted collision (B)"),
+                 ("line", DISC_RED, "d < 2r")] if TEXT else
+           [("robot", GREEN, "robot A"), ("robot", PURPLE, "robot B"), ("goal", INK, "goal"),
+                 ("dots", GREEN, "path of A"), ("dots", PURPLE, "shared path of B"), ("tick", GREEN, "A every 1 s"),
+                 ("ghost", INK, "A and B at the conflict"), ("line", DISC_RED, "distance < 2.3 m")], files)
 
     # step 5: 9 discs where B will be
     s = Svg()
@@ -475,11 +672,13 @@ def main() -> None:
     s.text(X(10) + m(DISC_RADIUS + INFL) + 12, Y(6.0) + 6, f"{len(add)} discs, 0.25 s apart", size=20,
            color=DISC_RED, weight="bold")
     draw_time(s, f"Time: {add[0]['t']:.2f}–{add[-1]['t']:.2f} s")
-    legend(s, [("disc", DISC_RED, "B's predicted position"),
-               ("ring", DISC_RED, "inflated boundary"), ("dots", GREEN, "old path of A")])
     s.text(MARGIN + 4, HEADER + m(H_MAP) + 74, "Discs within 2.5 m of A's start or goal are left out "
            "(they would close the start or goal).", size=17, color=MUTED, halo=False)
-    files.append(s.save("step5_discs.svg"))
+    finish(s, "step5_discs.svg", [("disc", DISC_RED, "B's predicted position"),
+                 ("ring", DISC_RED, "inflated boundary"), ("dots", GREEN, "old path of A")] if TEXT else
+           [("robot", GREEN, "robot A"), ("robot", PURPLE, "robot B"), ("goal", INK, "goal"),
+                 ("dots", GREEN, "path of A"), ("faded", PURPLE, "shared path of B"),
+                 ("disc", DISC_RED, "B's predicted position (1.3 m)"), ("ring", DISC_RED, "safety buffer")], files)
 
     # step 6: plan again and check again
     s = Svg()
@@ -495,13 +694,19 @@ def main() -> None:
     robots(s)
     draw_ticks(s, last["path"], last["times"], GREEN, 5, -14, 7, anchor="end")
     draw_time(s, "Time: 0.0 s")
-    legend(s, [("dots", GREEN, "new path of A"),
-               ("faded", GREEN, "old path"), ("disc", DISC_RED, "B's predicted position"),
-               ("tick", GREEN, "A every 1 s")])
     s.text(MARGIN + 4, HEADER + m(H_MAP) + 74, "TimedDijkstra only changes the shape of the path; it cannot plan "
            "to stop and wait.", size=17, color=MUTED, halo=False)
-    files.append(s.save("step6_replan.svg"))
+    finish(s, "step6_replan.svg", [("dots", GREEN, "new path of A"),
+                 ("faded", GREEN, "old path"), ("disc", DISC_RED, "B's predicted position"),
+                 ("tick", GREEN, "A every 1 s")] if TEXT else
+           [("robot", GREEN, "robot A"), ("robot", PURPLE, "robot B"), ("goal", INK, "goal"),
+                 ("dots", GREEN, "new path of A"), ("faded", GREEN, "old path of A"), ("tick", GREEN, "A every 1 s"),
+                 ("faded", PURPLE, "shared path of B"), ("disc", DISC_RED, "B's predicted position"),
+                 ("ring", DISC_RED, "safety buffer")], files)
 
+    if not TEXT:
+        files.append(grid_figure(["step3_predict_B.svg", "step4_conflict.svg", "step5_discs.svg", "step6_replan.svg"],
+                                 "steps3to6_grid.svg"))
     for f in files:
         print(os.path.normpath(f))
 
