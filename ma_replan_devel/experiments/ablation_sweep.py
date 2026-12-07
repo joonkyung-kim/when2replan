@@ -25,6 +25,8 @@
       timed_dijkstra_ablation  8 robots, merit, 1.6 m/s, dj: dijkstra plain/timed x dwa_rules none/all
       replan_rules             the token replaced by when2replan's methods (RULES), 4/6/8 robots, 1.6 m/s, sj054 and dj,
                                seeds 0-19, against merit and rr of planner_compare
+      plan_timing              merit and RULES as replan_rules, run again with the time of the global planning per
+                               robot (plan_timing in the runs: replan / bid / reset plans, rl's decisions)
     A configuration that another study already has (SAME_AS) is not run again, the summary reads it from there.
 
     Outputs of a study:
@@ -97,6 +99,14 @@ STUDIES = {
         seeds=list(range(20)),
         pairs=[(f"{t}/{m}_speed_n{n}", f"merit/{m}_speed_n{n}") for m in ("sj054", "dj") for n in (4, 6, 8)
                for t in RULES + ["rr"]]),
+    # the replan_rules runs again, merit first, with the time of the global planning (token_replan.PlanTimer) in the
+    # runs; run on the P-cores alone (taskset -c 0-7 --workers 8): the E-cores are slower and would mix in
+    "plan_timing": dict(
+        configs={f"{t}/{m}_speed_n{n}": config(t, m, "speed", n) for t in ["merit"] + RULES for m in ("sj054", "dj")
+                 for n in (4, 6, 8)},
+        seeds=list(range(20)),
+        pairs=[(f"{t}/{m}_speed_n{n}", f"merit/{m}_speed_n{n}") for m in ("sj054", "dj") for n in (4, 6, 8)
+               for t in RULES]),
 }
 # configurations run once, read by the other studies
 SAME_AS = {
@@ -186,7 +196,8 @@ def run_one(study: str, name: str, seed: int, video: bool = False) -> str:
     m = re.search(r"Dijkstra repairs around shared plans per robot: \[([^\]]*)\]", text)
     out = dict(**c, seed=seed, variant=variant,
                robots=[dict(robot=int(r["robot"]), outcome=r["outcome"], time=float(r["time"]),
-                            replans=int(r["replans"]), min_dist=float(r["min_dist"])) for r in res],
+                            replans=int(r["replans"]), min_dist=float(r["min_dist"]),
+                            **({"plan_timing": r["plan_timing"]} if study == "plan_timing" else {})) for r in res],
                collisions=col, repairs=[int(x) for x in m.group(1).split(",")] if m else None)
     target = compact if not video else os.path.join(raw, "summary.yaml")
     os.makedirs(os.path.dirname(target), exist_ok=True)

@@ -95,6 +95,7 @@ import multiprocessing
 import os
 import pickle
 import threading
+import time
 from typing import Optional
 
 import numpy as np
@@ -118,6 +119,66 @@ VARIANTS = ["time_current", "time_committed", "merit_current", "merit_committed"
             "rr_shared", "merit_measured", "rr_measured"]
 VARIANTS += [f"{m}_{s}" for m in REPLAN_METHODS for s in ("current", "committed", "shared", "measured")
              if f"{m}_{s}" not in VARIANTS]
+
+
+class PlanTimer:
+    """
+    Times the global planning of one robot: set_costmap + make_plan of each plan, in wall time (perf_counter) and in
+    CPU time of the robot's thread (thread_time). The robots compute one at a time (RobotStateExchanger), so the wall
+    time is the planner's own unless other processes take the core. Kinds:
+      replan  the plan of env.step(1), through the planner the env calls (committed start, posting, judge, repairs)
+      bid     the plan compute_bid makes for the bid of a token method (it calls the inner planner itself)
+      reset   the plan of env.reset
+      decide  not a plan: model.predict of the rl method (when2replan's DQN), for comparison
+    Only wraps the methods of the two planner instances: no random draws, the runs stay the same
+    """
+
+    def __init__(self, env, outer, inner) -> None:
+        self._env = env
+        self.calls: dict = {}  # kind -> [(step, wall [s], cpu [s]), ...]
+        self.in_reset = False
+        self._active = False
+        self._pending: dict = {}  # kind -> (wall, cpu) of the set_costmap before the make_plan
+        for obj, is_outer in ((outer, True), (inner, False)):
+            for name in ("set_costmap", "make_plan"):
+                setattr(obj, name, self._wrap(getattr(obj, name), name, is_outer))
+
+    def _wrap(self, fn, name: str, is_outer: bool):
+        def timed(*args, **kwargs):
+            if self._active:  # the outer planner calling the inner one: timed by the outer call
+                return fn(*args, **kwargs)
+            kind = "reset" if self.in_reset else "replan" if is_outer else "bid"
+            self._active = True
+            wall, cpu = time.perf_counter(), time.thread_time()
+            try:
+                return fn(*args, **kwargs)
+            finally:
+                wall, cpu = time.perf_counter() - wall, time.thread_time() - cpu
+                self._active = False
+                pw, pc = self._pending.pop(kind, (0.0, 0.0))
+                if name == "set_costmap":
+                    self._pending[kind] = (pw + wall, pc + cpu)
+                else:
+                    self.add(kind, wall + pw, cpu + pc)
+
+        return timed
+
+    def add(self, kind: str, wall: float, cpu: float) -> None:
+        self.calls.setdefault(kind, []).append((int(getattr(self._env, "_step_count", 0)), wall, cpu))
+
+    def summary(self) -> dict:
+        """
+        per kind: calls, total and max [ms]
+        """
+        return {kind: dict(calls=len(v), wall_ms=round(1000 * sum(c[1] for c in v), 2),
+                           cpu_ms=round(1000 * sum(c[2] for c in v), 2), max_wall_ms=round(1000 * max(c[1] for c in v), 2))
+                for kind, v in self.calls.items()}
+
+    def raw(self) -> dict:
+        """
+        per kind: [step, wall [ms], cpu [ms]] of each call
+        """
+        return {kind: [[s, round(1000 * w, 3), round(1000 * c, 3)] for s, w, c in v] for kind, v in self.calls.items()}
 
 
 def load_rl_model(env):
@@ -248,7 +309,10 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
         recorder.clear()
         if clock is not None:
             clock[0] = 0
+        timer = env.__dict__.get("_plan_timer")
+        timer.in_reset = True
         obs = env.reset()
+        timer.in_reset = False
         done = False
         while not done and env._step_count < env.get_max_steps():
             step = env._step_count
@@ -323,7 +387,9 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
                     if parts is not None:
                         log[-1]["parts"] = parts
             elif method == "rl":
+                wall, cpu = time.perf_counter(), time.thread_time()
                 action, _ = model.predict(obs, deterministic=True)
+                timer.add("decide", time.perf_counter() - wall, time.thread_time() - cpu)
             else:
                 action = getattr(env, REPLAN_METHODS[method])()
             obs, _, done, info = env.step(action)
@@ -536,6 +602,7 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
             heading.recorder = recorder
         env._local_planner = recorder
         env._global_planner = planner
+        env.__dict__["_plan_timer"] = PlanTimer(env, planner, planner._planner)
         envs.append(env)
         recorders.append(recorder)
         planners.append(planner)
@@ -628,6 +695,8 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
             if shared.SCAN_ROBOTS == "drop":
                 summary[-1]["spacetime"]["scan_robots"] = dict(planners[robot_id]._planner.scan_stats)
             lines.append(f"  spacetime: {summary[-1]['spacetime']}")
+        summary[-1]["plan_timing"] = envs[robot_id].__dict__["_plan_timer"].summary()
+        lines.append(f"  plan timing: {summary[-1]['plan_timing']}")
     if method in TOKEN_METHODS:
         holders = [token.holder(c) for c in sorted(token.bids)]
         counts = {r: holders.count(r) for r in range(num_robots)}
@@ -649,6 +718,8 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
                              goals=[np.asarray(e._goal_state.pos, dtype=float) for e in envs]), f)
     with open(output_file(out_dir, "results", f"{variant}_seed{seed}.yaml"), "w") as f:
         yaml.safe_dump(summary, f, sort_keys=False)
+    with open(output_file(out_dir, "timing", f"{variant}_seed{seed}.yaml"), "w") as f:
+        yaml.safe_dump([e.__dict__["_plan_timer"].raw() for e in envs], f, sort_keys=False, default_flow_style=None)
     with open(output_file(out_dir, "collisions", f"{variant}_seed{seed}.yaml"), "w") as f:
         yaml.safe_dump(collision_summary, f, sort_keys=False)
     print("\n".join(lines), flush=True)
