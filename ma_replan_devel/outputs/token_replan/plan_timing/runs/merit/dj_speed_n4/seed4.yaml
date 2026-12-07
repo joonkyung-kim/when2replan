@@ -1,0 +1,115 @@
+token: merit
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 4
+variant: merit_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.200000000000003
+  replans: 2
+  min_dist: 6.990609684820989
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.33
+      cpu_ms: 14.33
+      max_wall_ms: 10.64
+    bid:
+      calls: 20
+      wall_ms: 282.5
+      cpu_ms: 282.46
+      max_wall_ms: 97.96
+    replan:
+      calls: 1
+      wall_ms: 28.6
+      cpu_ms: 28.6
+      max_wall_ms: 28.6
+- robot: 1
+  outcome: goal
+  time: 21.6
+  replans: 4
+  min_dist: 3.0784142595610446
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.14
+      cpu_ms: 15.14
+      max_wall_ms: 11.1
+    bid:
+      calls: 21
+      wall_ms: 322.06
+      cpu_ms: 322.05
+      max_wall_ms: 56.03
+    replan:
+      calls: 3
+      wall_ms: 63.52
+      cpu_ms: 63.52
+      max_wall_ms: 55.95
+- robot: 2
+  outcome: goal
+  time: 28.3
+  replans: 7
+  min_dist: 3.0784142595610446
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.14
+      cpu_ms: 15.14
+      max_wall_ms: 11.04
+    bid:
+      calls: 28
+      wall_ms: 473.9
+      cpu_ms: 473.83
+      max_wall_ms: 115.65
+    replan:
+      calls: 6
+      wall_ms: 87.79
+      cpu_ms: 87.79
+      max_wall_ms: 29.68
+- robot: 3
+  outcome: goal
+  time: 31.3
+  replans: 8
+  min_dist: 3.6404735702183357
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.05
+      cpu_ms: 15.05
+      max_wall_ms: 10.98
+    bid:
+      calls: 31
+      wall_ms: 430.89
+      cpu_ms: 430.82
+      max_wall_ms: 118.2
+    replan:
+      calls: 7
+      wall_ms: 253.92
+      cpu_ms: 253.91
+      max_wall_ms: 121.02
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 18
+- 23
+- 35
+- 42

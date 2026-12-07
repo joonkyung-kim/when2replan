@@ -1,0 +1,115 @@
+token: merit
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 5
+variant: merit_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.200000000000003
+  replans: 2
+  min_dist: 6.069470004438478
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.12
+      cpu_ms: 14.12
+      max_wall_ms: 10.42
+    bid:
+      calls: 20
+      wall_ms: 249.04
+      cpu_ms: 249.03
+      max_wall_ms: 67.37
+    replan:
+      calls: 1
+      wall_ms: 28.15
+      cpu_ms: 28.15
+      max_wall_ms: 28.15
+- robot: 1
+  outcome: goal
+  time: 21.700000000000003
+  replans: 6
+  min_dist: 2.8948955510281573
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.93
+      cpu_ms: 14.93
+      max_wall_ms: 10.91
+    bid:
+      calls: 21
+      wall_ms: 336.29
+      cpu_ms: 321.29
+      max_wall_ms: 68.16
+    replan:
+      calls: 5
+      wall_ms: 120.59
+      cpu_ms: 120.58
+      max_wall_ms: 54.97
+- robot: 2
+  outcome: goal
+  time: 24.6
+  replans: 6
+  min_dist: 2.7294200329945393
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.84
+      cpu_ms: 14.84
+      max_wall_ms: 10.74
+    bid:
+      calls: 24
+      wall_ms: 438.03
+      cpu_ms: 438.0
+      max_wall_ms: 113.89
+    replan:
+      calls: 5
+      wall_ms: 58.17
+      cpu_ms: 58.16
+      max_wall_ms: 29.5
+- robot: 3
+  outcome: goal
+  time: 22.0
+  replans: 5
+  min_dist: 3.0785973218563027
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 17.89
+      cpu_ms: 14.89
+      max_wall_ms: 13.85
+    bid:
+      calls: 21
+      wall_ms: 281.83
+      cpu_ms: 281.82
+      max_wall_ms: 116.08
+    replan:
+      calls: 4
+      wall_ms: 132.59
+      cpu_ms: 132.59
+      max_wall_ms: 119.63
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 16
+- 27
+- 32
+- 25
