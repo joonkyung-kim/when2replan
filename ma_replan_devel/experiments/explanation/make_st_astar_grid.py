@@ -30,6 +30,7 @@ from experiments.explanation.make_timed_dijkstra_svgs import (
 
 GAP, PAD, CAPTION, CAPTION_SIZE, LEGEND_SIZE, LEGEND_ROW, CROP_PAD = 80, 60, 150, 48, 46, 74, 14
 CAPTION_GAP = 10  # px between a caption's two lines; the first is bold
+LEGEND_PAD = 28  # px inside the legend's frame
 NOTE = ("Time is split into 1-second bins",  # over the grid, one line each, centered
         "(e.g., bin 0 = 0–1 s, bin 1 = 1–2 s, bin 2 = 2–3 s, …)")
 NOTE_SIZE, NOTE_GAP = 48, 16  # px, the font and the space between the lines
@@ -194,15 +195,23 @@ def build(symbols: bool) -> None:
                 base = y + row_h[r] + 20 + CAPTION_SIZE * 0.9 + k * (CAPTION_SIZE + CAPTION_GAP)
                 body.append(text(x + cell_w / 2, base, line, CAPTION_SIZE, "middle", "bold" if k == 0 else "normal"))
         y += row_h[r] + CAPTION + (GAP if r == 0 else 30)
-    # shared legend, each row centered
+    # shared legend, each row centered, in a rounded frame as wide as the longest row
+    rows = []
     for row in LEGEND:
         parts, x = [], 0.0
         for it in row:
             svg, x = legend_item(x, 0, *it[:2], label(it[2]))
             parts.append(svg)
-        shift = (width - (x - 56 * LEGEND_SIZE / 28)) / 2
-        body.append(f'<g transform="translate({shift:.1f},{y + LEGEND_SIZE:.1f})">{"".join(parts)}</g>')
+        rows.append(("".join(parts), x - 56 * LEGEND_SIZE / 28))
+    frame_w = max(w for _, w in rows) + 2 * LEGEND_PAD
+    frame_h = len(rows) * LEGEND_ROW - (LEGEND_ROW - LEGEND_SIZE) + 2 * LEGEND_PAD
+    body.append(f'<rect x="{(width - frame_w) / 2:.1f}" y="{y:.1f}" width="{frame_w:.1f}" height="{frame_h:.1f}" '
+                f'rx="16" fill="white" stroke="{rgb(INK, 0.45)}" stroke-width="2.5"/>')
+    y += LEGEND_PAD
+    for parts, w in rows:
+        body.append(f'<g transform="translate({(width - w) / 2:.1f},{y + LEGEND_SIZE * 0.92:.1f})">{parts}</g>')
         y += LEGEND_ROW
+    y += LEGEND_PAD - (LEGEND_ROW - LEGEND_SIZE)
     height = int(y + PAD)
     doc = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
            f'viewBox="0 0 {width} {height}">\n<rect width="100%" height="100%" fill="white"/>\n'
