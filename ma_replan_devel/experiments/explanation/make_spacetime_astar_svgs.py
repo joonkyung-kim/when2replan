@@ -32,6 +32,17 @@ from experiments.explanation.make_timed_dijkstra_svgs import (
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "..", "plots", "st_astar")
 NUM_BINS, BIN, WINDOW = 15, 1.0, 0.5
 AMBER = (230, 160, 0)  # the waits (darker than the video's replan amber, to read on white)
+AXIS_TEXT = 1.0  # scale of the axis numbers and labels (the grid of make_st_astar_grid.py sets it larger)
+LABEL_TEXT = 1.0  # scale of the labels in the figures of steps 3 and 5, same use
+COMPACT = False  # shorter labels placed for large text (the grid)
+
+
+def ax(size: float, scale: Optional[float] = None) -> float:
+    """
+    a font size, scaled by AXIS_TEXT or scale (an int while it is whole, so the SVGs stay as they were)
+    """
+    v = size * (AXIS_TEXT if scale is None else scale)
+    return int(v) if v == int(v) else round(v, 1)
 
 
 # ------------------------------------------------------------------ toy space-time A* (port of the artifact's plan.js)
@@ -288,9 +299,10 @@ def time_axis(s: Svg, P: Proj, at=(0.0, 0.0), t_max: float = NUM_BINS, label_eve
         w = 9 if t % label_every == 0 else 5
         s.add(f'<line x1="{a[0] - w:.1f}" y1="{a[1]:.1f}" x2="{a[0]:.1f}" y2="{a[1]:.1f}" stroke="{rgb(INK)}" stroke-width="2"/>')
         if t % label_every == 0:
-            s.text(a[0] - 14, a[1] + 6, f"{t} s", size=17, color=INK, anchor="end", halo=False)
+            s.text(a[0] - 14, a[1] + 6 * AXIS_TEXT, f"{t} s", size=ax(17), color=INK, anchor="end", halo=False)
     top = P(x, y, t_max)
-    s.text(top[0], top[1] - 14, "time", size=19, color=INK, anchor="middle", weight="bold", halo=False)
+    s.text(top[0], top[1] - 14 * AXIS_TEXT, "time", size=ax(19), color=INK, anchor="middle", weight="bold",
+           halo=False)
 
 
 def slabs(P: Proj, bin_discs, shade=None) -> List[Tuple[float, str]]:
@@ -373,6 +385,7 @@ def main() -> None:
 
     # step 1 (3D): a state is (cell, t);  step 2a-2d: how the blocked cells of a bin come about
     files.append(build_step1(w0["p"]).save("step1_state_3d.svg", OUT_DIR, (CANVAS_W, CANVAS3_H)))
+    files.append(build_step2_board().save("step2_plan_board.svg", OUT_DIR, (CANVAS_W + BOARD_W, CANVAS_H)))
     files.append(build_step2a(rd).save("step2a_time_window.svg", OUT_DIR))
     files.append(build_step2b(rd).save("step2b_discs.svg", OUT_DIR))
     files.append(build_step2c(rd).save("step2c_blocked_cells.svg", OUT_DIR))
@@ -384,7 +397,8 @@ def main() -> None:
     # step 4: cost and heuristic
     files.append(step4(rd, w0))
 
-    # step 5: the path, with the waits (2D and 3D)
+    # step 5: the path, with the waits (A's row over time, 3D, 2D)
+    files.append(build_step5_row(rd).save("step5_row_bins.svg", OUT_DIR))
     s = Svg()
     header(s, 5, "Trace back from the goal: a repeated cell is a wait",
            f"A waits {waits[0]['start']:.2f}–{waits[0]['to']:.2f} s and {waits[1]['start']:.2f}–{waits[1]['to']:.2f} s "
@@ -412,21 +426,7 @@ def main() -> None:
            "to pass.", size=17, color=MUTED, halo=False)
     files.append(s.save("step5_path.svg", OUT_DIR))
 
-    s = Svg()
-    header(s, 5, "At the goal, trace back (in space and time)",
-           "A's path climbs in time; where it goes straight up, A stays in its cell (a wait).",
-           f"It waits below B's blocked cells and crosses after B has passed ({wait_total:.2f} s of waiting).")
-    P = Proj(VIEW[0], VIEW[1], VIEW[2], BOX3, CORNERS3)
-    floor_3d(s, P, path)
-    time_axis(s, P)
-    paint(s, slabs(P, rd["bin_discs"]) + b_line(P) + a_line(P, rd))
-    end = P(*path[-1], times[-1])
-    s.text(end[0] + 10, end[1] - 8, f"A arrives, {rd['arrive']:.2f} s", size=18, color=DARKGREEN, weight="bold")
-    q = P(*waits[0]["p"], waits[0]["start"])
-    s.text(q[0] - 12, q[1] + 4, "wait", size=18, color=(150, 100, 0), anchor="end", weight="bold")
-    legend3(s, [("line", GREEN, "A over time"), ("line", AMBER, "A waits"), ("line", PURPLE, "B over time (predicted)"),
-                ("slab", DISC_RED, "blocked in a bin")])
-    files.append(s.save("step5_path_3d.svg", OUT_DIR, (CANVAS_W, CANVAS3_H)))
+    files.append(build_step5_3d(rd).save("step5_path_3d.svg", OUT_DIR, (CANVAS_W, CANVAS3_H)))
 
     # step 6: the judge
     s = Svg()
@@ -504,6 +504,221 @@ def build_step1(col, turn: float = 0.0, show_start: bool = True) -> Svg:
     return s
 
 
+BOARD_W = 380  # px, the panel right of the map with B's message
+BOARD_U = 4.0  # s, the time of the worked example of the board
+
+
+def build_step2_board() -> Svg:
+    """
+    before 2a: what A reads from the plan board at t = 0 s, B's path with a time at every point (t = s / 1.6 m/s),
+    and B's predicted position at any time u (interpolated between the two points around u)
+    """
+    s = Svg()
+    header(s, 2, "What A reads from the plan board",
+           f"B posted its path with a time at every point (distance from B's start / {SPEED:g} m/s). A reads it at "
+           "t = 0 s,",
+           f"so A knows where B will be at any time: the point of that time on B's path (interpolated).")
+    scene(s)
+    draw_dots(s, B_PATH, PURPLE, alpha=0.45)
+    robots(s)
+    td.draw_ticks(s, B_PATH, td.B_TIMES, PURPLE, 1, 14, 7)
+    end = td.B_TIMES[-1]
+    s.text(X(B_GOAL_C[0]) - 26, Y(B_GOAL_C[1]) + 7, f"{end:.2f} s", size=18, color=DARKPURPLE, anchor="end",
+           weight="bold")
+    # the worked example: u between the board's points k and k + 1
+    k = max(i for i, t in enumerate(td.B_TIMES) if t <= BOARD_U)
+    q = pred_b(BOARD_U)
+    draw_robot(s, q, -math.pi / 2, PURPLE, ghost=True)
+    s.text(X(q[0]) - m(1.0) - 12, Y(q[1]) + 6, f"B at {BOARD_U:.2f} s (predicted)", size=18, color=DARKPURPLE, anchor="end",
+           weight="bold")
+    draw_time(s, "Time: 0.0 s")
+    legend(s, [("dots", PURPLE, "B's path on the board"), ("tick", PURPLE, "B every 1 s (predicted)"),
+               ("ghost", PURPLE, f"B at {BOARD_U:.2f} s (predicted)"), ("robot", GREEN, "robot A")])
+
+    # the board: B's message as A reads it
+    x0, y0 = CANVAS_W + 4, Y(H_MAP)
+    w, h = BOARD_W - 24, m(H_MAP)
+    s.add(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{w:.1f}" height="{h:.1f}" rx="10" fill="{rgb(PURPLE, 0.05)}" '
+          f'stroke="{rgb(PURPLE, 0.6)}" stroke-width="2"/>')
+    s.text(x0 + 18, y0 + 36, "Plan board", size=24, color=INK, weight="bold", halo=False)
+    s.text(x0 + 18, y0 + 62, f"B's message, posted at 0.0 s ({len(B_PATH)} points)", size=16, color=MUTED, halo=False)
+    cols = [x0 + 40, x0 + 130, x0 + 225, x0 + 320]  # right edges: k, t, x, y
+    yy = y0 + 100
+    for c, lab in zip(cols, ("k", "t [s]", "x [m]", "y [m]")):
+        s.text(c, yy, lab, size=17, color=INK, anchor="end", weight="bold", halo=False)
+    s.add(f'<line x1="{x0 + 14:.1f}" y1="{yy + 9:.1f}" x2="{x0 + w - 14:.1f}" y2="{yy + 9:.1f}" stroke="{rgb(INK, 0.4)}"/>')
+    rows = [0, 1, 2, None, k - 1, k, k + 1, k + 2, None, len(B_PATH) - 1]
+    for r in rows:
+        yy += 29
+        if r is None:
+            s.text((cols[0] + cols[-1]) / 2 - 20, yy - 4, "⋮", size=20, color=MUTED, anchor="middle", halo=False)
+            continue
+        hot = r in (k, k + 1)
+        if hot:
+            s.add(f'<rect x="{x0 + 10:.1f}" y="{yy - 21:.1f}" width="{w - 20:.1f}" height="28" rx="5" '
+                  f'fill="{rgb(PURPLE, 0.18)}"/>')
+        p, t = B_PATH[r], td.B_TIMES[r]
+        for c, v in zip(cols, (f"{r}", f"{t:.2f}", f"{p[0]:.3f}", f"{p[1]:.3f}")):
+            s.text(c, yy, v, size=17, color=DARKPURPLE if hot else INK, anchor="end", weight="bold" if hot else "normal",
+                   halo=False)
+    # the example: u between rows k and k + 1
+    (pa, ta), (pb, tb) = (B_PATH[k], td.B_TIMES[k]), (B_PATH[k + 1], td.B_TIMES[k + 1])
+    f = (BOARD_U - ta) / (tb - ta)
+    yy += 52
+    lines = [(f"Where is B at {BOARD_U:.2f} s (predicted)?", True),
+             (f"{ta:.2f} ≤ {BOARD_U:.2f} ≤ {tb:.2f}: between k = {k} and {k + 1}", False),
+             (f"f = ({BOARD_U:.2f} − {ta:.2f}) / ({tb:.2f} − {ta:.2f}) = {f:.1f}", False),
+             (f"y = {pa[1]:.3f} + {f:.1f} × ({pb[1]:.3f} − {pa[1]:.3f})", False),
+             (f"→ y = {q[1]:.3f} m: B at ({q[0]:.3f}, {q[1]:.3f})", True)]
+    for text_, bold in lines:
+        s.text(x0 + 18, yy, text_, size=17, color=DARKPURPLE if bold else INK, weight="bold" if bold else "normal",
+               halo=False)
+        yy += 27
+    return s
+
+
+ROW_PX = 38  # px per s (per bin) of the row figure
+ROW_LEFT = 78  # px, the row figure's left edge (the time labels left of it)
+
+
+def build_step5_3d(rd) -> Svg:
+    """
+    A's path in space and time, over the stacked blocked cells of every bin
+    """
+    path, times, waits = rd["path"], rd["times"], rd["waits"]
+    wait_total = sum(w["to"] - w["start"] for w in waits)
+    s = Svg()
+    header(s, 5, "At the goal, trace back (in space and time)",
+           "A's path climbs in time; where it goes straight up, A stays in its cell (a wait).",
+           f"It waits below B's blocked cells and crosses after B has passed ({wait_total:.2f} s of waiting).")
+    P = Proj(VIEW[0], VIEW[1], VIEW[2], BOX3, CORNERS3)
+    floor_3d(s, P, path)
+    time_axis(s, P)
+    paint(s, slabs(P, rd["bin_discs"]) + b_line(P) + a_line(P, rd))
+    end = P(*path[-1], times[-1])
+    s.text(end[0] + 10, end[1] - 8, f"A arrives, {rd['arrive']:.2f} s", size=ax(18, LABEL_TEXT), color=DARKGREEN, weight="bold")
+    q = P(*waits[0]["p"], waits[0]["start"])
+    s.text(q[0] - 12, q[1] + 4, "wait", size=ax(18, LABEL_TEXT), color=(150, 100, 0), anchor="end", weight="bold")
+    legend3(s, [("line", GREEN, "A over time"), ("line", AMBER, "A waits"), ("line", PURPLE, "B over time (predicted)"),
+                ("slab", DISC_RED, "blocked in a bin")])
+    return s
+
+
+def build_step5_row(rd, tau: Optional[float] = None, example: bool = True) -> Svg:
+    """
+    after step 4, before the 3D path: the 2d stack cut along A's row (y of A's start) as an x-t diagram, the blocked
+    cells of each bin, where B's center is on the row, and A's plan with its waits;
+    for the video: A's plan up to time tau; example: mark bin 4 as the example of steps 2a-2c
+    """
+    s = Svg()
+    j = cell_of(A_START)[1]
+    y_row = cx(j)
+    t_cross = (B_START_C[1] - y_row) / SPEED
+    b_cross = int(t_cross // BIN)
+    rows = {b: [i for i in range(NX) if not rd["blocked"][b][j, i]] for b in range(NUM_BINS)}
+    hit = [b for b in range(NUM_BINS) if rows[b]]
+    w0, w1 = rd["waits"][0], rd["waits"][-1]
+    header(s, 5, "A's row over time: wait, then cross",
+           f"The 2d stack cut along A's row (y = {y_row:.3f} m). Rows: {BIN:g} s bins. Red: blocked by B in that bin.",
+           f"Bins {hit[0]}–{hit[-1]} block the row: A waits in front of it ({w0['start']:.2f}–{w1['to']:.2f} s) and "
+           f"crosses in bin {int(w1['to'] // BIN)}.")
+    top = HEADER + 10
+
+    def T(t: float) -> float:
+        return top + (NUM_BINS - t) * ROW_PX
+
+    x0, x1 = ROW_LEFT, CANVAS_W - MARGIN
+
+    def X(x: float) -> float:  # the row's x, narrower than the map to leave room for the time axis
+        return x0 + x / W_MAP * (x1 - x0)
+
+    s.add(f'<rect x="{x0:.1f}" y="{T(NUM_BINS):.1f}" width="{x1 - x0:.1f}" height="{T(0) - T(NUM_BINS):.1f}" '
+          f'fill="white" stroke="{rgb(INK)}" stroke-width="1.5"/>')
+    # bin b: the highlighted example, the blocked runs, the bin lines
+    if example:
+        s.add(f'<rect x="{x0:.1f}" y="{T(b_cross + 1):.1f}" width="{x1 - x0:.1f}" height="{ROW_PX}" '
+              f'fill="{rgb(PURPLE, 0.08)}"/>')
+    for b, cells in rows.items():
+        runs, start = [], None
+        for i in range(NX + 1):
+            on = i in cells
+            if on and start is None:
+                start = i
+            if not on and start is not None:
+                runs.append((start, i - 1))
+                start = None
+        for a, c in runs:
+            xa, xb = X(cx(a) - RES / 2), X(cx(c) + RES / 2)
+            s.add(f'<rect x="{xa:.1f}" y="{T(b + 1):.1f}" width="{xb - xa:.1f}" height="{ROW_PX}" '
+                  f'fill="{rgb(DISC_RED, 0.30)}" stroke="{rgb(DISC_RED, 0.7)}" stroke-width="1.5"/>')
+    for t in range(1, NUM_BINS):
+        s.add(f'<line x1="{x0:.1f}" y1="{T(t):.1f}" x2="{x1:.1f}" y2="{T(t):.1f}" stroke="{rgb(INK, 0.15)}"/>')
+    if example:
+        s.add(f'<rect x="{x0:.1f}" y="{T(b_cross + 1):.1f}" width="{x1 - x0:.1f}" height="{ROW_PX}" fill="none" '
+              f'stroke="{rgb(DARKPURPLE)}" stroke-width="2.5" stroke-dasharray="8 5"/>')
+    # A's plan: x over time, the waits in amber (up to tau)
+    path, times = rd["path"], rd["times"]
+    tau = times[-1] if tau is None else min(tau, times[-1])
+    n = sum(1 for t in times if t <= tau)
+    path, times = list(path[:n]), list(times[:n])
+    if n < len(rd["path"]) and tau > times[-1]:
+        path.append(at(rd["path"], rd["times"], tau))
+        times.append(tau)
+    done = tau >= rd["times"][-1]
+    pts = " ".join(f"{X(p[0]):.1f},{T(t):.1f}" for p, t in zip(path, times))
+    s.add(f'<polyline points="{pts}" fill="none" stroke="{rgb(GREEN)}" stroke-width="4" stroke-linejoin="round"/>')
+    for w in rd["waits"]:
+        if tau > w["start"]:
+            s.add(f'<line x1="{X(w["p"][0]):.1f}" y1="{T(w["start"]):.1f}" x2="{X(w["p"][0]):.1f}" '
+                  f'y2="{T(min(w["to"], tau)):.1f}" stroke="{rgb(AMBER)}" stroke-width="7" stroke-linecap="round"/>')
+    ends = [] if COMPACT else [(path[0], times[0], "A starts, 0 s", "end", 24)]
+    if COMPACT:  # right of the start, under A's line
+        s.add(f'<circle cx="{X(path[0][0]):.1f}" cy="{T(times[0]):.1f}" r="6" fill="{rgb(GREEN)}"/>')
+        s.text(X(path[0][0]) + 80, T(0) - 10, "A starts, 0 s", size=ax(17, LABEL_TEXT), color=DARKGREEN,
+               weight="bold")
+    if done:
+        ends.append((path[-1], times[-1], f"A arrives, {times[-1]:.2f} s", "end", -10))
+    else:
+        s.add(f'<circle cx="{X(path[-1][0]):.1f}" cy="{T(tau):.1f}" r="7" fill="{rgb(GREEN)}" stroke="white" '
+              f'stroke-width="2"/>')
+    for p, t, lab, anchor, dx in ends:
+        s.add(f'<circle cx="{X(p[0]):.1f}" cy="{T(t):.1f}" r="6" fill="{rgb(GREEN)}"/>')
+        s.text(X(p[0]) + dx, T(t) - 14 * LABEL_TEXT, lab, size=ax(17, LABEL_TEXT), color=DARKGREEN, anchor=anchor, weight="bold")
+    w0 = rd["waits"][0]
+    if tau >= rd["waits"][-1]["to"] and COMPACT:  # two lines, left of the wait
+        size = ax(17, LABEL_TEXT)
+        base = T(rd["waits"][-1]["to"]) - 6
+        s.text(X(w0["p"][0]) - 16, base, "A waits", size=size, color=(150, 100, 0), anchor="end", weight="bold")
+        s.text(X(w0["p"][0]) - 16, base + size * 1.1, f"{w0['start']:.2f}–{rd['waits'][-1]['to']:.2f} s", size=size,
+               color=(150, 100, 0), anchor="end", weight="bold")
+    elif tau >= rd["waits"][-1]["to"]:
+        s.text(X(w0["p"][0]) - 14, T(rd["waits"][-1]["to"] + 0.4),
+               f"A waits {w0['start']:.2f}–{rd['waits'][-1]['to']:.2f} s", size=ax(17, LABEL_TEXT), color=(150, 100, 0),
+               anchor="end", weight="bold")
+    # B on A's row
+    s.add(f'<circle cx="{X(B_START_C[0]):.1f}" cy="{T(t_cross):.1f}" r="8" fill="{rgb(PURPLE)}" stroke="white" '
+          f'stroke-width="2"/>')
+    s.text(X(B_START_C[0]) + 14, T(t_cross) + 6 * LABEL_TEXT, (f"B crosses at {t_cross:.2f} s" if COMPACT else f"B crosses robot A's route, {t_cross:.2f} s"), size=ax(17, LABEL_TEXT),
+           color=DARKPURPLE, weight="bold")
+    if example:
+        s.text(x0 + 10, T(b_cross + 1) + 25, f"bin {b_cross} (example in 2a–2c)", size=17, color=DARKPURPLE,
+               weight="bold")
+    # axes: time (bins) on the left, x below
+    for t in range(0, NUM_BINS + 1):
+        s.add(f'<line x1="{x0 - 6:.1f}" y1="{T(t):.1f}" x2="{x0:.1f}" y2="{T(t):.1f}" stroke="{rgb(INK)}"/>')
+        if t % 5 == 0 or t in (b_cross, b_cross + 1):
+            s.text(x0 - 9, T(t) + 5 * AXIS_TEXT, f"{t} s", size=ax(14), color=INK, anchor="end", halo=False)
+    for x in range(0, int(W_MAP) + 1, 2):
+        s.add(f'<line x1="{X(x):.1f}" y1="{T(0):.1f}" x2="{X(x):.1f}" y2="{T(0) + 6:.1f}" stroke="{rgb(INK)}"/>')
+        s.text(X(x), T(0) + 24 * AXIS_TEXT, f"{x}", size=ax(15), color=INK, anchor="middle", halo=False)
+    s.text((x0 + x1) / 2, T(0) + 50 * AXIS_TEXT, "position along robot A's straight route, x [m]", size=ax(17), color=INK,
+           anchor="middle", halo=False)
+    s.text(x0 - 9, T(NUM_BINS) - 10 * AXIS_TEXT, "time ↑", size=ax(15), color=INK, anchor="end", halo=False)
+    legend(s, [("slab", DISC_RED, "blocked on A's row in that bin"), ("dot", PURPLE, "B's center on A's row"),
+               ("line", GREEN, "A's plan"), ("line", AMBER, "A waits")])
+    return s
+
+
 def bin_samples(b: int) -> List[Tuple[float, bool]]:
     """
     the sample times u from b - 1 to b + 2 s, 0.25 s apart, and whether they are in bin b's window
@@ -544,7 +759,7 @@ def timeline(s: Svg, b: int, n_shown: int) -> None:
         elif abs(u - lo) > 1e-9 and abs(u - hi) > 1e-9:
             s.add(f'<circle cx="{T(u):.1f}" cy="{ya:.1f}" r="3.5" fill="white" stroke="{rgb(MUTED)}" stroke-width="1.5"/>')
     n_in = sum(1 for _, inside in bin_samples(b)[:n_shown] if inside)
-    s.text(x0 + 12, y1 - 10, f"{b - WINDOW:g} < u < {b + 1 + WINDOW:g} s:  {n_in} position{'' if n_in == 1 else 's'} of B",
+    s.text(x0 + 12, y1 - 10, f"B between {b - WINDOW:g} and {b + 1 + WINDOW:g} s:  {n_in} position{'' if n_in == 1 else 's'}",
            size=15, color=INK, halo=False)
 
 
@@ -563,17 +778,18 @@ def build_step2a(rd, b: int = STEP2_BIN, n_shown: Optional[int] = None) -> Svg:
     n_all = len(bin_samples(b))
     n_shown = n_all if n_shown is None else n_shown
     n_in = sum(1 for _, inside in bin_samples(b)[:n_shown] if inside)
+    t_cross = (B_START_C[1] - cx(cell_of(A_START)[1])) / SPEED
     s = Svg()
     header(s, "2a", "Which positions of B block a bin?",
-           f"Bin b is t ∈ [b, b + 1) s. It uses B's predicted positions at u = …, b − 0.25, b, b + 0.25, … (every 0.25 s)",
-           f"with b − {WINDOW:g} < u < b + 1 + {WINDOW:g}: the bin ± {WINDOW:g} s.   Bin {b}: u = "
-           f"{lst[0]['u']:.2f} … {lst[-1]['u']:.2f} s, {len(lst)} positions.")
+           f"Bin b is t ∈ [b, b + 1) s. It uses B's predicted positions every 0.25 s (…, b − 0.25, b, b + 0.25, …)",
+           f"between b − {WINDOW:g} and b + 1 + {WINDOW:g} s: the bin ± {WINDOW:g} s.   Bin {b} (B crosses A's row at "
+           f"{t_cross:.2f} s): {len(lst)} positions.")
     scene(s)
     draw_dots(s, B_PATH, PURPLE, alpha=0.30)
     robots(s)
     b_positions(s, rd, b, n_in)
     timeline(s, b, n_shown)
-    legend(s, [("dot", PURPLE, f"B's predicted position, u in the window"), ("faded", PURPLE, "shared path of B"),
+    legend(s, [("dot", PURPLE, "B's predicted position, in the time window"), ("faded", PURPLE, "shared path of B"),
                ("robot", GREEN, "robot A"), ("robot", PURPLE, "robot B")])
     s.text(MARGIN + 4, HEADER + m(H_MAP) + 74, f"A position within {KEEP_CLEAR:g} m of A's start or goal would be "
            "dropped (none here).", size=17, color=MUTED, halo=False)
@@ -731,9 +947,9 @@ def build_step3(rd, w0, n_moves: int = 8, wait: float = 1.0, notes: bool = True)
     s.add(f'<polygon points="{pts(P(x, y, b + 1) for x, y in sq)}" fill="{rgb(INK, 0.04)}" stroke="{rgb(INK, 0.5)}" '
           f'stroke-width="1.5" stroke-dasharray="6 5"/>')
     lab = P(x1, y1, b + 1)
-    s.text(lab[0] - 4, lab[1] - 14, f"bin {b + 1} starts (t = {b + 1}.00 s)", size=18, color=INK, anchor="end")
+    s.text(lab[0] - 4, lab[1] - 14, f"bin {b + 1} starts (t = {b + 1}.00 s)", size=ax(18, LABEL_TEXT), color=INK, anchor="end")
     lab = P(x1, y0, t0)
-    s.text(lab[0] + 10, lab[1] + 6, f"cells at t = {t0:.2f} s (bin {b})", size=18, color=INK)
+    s.text(lab[0] + 10, lab[1] + 6, f"cells at t = {t0:.2f} s (bin {b})", size=ax(18, LABEL_TEXT), color=INK)
     # vertical guides
     for x, y in sq:
         s.add(f'<line x1="{P(x, y, lo)[0]:.1f}" y1="{P(x, y, lo)[1]:.1f}" x2="{P(x, y, hi)[0]:.1f}" y2="{P(x, y, hi)[1]:.1f}" '
@@ -766,9 +982,10 @@ def build_step3(rd, w0, n_moves: int = 8, wait: float = 1.0, notes: bool = True)
         s.add(f'<circle cx="{top[0]:.1f}" cy="{top[1]:.1f}" r="7" fill="{rgb(AMBER)}" stroke="white" stroke-width="1.5"/>')
     s.add(f'<circle cx="{here[0]:.1f}" cy="{here[1]:.1f}" r="8" fill="{rgb(DARKGREEN)}" stroke="white" stroke-width="2"/>')
     if wait >= 1:
-        s.text(top[0] + 14, top[1] - 16, f"wait → ({b + 1}.00 s, bin {b + 1})", size=19, color=(150, 100, 0),
+        s.text(top[0] + 14, top[1] - 16, f"wait → ({b + 1}.00 s, bin {b + 1})", size=ax(19, LABEL_TEXT), color=(150, 100, 0),
                weight="bold")
-    s.text(here[0] - 14, here[1] + 28, f"A at ({w0['p'][0]:.3f}, {w0['p'][1]:.3f}), {t0:.2f} s", size=19,
+    a_lab = f"A at {t0:.2f} s" if COMPACT else f"A at ({w0['p'][0]:.3f}, {w0['p'][1]:.3f}), {t0:.2f} s"
+    s.text(here[0] - 14, here[1] + 28 * LABEL_TEXT, a_lab, size=ax(19, LABEL_TEXT),
            color=DARKGREEN, anchor="end", weight="bold")
     s.add(f'<g transform="translate(0,{CANVAS3_H - (HEADER + m(H_MAP) + 92)})">')
     legend(s, [("dotline", GREEN, "move, open"), ("xline", DISC_RED, "move into a blocked cell"),

@@ -3,8 +3,8 @@
 <defs><clipPath id="map"><rect x="30" y="142.0" width="900.0" height="630.0"/></clipPath></defs>
 <text x="30.0" y="44.0" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="rgb(31,42,68)">Step 2a.</text>
 <text x="151.0" y="44.0" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="rgb(31,42,68)">Which positions of B block a bin?</text>
-<text x="30.0" y="80.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">Bin b is t ∈ [b, b + 1) s. It uses B's predicted positions at u = …, b − 0.25, b, b + 0.25, … (every 0.25 s)</text>
-<text x="30.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">with b − 0.5 &lt; u &lt; b + 1 + 0.5: the bin ± 0.5 s.   Bin 4: u = 3.75 … 5.25 s, 7 positions.</text>
+<text x="30.0" y="80.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">Bin b is t ∈ [b, b + 1) s. It uses B's predicted positions every 0.25 s (…, b − 0.25, b, b + 0.25, …)</text>
+<text x="30.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">between b − 0.5 and b + 1 + 0.5 s: the bin ± 0.5 s.   Bin 4 (B crosses A's row at 4.22 s): 7 positions.</text>
 <g clip-path="url(#map)">
 <rect x="120.0" y="524.5" width="337.5" height="292.5" rx="45.0" fill="rgb(230,230,230)"/>
 <rect x="502.5" y="524.5" width="337.5" height="292.5" rx="45.0" fill="rgb(230,230,230)"/>
@@ -128,17 +128,17 @@
 <circle cx="292.0" cy="208.3" r="4.5" fill="rgb(148,103,189)"/>
 <circle cx="320.6" cy="208.3" r="4.5" fill="rgb(148,103,189)"/>
 <circle cx="377.9" cy="208.3" r="3.5" fill="white" stroke="rgb(110,118,135)" stroke-width="1.5"/>
-<text x="51.0" y="258.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">3.5 &lt; u &lt; 5.5 s:  7 positions of B</text>
+<text x="51.0" y="258.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">B between 3.5 and 5.5 s:  7 positions</text>
 <circle cx="45" cy="805.0" r="6" fill="rgb(148,103,189)"/>
-<text x="64.0" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">B's predicted position, u in the window</text>
-<circle cx="466.4" cy="805.0" r="2.3" fill="rgba(148,103,189,0.35)"/>
-<circle cx="472.4" cy="805.0" r="2.3" fill="rgba(148,103,189,0.35)"/>
-<circle cx="478.4" cy="805.0" r="2.3" fill="rgba(148,103,189,0.35)"/>
-<circle cx="484.4" cy="805.0" r="2.3" fill="rgba(148,103,189,0.35)"/>
-<text x="494.4" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">shared path of B</text>
-<circle cx="685.0" cy="805.0" r="9" fill="none" stroke="rgb(44,150,44)" stroke-width="4"/>
-<text x="704.0" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">robot A</text>
-<circle cx="808.2" cy="805.0" r="9" fill="none" stroke="rgb(148,103,189)" stroke-width="4"/>
-<text x="827.2" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">robot B</text>
+<text x="64.0" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">B's predicted position, in the time window</text>
+<circle cx="495.2" cy="805.0" r="2.3" fill="rgba(148,103,189,0.35)"/>
+<circle cx="501.2" cy="805.0" r="2.3" fill="rgba(148,103,189,0.35)"/>
+<circle cx="507.2" cy="805.0" r="2.3" fill="rgba(148,103,189,0.35)"/>
+<circle cx="513.2" cy="805.0" r="2.3" fill="rgba(148,103,189,0.35)"/>
+<text x="523.2" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">shared path of B</text>
+<circle cx="713.8" cy="805.0" r="9" fill="none" stroke="rgb(44,150,44)" stroke-width="4"/>
+<text x="732.8" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">robot A</text>
+<circle cx="837.0" cy="805.0" r="9" fill="none" stroke="rgb(148,103,189)" stroke-width="4"/>
+<text x="856.0" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">robot B</text>
 <text x="34.0" y="846.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">A position within 2.5 m of A's start or goal would be dropped (none here).</text>
 </svg>

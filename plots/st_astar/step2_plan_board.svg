@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="864" viewBox="0 0 1340 864">
+<rect width="100%" height="100%" fill="white"/>
+<defs><clipPath id="map"><rect x="30" y="142.0" width="900.0" height="630.0"/></clipPath></defs>
+<text x="30.0" y="44.0" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="rgb(31,42,68)">Step 2.</text>
+<text x="134.0" y="44.0" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="rgb(31,42,68)">What A reads from the plan board</text>
+<text x="30.0" y="80.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">B posted its path with a time at every point (distance from B's start / 1.6 m/s). A reads it at t = 0 s,</text>
+<text x="30.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">so A knows where B will be at any time: the point of that time on B's path (interpolated).</text>
+<g clip-path="url(#map)">
+<rect x="120.0" y="524.5" width="337.5" height="292.5" rx="45.0" fill="rgb(230,230,230)"/>
+<rect x="502.5" y="524.5" width="337.5" height="292.5" rx="45.0" fill="rgb(230,230,230)"/>
+<rect x="120.0" y="232.0" width="337.5" height="247.5" rx="45.0" fill="rgb(230,230,230)"/>
+<rect x="502.5" y="232.0" width="337.5" height="247.5" rx="45.0" fill="rgb(230,230,230)"/>
+<rect x="165.0" y="569.5" width="247.5" height="202.5" fill="rgb(20,20,40)"/>
+<rect x="547.5" y="569.5" width="247.5" height="202.5" fill="rgb(20,20,40)"/>
+<rect x="165.0" y="277.0" width="247.5" height="157.5" fill="rgb(20,20,40)"/>
+<rect x="547.5" y="277.0" width="247.5" height="157.5" fill="rgb(20,20,40)"/>
+</g>
+<rect x="30" y="142.0" width="900.0" height="630.0" fill="none" stroke="rgb(20,20,40)" stroke-width="2"/>
+<circle cx="868.1" cy="496.4" r="22.5" fill="none" stroke="rgb(44,150,44)" stroke-width="2"/>
+<circle cx="485.6" cy="721.4" r="22.5" fill="none" stroke="rgb(148,103,189)" stroke-width="2"/>
+<text x="896.9" y="548.4" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="end" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">goal A</text>
+<text x="896.9" y="548.4" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="end" fill="rgb(20,90,20)">goal A</text>
+<text x="511.6" y="728.4" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">goal B</text>
+<text x="511.6" y="728.4" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(90,50,130)">goal B</text>
+<circle cx="485.6" cy="192.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="203.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="215.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="226.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="237.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="248.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="260.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="271.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="282.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="293.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="305.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="316.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="327.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="338.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="350.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="361.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="372.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="383.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="395.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="406.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="417.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="428.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="440.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="451.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="462.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="473.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="485.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="496.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="507.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="518.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="530.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="541.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="552.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="563.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="575.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="586.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="597.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="608.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="620.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="631.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="642.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="653.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="665.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="676.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="687.6" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="698.9" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="710.1" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="485.6" cy="721.4" r="2.2" fill="rgba(148,103,189,0.45)" stroke="none" stroke-width="0.0"/>
+<circle cx="103.1" cy="496.4" r="40.0" fill="none" stroke="rgb(44,150,44)" stroke-width="10"/>
+<polygon points="121.1,446.9 121.1,464.9 85.1,464.9 85.1,446.9" fill="rgb(44,150,44)"/>
+<polygon points="121.1,527.9 121.1,545.9 85.1,545.9 85.1,527.9" fill="rgb(44,150,44)"/>
+<circle cx="485.6" cy="192.6" r="40.0" fill="none" stroke="rgb(148,103,189)" stroke-width="10"/>
+<polygon points="535.1,210.6 517.1,210.6 517.1,174.6 535.1,174.6" fill="rgb(148,103,189)"/>
+<polygon points="454.1,210.6 436.1,210.6 436.1,174.6 454.1,174.6" fill="rgb(148,103,189)"/>
+<text x="103.1" y="571.4" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">A</text>
+<text x="103.1" y="571.4" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="rgb(20,90,20)">A</text>
+<text x="430.6" y="200.6" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="end" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">B</text>
+<text x="430.6" y="200.6" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">B</text>
+<circle cx="485.6" cy="264.6" r="6.0" fill="white" stroke="rgb(148,103,189)" stroke-width="3"/>
+<text x="499.6" y="271.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">1 s</text>
+<text x="499.6" y="271.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="rgb(148,103,189)">1 s</text>
+<circle cx="485.6" cy="336.6" r="6.0" fill="white" stroke="rgb(148,103,189)" stroke-width="3"/>
+<text x="499.6" y="343.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">2 s</text>
+<text x="499.6" y="343.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="rgb(148,103,189)">2 s</text>
+<circle cx="485.6" cy="408.6" r="6.0" fill="white" stroke="rgb(148,103,189)" stroke-width="3"/>
+<text x="499.6" y="415.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">3 s</text>
+<text x="499.6" y="415.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="rgb(148,103,189)">3 s</text>
+<circle cx="485.6" cy="480.6" r="6.0" fill="white" stroke="rgb(148,103,189)" stroke-width="3"/>
+<text x="499.6" y="487.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">4 s</text>
+<text x="499.6" y="487.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="rgb(148,103,189)">4 s</text>
+<circle cx="485.6" cy="552.6" r="6.0" fill="white" stroke="rgb(148,103,189)" stroke-width="3"/>
+<text x="499.6" y="559.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">5 s</text>
+<text x="499.6" y="559.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="rgb(148,103,189)">5 s</text>
+<circle cx="485.6" cy="624.6" r="6.0" fill="white" stroke="rgb(148,103,189)" stroke-width="3"/>
+<text x="499.6" y="631.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">6 s</text>
+<text x="499.6" y="631.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="rgb(148,103,189)">6 s</text>
+<circle cx="485.6" cy="696.6" r="6.0" fill="white" stroke="rgb(148,103,189)" stroke-width="3"/>
+<text x="499.6" y="703.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">7 s</text>
+<text x="499.6" y="703.6" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="rgb(148,103,189)">7 s</text>
+<text x="459.6" y="728.4" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="end" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">7.34 s</text>
+<text x="459.6" y="728.4" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">7.34 s</text>
+<circle cx="485.6" cy="480.6" r="43.0" fill="rgba(148,103,189,0.10)" stroke="rgb(148,103,189)" stroke-width="4" stroke-dasharray="10 7"/>
+<text x="428.6" y="486.6" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="end" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">B at 4.00 s (predicted)</text>
+<text x="428.6" y="486.6" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">B at 4.00 s (predicted)</text>
+<text x="42.0" y="186.0" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="normal" text-anchor="start" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">Time: 0.0 s</text>
+<text x="42.0" y="186.0" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="normal" text-anchor="start" fill="rgb(20,20,40)">Time: 0.0 s</text>
+<circle cx="36" cy="805.0" r="2.3" fill="rgb(148,103,189)"/>
+<circle cx="42" cy="805.0" r="2.3" fill="rgb(148,103,189)"/>
+<circle cx="48" cy="805.0" r="2.3" fill="rgb(148,103,189)"/>
+<circle cx="54" cy="805.0" r="2.3" fill="rgb(148,103,189)"/>
+<text x="64.0" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">B's path on the board</text>
+<circle cx="302.6" cy="805.0" r="6" fill="white" stroke="rgb(148,103,189)" stroke-width="3"/>
+<text x="321.6" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">B every 1 s (predicted)</text>
+<circle cx="579.4" cy="805.0" r="9" fill="rgba(148,103,189,0.10)" stroke="rgb(148,103,189)" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="598.4" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">B at 4.00 s (predicted)</text>
+<circle cx="856.1999999999999" cy="805.0" r="9" fill="none" stroke="rgb(44,150,44)" stroke-width="4"/>
+<text x="875.2" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">robot A</text>
+<rect x="964.0" y="142.0" width="356.0" height="630.0" rx="10" fill="rgba(148,103,189,0.05)" stroke="rgba(148,103,189,0.60)" stroke-width="2"/>
+<text x="982.0" y="178.0" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="start" fill="rgb(31,42,68)">Plan board</text>
+<text x="982.0" y="204.0" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="rgb(110,118,135)">B's message, posted at 0.0 s (48 points)</text>
+<text x="1004.0" y="242.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(31,42,68)">k</text>
+<text x="1094.0" y="242.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(31,42,68)">t [s]</text>
+<text x="1189.0" y="242.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(31,42,68)">x [m]</text>
+<text x="1284.0" y="242.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(31,42,68)">y [m]</text>
+<line x1="978.0" y1="251.0" x2="1306.0" y2="251.0" stroke="rgba(31,42,68,0.40)"/>
+<text x="1004.0" y="271.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">0</text>
+<text x="1094.0" y="271.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">0.00</text>
+<text x="1189.0" y="271.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">10.125</text>
+<text x="1284.0" y="271.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">12.875</text>
+<text x="1004.0" y="300.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">1</text>
+<text x="1094.0" y="300.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">0.16</text>
+<text x="1189.0" y="300.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">10.125</text>
+<text x="1284.0" y="300.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">12.625</text>
+<text x="1004.0" y="329.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">2</text>
+<text x="1094.0" y="329.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">0.31</text>
+<text x="1189.0" y="329.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">10.125</text>
+<text x="1284.0" y="329.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">12.375</text>
+<text x="1124.0" y="354.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="middle" fill="rgb(110,118,135)">⋮</text>
+<text x="1004.0" y="387.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">24</text>
+<text x="1094.0" y="387.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">3.75</text>
+<text x="1189.0" y="387.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">10.125</text>
+<text x="1284.0" y="387.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">6.875</text>
+<rect x="974.0" y="395.0" width="336.0" height="28" rx="5" fill="rgba(148,103,189,0.18)"/>
+<text x="1004.0" y="416.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">25</text>
+<text x="1094.0" y="416.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">3.91</text>
+<text x="1189.0" y="416.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">10.125</text>
+<text x="1284.0" y="416.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">6.625</text>
+<rect x="974.0" y="424.0" width="336.0" height="28" rx="5" fill="rgba(148,103,189,0.18)"/>
+<text x="1004.0" y="445.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">26</text>
+<text x="1094.0" y="445.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">4.06</text>
+<text x="1189.0" y="445.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">10.125</text>
+<text x="1284.0" y="445.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="end" fill="rgb(90,50,130)">6.375</text>
+<text x="1004.0" y="474.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">27</text>
+<text x="1094.0" y="474.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">4.22</text>
+<text x="1189.0" y="474.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">10.125</text>
+<text x="1284.0" y="474.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">6.125</text>
+<text x="1124.0" y="499.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="middle" fill="rgb(110,118,135)">⋮</text>
+<text x="1004.0" y="532.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">47</text>
+<text x="1094.0" y="532.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">7.34</text>
+<text x="1189.0" y="532.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">10.125</text>
+<text x="1284.0" y="532.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="rgb(31,42,68)">1.125</text>
+<text x="982.0" y="584.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="rgb(90,50,130)">Where is B at 4.00 s (predicted)?</text>
+<text x="982.0" y="611.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">3.91 ≤ 4.00 ≤ 4.06: between k = 25 and 26</text>
+<text x="982.0" y="638.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">f = (4.00 − 3.91) / (4.06 − 3.91) = 0.6</text>
+<text x="982.0" y="665.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">y = 6.625 + 0.6 × (6.375 − 6.625)</text>
+<text x="982.0" y="692.0" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="rgb(90,50,130)">→ y = 6.475 m: B at (10.125, 6.475)</text>
+</svg>

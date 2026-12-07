@@ -14,6 +14,7 @@ import argparse
 import ctypes
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -50,6 +51,8 @@ class Raster:
         self.cairo.cairo_image_surface_create.restype = vp
         self.cairo.cairo_create.restype = vp
         self.cairo.cairo_create.argtypes = [vp]
+        self.cairo.cairo_set_source_rgb.argtypes = [vp, ctypes.c_double, ctypes.c_double, ctypes.c_double]
+        self.cairo.cairo_paint.argtypes = [vp]
         self.cairo.cairo_image_surface_get_data.restype = vp
         self.cairo.cairo_image_surface_get_data.argtypes = [vp]
         self.cairo.cairo_image_surface_get_stride.argtypes = [vp]
@@ -65,6 +68,8 @@ class Raster:
             raise RuntimeError("librsvg could not parse a frame")
         surf = self.cairo.cairo_image_surface_create(0, W, H)  # ARGB32
         cr = self.cairo.cairo_create(surf)
+        self.cairo.cairo_set_source_rgb(cr, 1.0, 1.0, 1.0)  # white behind a document narrower than the frame
+        self.cairo.cairo_paint(cr)
         if not self.rsvg.rsvg_handle_render_document(handle, cr, ctypes.byref(_Rect(0, 0, W, H)), None):
             raise RuntimeError("librsvg could not render a frame")
         self.cairo.cairo_surface_flush(surf)
@@ -92,15 +97,23 @@ class Video:
              "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", path], stdin=subprocess.PIPE)
         self.last = None
 
-    def frame(self, s: Svg, n: int = 1) -> None:
-        img = self.raster(s.document((W, H)))
+    def frame(self, s: Svg, n: int = 1, size: Optional[Tuple[int, int]] = None, view=None) -> None:
+        """
+        size: the document's own size if it is not the frame's (librsvg fits it into the frame);
+        view: (x, y, w, h) of the document shown in the frame, w / h = W / H (a zoom)
+        """
+        doc = s.document(size or (W, H))
+        if view is not None:
+            doc = re.sub(r'width="[^"]*" height="[^"]*" viewBox="[^"]*"',
+                         f'width="{W}" height="{H}" viewBox="{" ".join(f"{v:.2f}" for v in view)}"', doc, count=1)
+        img = self.raster(doc)
         for _ in range(n):
             self.proc.stdin.write(img.tobytes())
         self.frames += n
         self.last = img
 
-    def hold(self, s: Svg, seconds: float) -> None:
-        self.frame(s, max(1, round(seconds * FPS)))
+    def hold(self, s: Svg, seconds: float, size: Optional[Tuple[int, int]] = None, view=None) -> None:
+        self.frame(s, max(1, round(seconds * FPS)), size, view)
         self.still()
 
     def anim(self, seconds: float, draw: Callable[[float], Svg]) -> None:
@@ -438,6 +451,26 @@ def cut(rd, tau: float):
     return dict(path=p, times=t)
 
 
+def zoom(view, size):
+    """
+    view (x, y, w, h) grown to the frame's aspect ratio around its center
+    """
+    x, y, w, h = view
+    w2, h2 = max(w, h * W / H), max(h, w * H / W)
+    return x - (w2 - w) / 2, y - (h2 - h) / 2, w2, h2
+
+
+def board_views(size):
+    """
+    the zooms of the plan board scene: (from, to, hold seconds)
+    """
+    full = zoom((0, 0, *size), size)
+    left = zoom((0, 0, st.CANVAS_W, size[1]), size)
+    pad = 24
+    panel = zoom((st.CANVAS_W + 4 - pad, Y(H_MAP) - pad, st.BOARD_W - 24 + 2 * pad, m(H_MAP) + 2 * pad), size)
+    return [(full, left, 4.5), (left, panel, 7)]
+
+
 def st_video(out: str, stills: Optional[str]) -> None:
     rd = space_time()[-1]
     path, times, waits = rd["path"], rd["times"], rd["waits"]
@@ -467,6 +500,16 @@ def st_video(out: str, stills: Optional[str]) -> None:
     v.anim(3, lambda u: st.build_step1(col, u))
     v.anim(3, lambda u: st.build_step1(col, 1 - u))
 
+    # step 2: what A reads from the plan board; wider than the frame, so: all of it, the map at full size, the board
+    board, size = st.build_step2_board(), (st.CANVAS_W + st.BOARD_W, st.CANVAS_H)
+    v.hold(board, 3, size)
+    for a, b, seconds in board_views(size):
+        n = round(1.2 * FPS)
+        for k in range(n):
+            e = (k / (n - 1)) ** 2 * (3 - 2 * k / (n - 1))  # eased
+            v.frame(board, 1, size, tuple(p + (q - p) * e for p, q in zip(a, b)))
+        v.hold(board, seconds, size, b)
+
     # step 2a: the time window of bin 4 and B's positions in it; 2b: their discs; 2c: the blocked cells
     n_samples = len(st.bin_samples(st.STEP2_BIN))
     v.hold(st.build_step2a(rd, n_shown=0), 2)
@@ -484,8 +527,8 @@ def st_video(out: str, stills: Optional[str]) -> None:
         lst = rd["bin_discs"][b]
         s = Svg()
         header(s, "2d", "Every bin the same way, one after the other",
-               "Bin b is blocked by B's predicted positions at u = b − 0.25, b, …, b + 1.25 s (0.25 s apart, 7 positions),",
-               f"i.e. b − {WINDOW:g} < u < b + 1 + {WINDOW:g}: the bin itself ± {WINDOW:g} s.")
+               "Bin b is blocked by B's predicted positions from b − 0.25 to b + 1.25 s (0.25 s apart, 7 positions):",
+               f"the bin itself ± {WINDOW:g} s.")
         scene(s)
         draw_dots(s, B_PATH, PURPLE, alpha=0.45)
         draw_discs(s, [d["c"] for d in lst])
@@ -519,7 +562,35 @@ def st_video(out: str, stills: Optional[str]) -> None:
     v.anim(8, lambda u: build_step4(rd, w0, max(1, int(round(u * n_exp)))))
     v.hold(build_step4(rd, w0), 3)
 
-    # step 5: trace back (2D)
+    # step 5: A's row over time (the 2d stack cut along A's row), A's plan drawn as time goes on
+    v.anim(6, lambda u: st.build_step5_row(rd, u * times[-1]))
+    v.hold(st.build_step5_row(rd), 3.5)
+
+    # step 5 (3D): A's path in space and time
+    def s5b(tau: float, turn: float = 0.0) -> Svg:
+        s = Svg()
+        header(s, 5, "Trace back (in space and time)",
+               "A's path climbs in time; where it goes straight up, A stays in its cell (a wait).",
+               f"It waits below B's blocked cells and crosses after B has passed ({wait_total:.2f} s of waiting).")
+        P = Proj(VIEW[0] - 22 * turn, VIEW[1], VIEW[2], BOX3, CORNERS3)
+        floor_3d(s, P, path)
+        time_axis(s, P)
+        paint(s, slabs(P, rd["bin_discs"]) + b_line_until(P, NUM_BINS) + a_line(P, cut(rd, tau)))
+        if tau >= times[-1]:
+            end = P(*path[-1], times[-1])
+            s.text(end[0] + 10, end[1] - 8, f"A arrives, {rd['arrive']:.2f} s", size=18, color=DARKGREEN, weight="bold")
+        if tau >= waits[0]["start"]:
+            q = P(*waits[0]["p"], waits[0]["start"])
+            s.text(q[0] - 12, q[1] + 4, "wait", size=18, color=WAIT_TEXT, anchor="end", weight="bold")
+        legend3(s, [("line", GREEN, "A over time"), ("line", AMBER, "A waits"), ("line", PURPLE, "B over time (predicted)"),
+                    ("slab", DISC_RED, "blocked in a bin")])
+        return s
+
+    v.anim(5, lambda u: s5b(u * times[-1]))
+    v.anim(3, lambda u: s5b(times[-1], u))
+    v.anim(3, lambda u: s5b(times[-1], 1 - u))
+
+    # step 5 (2D): trace back on the map
     def s5(u: float, rings: bool = False) -> Svg:
         s = Svg()
         header(s, 5, "Trace back from the goal: a repeated cell is a wait",
@@ -550,30 +621,6 @@ def st_video(out: str, stills: Optional[str]) -> None:
 
     v.anim(3, s5)
     v.hold(s5(1, True), 3)
-
-    # step 5 (3D): A's path in space and time
-    def s5b(tau: float, turn: float = 0.0) -> Svg:
-        s = Svg()
-        header(s, 5, "Trace back (in space and time)",
-               "A's path climbs in time; where it goes straight up, A stays in its cell (a wait).",
-               f"It waits below B's blocked cells and crosses after B has passed ({wait_total:.2f} s of waiting).")
-        P = Proj(VIEW[0] - 22 * turn, VIEW[1], VIEW[2], BOX3, CORNERS3)
-        floor_3d(s, P, path)
-        time_axis(s, P)
-        paint(s, slabs(P, rd["bin_discs"]) + b_line_until(P, NUM_BINS) + a_line(P, cut(rd, tau)))
-        if tau >= times[-1]:
-            end = P(*path[-1], times[-1])
-            s.text(end[0] + 10, end[1] - 8, f"A arrives, {rd['arrive']:.2f} s", size=18, color=DARKGREEN, weight="bold")
-        if tau >= waits[0]["start"]:
-            q = P(*waits[0]["p"], waits[0]["start"])
-            s.text(q[0] - 12, q[1] + 4, "wait", size=18, color=WAIT_TEXT, anchor="end", weight="bold")
-        legend3(s, [("line", GREEN, "A over time"), ("line", AMBER, "A waits"), ("line", PURPLE, "B over time (predicted)"),
-                    ("slab", DISC_RED, "blocked in a bin")])
-        return s
-
-    v.anim(5, lambda u: s5b(u * times[-1]))
-    v.anim(3, lambda u: s5b(times[-1], u))
-    v.anim(3, lambda u: s5b(times[-1], 1 - u))
 
     # step 6: the judge
     def s6(tau: float, done: bool = False) -> Svg:
