@@ -25,8 +25,10 @@
       timed_dijkstra_ablation  8 robots, merit, 1.6 m/s, dj: dijkstra plain/timed x dwa_rules none/all
       replan_rules             the token replaced by when2replan's methods (RULES), 4/6/8 robots, 1.6 m/s, sj054 and dj,
                                seeds 0-19, against merit and rr of planner_compare
-      plan_timing              merit and RULES as replan_rules, run again with the time of the global planning per
-                               robot (plan_timing in the runs: replan / bid / reset plans, rl's decisions)
+      plan_timing              merit, rr and RULES as replan_rules, run again with the time of the global planning
+                               per robot (plan_timing in the runs: replan / bid / reset plans, rl's decisions)
+      random_t15, random_t20   distance, time, rl, merit and rr as replan_rules on random start/goal: seed k runs set
+                               k of SCENARIO_DIRS (min travel 15 / 20 m), 4/6/8 robots, sj054 and dj, seeds 0-19
     A configuration that another study already has (SAME_AS) is not run again, the summary reads it from there.
 
     Outputs of a study:
@@ -65,10 +67,17 @@ MODES = ["sj054", "sj18", "st", "dj"]
 OPTIONS = ["speed", "s20", "measured", "tracker"]
 TOKENS = ["merit", "rr"]
 RULES = ["rl", "time", "stuck", "distance", "random"]
+# random start/goal sets of experiments/make_random_scenarios.py, the minimum travel 15 m / 20 m
+SCENARIO_DIRS = {f"t{t}": f"config/scenario/sixteen_pillar/multi_robot_random_t{t}" for t in (15, 20)}
+RANDOM_METHODS = ["distance", "time", "rl", "merit", "rr"]
 
 
-def config(token="merit", mode="sj054", option="speed", robots=8, dwa_rules="all", dijkstra="timed") -> dict:
-    return dict(token=token, mode=mode, option=option, num_robots=robots, dwa_rules=dwa_rules, dijkstra=dijkstra)
+def config(token="merit", mode="sj054", option="speed", robots=8, dwa_rules="all", dijkstra="timed",
+           scenarios=None) -> dict:
+    c = dict(token=token, mode=mode, option=option, num_robots=robots, dwa_rules=dwa_rules, dijkstra=dijkstra)
+    if scenarios is not None:
+        c["scenarios"] = scenarios  # random start/goal: set k of SCENARIO_DIRS[scenarios] for seed k
+    return c
 
 
 def _planner_compare() -> dict:
@@ -102,11 +111,19 @@ STUDIES = {
     # the replan_rules runs again, merit first, with the time of the global planning (token_replan.PlanTimer) in the
     # runs; run on the P-cores alone (taskset -c 0-7 --workers 8): the E-cores are slower and would mix in
     "plan_timing": dict(
-        configs={f"{t}/{m}_speed_n{n}": config(t, m, "speed", n) for t in ["merit"] + RULES for m in ("sj054", "dj")
+        configs={f"{t}/{m}_speed_n{n}": config(t, m, "speed", n) for t in TOKENS + RULES for m in ("sj054", "dj")
                  for n in (4, 6, 8)},
         seeds=list(range(20)),
         pairs=[(f"{t}/{m}_speed_n{n}", f"merit/{m}_speed_n{n}") for m in ("sj054", "dj") for n in (4, 6, 8)
-               for t in RULES]),
+               for t in RULES + ["rr"]]),
+    # replan_rules' five methods (RANDOM_METHODS) on random start/goal: seed k runs set k of the 20 sets per robot count,
+    # so every seed is a different situation (on the fixed swap the seed only changes the ties and the token's draws)
+    **{f"random_{s}": dict(
+        configs={f"{t}/{m}_speed_n{n}": config(t, m, "speed", n, scenarios=s) for t in RANDOM_METHODS
+                 for m in ("sj054", "dj") for n in (4, 6, 8)},
+        seeds=list(range(20)),
+        pairs=[(f"{t}/{m}_speed_n{n}", f"merit/{m}_speed_n{n}") for m in ("sj054", "dj") for n in (4, 6, 8)
+               for t in RANDOM_METHODS if t != "merit"]) for s in SCENARIO_DIRS},
 }
 # configurations run once, read by the other studies
 SAME_AS = {
@@ -181,13 +198,18 @@ def run_one(study: str, name: str, seed: int, video: bool = False) -> str:
     if os.path.exists(compact) and not video:
         return f"skip {study} {name} {seed}"
     apply_switches(c)
-    from experiments.token_replan import run_variant
+    from experiments.token_replan import run_variant, scenario_set
 
     variant, speed, timing, planner = run_args(c)
+    scenarios = None
+    if "scenarios" in c:
+        scenarios = scenario_set(os.path.join(SCENARIO_DIRS[c["scenarios"]], f"n{c['num_robots']}", f"set{seed:02d}"),
+                                 c["num_robots"])
     raw = os.path.join(base, "raw", name) if not video else os.path.join(base, f"seed{seed}", name.replace("/", "_"))
     printed = io.StringIO()
     with contextlib.redirect_stdout(printed):
-        run_variant(variant, seed, raw, c["num_robots"], video, speed=speed, timing=timing, planner=planner)
+        run_variant(variant, seed, raw, c["num_robots"], video, speed=speed, timing=timing, planner=planner,
+                    scenarios=scenarios)
     text = printed.getvalue()
     with open(os.path.join(raw, "results", f"{variant}_seed{seed}.yaml")) as f:
         res = yaml.safe_load(f)

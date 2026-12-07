@@ -121,6 +121,120 @@ configs:
     time: 36.52875
     replans: 804
     repairs: 28726
+  rr/sj054_speed_n4:
+    token: rr
+    mode: sj054
+    option: speed
+    num_robots: 4
+    dwa_rules: all
+    dijkstra: timed
+    runs: 20
+    robots_total: 80
+    distinct_runs: 19
+    goal: 77
+    timeout: 1
+    stop_robot: 2
+    stop_static: 0
+    contact_runs: 1
+    contact_min_dist: 1.759
+    time: 24.68
+    replans: 262
+    repairs: 0
+  rr/sj054_speed_n6:
+    token: rr
+    mode: sj054
+    option: speed
+    num_robots: 6
+    dwa_rules: all
+    dijkstra: timed
+    runs: 20
+    robots_total: 120
+    distinct_runs: 20
+    goal: 119
+    timeout: 1
+    stop_robot: 0
+    stop_static: 0
+    contact_runs: 0
+    contact_min_dist: null
+    time: 28.051666666666666
+    replans: 469
+    repairs: 0
+  rr/sj054_speed_n8:
+    token: rr
+    mode: sj054
+    option: speed
+    num_robots: 8
+    dwa_rules: all
+    dijkstra: timed
+    runs: 20
+    robots_total: 160
+    distinct_runs: 20
+    goal: 149
+    timeout: 11
+    stop_robot: 0
+    stop_static: 0
+    contact_runs: 0
+    contact_min_dist: null
+    time: 30.010625000000005
+    replans: 577
+    repairs: 0
+  rr/dj_speed_n4:
+    token: rr
+    mode: dj
+    option: speed
+    num_robots: 4
+    dwa_rules: all
+    dijkstra: timed
+    runs: 20
+    robots_total: 80
+    distinct_runs: 19
+    goal: 79
+    timeout: 0
+    stop_robot: 0
+    stop_static: 1
+    contact_runs: 0
+    contact_min_dist: null
+    time: 22.595000000000002
+    replans: 256
+    repairs: 1248
+  rr/dj_speed_n6:
+    token: rr
+    mode: dj
+    option: speed
+    num_robots: 6
+    dwa_rules: all
+    dijkstra: timed
+    runs: 20
+    robots_total: 120
+    distinct_runs: 20
+    goal: 112
+    timeout: 8
+    stop_robot: 0
+    stop_static: 0
+    contact_runs: 0
+    contact_min_dist: null
+    time: 31.302500000000002
+    replans: 537
+    repairs: 11190
+  rr/dj_speed_n8:
+    token: rr
+    mode: dj
+    option: speed
+    num_robots: 8
+    dwa_rules: all
+    dijkstra: timed
+    runs: 20
+    robots_total: 160
+    distinct_runs: 20
+    goal: 149
+    timeout: 11
+    stop_robot: 0
+    stop_static: 0
+    contact_runs: 1
+    contact_min_dist: 1.987
+    time: 30.003750000000004
+    replans: 697
+    repairs: 18164
   rl/sj054_speed_n4:
     token: rl
     mode: sj054
@@ -727,6 +841,13 @@ pairs:
     faster: 2
     slower: 18
     sign_p: 0.0004024505615234375
+  rr/sj054_speed_n4 - merit/sj054_speed_n4:
+    samples: 20
+    mean: -4.034999999999998
+    ci95: 4.088331300562357
+    faster: 19
+    slower: 1
+    sign_p: 4.00543212890625e-05
   rl/sj054_speed_n6 - merit/sj054_speed_n6:
     samples: 20
     mean: -4.737499999999999
@@ -762,6 +883,13 @@ pairs:
     faster: 1
     slower: 19
     sign_p: 4.00543212890625e-05
+  rr/sj054_speed_n6 - merit/sj054_speed_n6:
+    samples: 20
+    mean: 1.934166666666668
+    ci95: 1.0527629762449129
+    faster: 5
+    slower: 15
+    sign_p: 0.04138946533203125
   rl/sj054_speed_n8 - merit/sj054_speed_n8:
     samples: 20
     mean: -1.3456249999999979
@@ -797,6 +925,13 @@ pairs:
     faster: 0
     slower: 20
     sign_p: 1.9073486328125e-06
+  rr/sj054_speed_n8 - merit/sj054_speed_n8:
+    samples: 20
+    mean: 2.8775
+    ci95: 1.2339415875879
+    faster: 4
+    slower: 16
+    sign_p: 0.01181793212890625
   rl/dj_speed_n4 - merit/dj_speed_n4:
     samples: 20
     mean: -0.7899999999999989
@@ -831,6 +966,13 @@ pairs:
     ci95: 3.782756571880519
     faster: 0
     slower: 20
+    sign_p: 1.9073486328125e-06
+  rr/dj_speed_n4 - merit/dj_speed_n4:
+    samples: 20
+    mean: -4.764999999999999
+    ci95: 1.2532611195134915
+    faster: 20
+    slower: 0
     sign_p: 1.9073486328125e-06
   rl/dj_speed_n6 - merit/dj_speed_n6:
     samples: 20
@@ -867,6 +1009,13 @@ pairs:
     faster: 0
     slower: 20
     sign_p: 1.9073486328125e-06
+  rr/dj_speed_n6 - merit/dj_speed_n6:
+    samples: 20
+    mean: 7.57
+    ci95: 1.5556198175030373
+    faster: 1
+    slower: 19
+    sign_p: 4.00543212890625e-05
   rl/dj_speed_n8 - merit/dj_speed_n8:
     samples: 20
     mean: -1.5087499999999996
@@ -902,3 +1051,10 @@ pairs:
     faster: 1
     slower: 19
     sign_p: 4.00543212890625e-05
+  rr/dj_speed_n8 - merit/dj_speed_n8:
+    samples: 20
+    mean: -6.524999999999999
+    ci95: 2.847377908523448
+    faster: 17
+    slower: 3
+    sign_p: 0.0025768280029296875

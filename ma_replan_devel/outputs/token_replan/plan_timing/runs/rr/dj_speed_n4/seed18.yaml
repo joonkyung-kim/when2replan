@@ -1,0 +1,115 @@
+token: rr
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 18
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.200000000000003
+  replans: 2
+  min_dist: 3.6494686488245476
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.95
+      cpu_ms: 13.95
+      max_wall_ms: 10.28
+    bid:
+      calls: 20
+      wall_ms: 223.4
+      cpu_ms: 223.39
+      max_wall_ms: 41.41
+    replan:
+      calls: 1
+      wall_ms: 28.3
+      cpu_ms: 28.3
+      max_wall_ms: 28.3
+- robot: 1
+  outcome: goal
+  time: 22.3
+  replans: 3
+  min_dist: 3.6494686488245476
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.03
+      cpu_ms: 15.03
+      max_wall_ms: 10.96
+    bid:
+      calls: 22
+      wall_ms: 374.2
+      cpu_ms: 374.2
+      max_wall_ms: 79.36
+    replan:
+      calls: 2
+      wall_ms: 58.32
+      cpu_ms: 58.32
+      max_wall_ms: 42.77
+- robot: 2
+  outcome: goal
+  time: 19.400000000000002
+  replans: 3
+  min_dist: 4.074455839278894
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.89
+      cpu_ms: 14.89
+      max_wall_ms: 10.77
+    bid:
+      calls: 19
+      wall_ms: 199.86
+      cpu_ms: 199.85
+      max_wall_ms: 42.81
+    replan:
+      calls: 2
+      wall_ms: 20.73
+      cpu_ms: 20.73
+      max_wall_ms: 16.78
+- robot: 3
+  outcome: goal
+  time: 18.7
+  replans: 4
+  min_dist: 4.074455839278894
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.97
+      cpu_ms: 14.97
+      max_wall_ms: 10.87
+    bid:
+      calls: 18
+      wall_ms: 501.61
+      cpu_ms: 501.55
+      max_wall_ms: 383.07
+    replan:
+      calls: 3
+      wall_ms: 12.47
+      cpu_ms: 12.47
+      max_wall_ms: 4.5
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 14
+- 24
+- 11
+- 6

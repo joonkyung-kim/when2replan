@@ -1,0 +1,18 @@
+# random start/goal set 1 of 6 robots, robot 0 (experiments/make_random_scenarios.py, min travel 15 m, seed 8027)
+name: sixteen_pillar_multi_robot_random_n6_set01_0
+known_static_map: maps/sixteen_pillar
+random_map_mode: true
+min_path_length_ratio: 0.0
+start_pose_type: specified
+start_pose:
+  x: 5.89
+  y: 14.02
+  yaw: 0.305
+goal_pose_type: specified
+goal_pose:
+  x: 20.64
+  y: 18.66
+  yaw: 0.305
+moving_obstacles:
+  type: all
+  candidates: []

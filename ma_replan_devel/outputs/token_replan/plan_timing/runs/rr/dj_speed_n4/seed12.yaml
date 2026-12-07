@@ -1,0 +1,115 @@
+token: rr
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 12
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.200000000000003
+  replans: 2
+  min_dist: 3.7991242360945208
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.06
+      cpu_ms: 14.06
+      max_wall_ms: 10.41
+    bid:
+      calls: 20
+      wall_ms: 224.89
+      cpu_ms: 224.88
+      max_wall_ms: 29.01
+    replan:
+      calls: 1
+      wall_ms: 28.31
+      cpu_ms: 28.31
+      max_wall_ms: 28.31
+- robot: 1
+  outcome: goal
+  time: 22.900000000000002
+  replans: 4
+  min_dist: 3.7991242360945208
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.03
+      cpu_ms: 15.03
+      max_wall_ms: 10.99
+    bid:
+      calls: 22
+      wall_ms: 386.69
+      cpu_ms: 386.67
+      max_wall_ms: 55.44
+    replan:
+      calls: 3
+      wall_ms: 62.73
+      cpu_ms: 62.73
+      max_wall_ms: 43.13
+- robot: 2
+  outcome: goal
+  time: 20.700000000000003
+  replans: 3
+  min_dist: 4.999384866511491
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.9
+      cpu_ms: 14.9
+      max_wall_ms: 10.79
+    bid:
+      calls: 20
+      wall_ms: 301.51
+      cpu_ms: 301.46
+      max_wall_ms: 43.63
+    replan:
+      calls: 2
+      wall_ms: 44.68
+      cpu_ms: 44.68
+      max_wall_ms: 27.81
+- robot: 3
+  outcome: goal
+  time: 20.8
+  replans: 3
+  min_dist: 4.999384866511491
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 155.0
+      cpu_ms: 154.83
+      max_wall_ms: 101.31
+    bid:
+      calls: 20
+      wall_ms: 187.84
+      cpu_ms: 187.83
+      max_wall_ms: 29.62
+    replan:
+      calls: 2
+      wall_ms: 66.72
+      cpu_ms: 66.73
+      max_wall_ms: 50.46
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 14
+- 28
+- 21
+- 10

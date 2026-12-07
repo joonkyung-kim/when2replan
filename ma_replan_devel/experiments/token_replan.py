@@ -59,6 +59,8 @@
     --hold (with --planner spacetime): a robot that does not replan in a cycle and whose first conflict is sooner than
     T_c + T_lat + v_max / a_max stops (a wait of one cycle, apply_waits) if the other robot of the conflict bid more in
     the previous cycle (bid, then robot id): no replan could clear the conflict in time (hold_if_late)
+    --scenario_set DIR: the scenarios of the robots from DIR/robot<i>.yaml (random start/goal sets of
+    experiments/make_random_scenarios.py) instead of the fixed point-symmetric swap
 
     --planner spacetime runs ST + judge (spacetime.JUDGE, the default): the search avoids by the bid's conflict check
     (discs over the check's time window, the plan checked with first_conflict and repaired as TimedDijkstra does, the
@@ -96,7 +98,7 @@ import os
 import pickle
 import threading
 import time
-from typing import Optional
+from typing import List, Optional
 
 import numpy as np
 import yaml
@@ -416,12 +418,20 @@ def run_robot(robot_id, method, committed, env, recorder, planner, token, exchan
         exchanger.release(robot_id)
 
 
+def scenario_set(folder: str, num_robots: int) -> List[str]:
+    """
+    robot0.yaml ... robot<N-1>.yaml of a folder of scenarios (experiments/make_random_scenarios.py)
+    """
+    return [os.path.join(folder, f"robot{i}.yaml") for i in range(num_robots)]
+
+
 def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, video: bool = True,
                 speed: Optional[float] = None, tie_break: Optional[str] = None,
                 timing: Optional[str] = None, positions: Optional[str] = None,
                 planner: Optional[str] = None, dwa: Optional[str] = None, bid: Optional[str] = None,
                 penalty: Optional[str] = None, coordination: Optional[str] = None,
-                order: Optional[str] = None, scan_robots: Optional[str] = None) -> Optional[str]:
+                order: Optional[str] = None, scan_robots: Optional[str] = None,
+                scenarios: Optional[List[str]] = None) -> Optional[str]:
     """
     :param speed: assumed speed along the shared paths instead of shared.SPEED, for this robot's own path too
     :param tie_break: shared.TIE_BREAK instead of the default
@@ -435,6 +445,8 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
         (ma_replan/cell_coordination.py), for every variant
     :param scan_robots: shared.SCAN_ROBOTS, "drop" only with planner "spacetime": the scan points of the other robots
         are taken out of the maps of the global plans
+    :param scenarios: one scenario YAML per robot (relative to ma_replan_devel), None: MULTI_ROBOT_SCENARIOS, the fixed
+        point-symmetric swap (e.g. scenario_set("config/scenario/sixteen_pillar/multi_robot_random_t20/n8/set03", 8))
     """
     if scan_robots not in (None, "keep", "drop"):
         raise ValueError(f"unknown scan_robots {scan_robots}")
@@ -548,7 +560,10 @@ def run_variant(variant: str, seed: int, out_dir: str, num_robots: int = 4, vide
     board = shared.PlanBoard(num_robots, common["control_interval_time"]) if is_shared else None
     clocks = [[0] for _ in range(num_robots)]
     envs, recorders, planners, trackers = [], [], [], []
-    for robot_id, scenario in enumerate(MULTI_ROBOT_SCENARIOS[:num_robots]):
+    scenarios = MULTI_ROBOT_SCENARIOS[:num_robots] if scenarios is None else list(scenarios)
+    if len(scenarios) != num_robots:
+        raise ValueError(f"{len(scenarios)} scenarios for {num_robots} robots")
+    for robot_id, scenario in enumerate(scenarios):
         env = mr.MultiRobotNavigationStackEnv(
             robot_id=robot_id, exchanger=exchanger, strict_robot_collision=False,
             navigation_config=navigation_config, scenario_list=[load_yaml(scenario)], seed=seed,
@@ -829,6 +844,10 @@ def main() -> None:
                         help="with --planner spacetime: without the judge (default: ST + judge, the search avoids by "
                              "the bid's conflict check, the check's window +-0.5 s and the repair limit 4); then the "
                              "window +-1 s and the limit 8, as for Dijkstra")
+    parser.add_argument("--scenario_set", type=str, default=None,
+                        help="a folder with robot0.yaml ... robot<N-1>.yaml (relative to ma_replan_devel), e.g. "
+                             "config/scenario/sixteen_pillar/multi_robot_random_t20/n8/set03; default: the fixed "
+                             "point-symmetric swap")
     parser.add_argument("--hold", action="store_true",
                         help="with --planner spacetime: stop for a cycle when a conflict comes too soon for a replan "
                              "and the other robot has the higher bid (hold_if_late)")
@@ -875,6 +894,8 @@ def main() -> None:
             args.out_dir += f"_latency{args.latency}"
         if args.moving_speed is not None:
             args.out_dir += f"_moving{args.moving_speed:g}"
+        if args.scenario_set is not None:
+            args.out_dir += "_" + "_".join(os.path.normpath(args.scenario_set).split(os.sep)[-3:])
 
     if args.tau is not None:
         os.environ["MA_REPLAN_TAU"] = str(args.tau)
@@ -907,7 +928,8 @@ def main() -> None:
             run_variant,
             [(v, args.seed, args.out_dir, args.robots, not args.no_video, args.speed, args.tie_break, args.timing,
               args.positions, args.planner, args.dwa, args.bid, args.penalty, args.coordination, args.order,
-              args.scan_robots) for v in args.variants],
+              args.scan_robots, None if args.scenario_set is None else scenario_set(args.scenario_set, args.robots))
+             for v in args.variants],
         )
     if not args.no_video and len(videos) in (3, 4):
         save_path = output_file(args.out_dir, "grid", f"grid_{'_'.join(args.variants)}_seed{args.seed}.mp4"

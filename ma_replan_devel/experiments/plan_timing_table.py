@@ -1,11 +1,11 @@
 """
 Markdown tables of docs/results/replan_rules.md (section 8): the global planning time of the plan_timing study
-(token_replan.PlanTimer, P-cores alone), merit and the five replanning rules with TimedDijkstra (dj) and
+(token_replan.PlanTimer, P-cores alone), merit, rr and the five replanning rules with TimedDijkstra (dj) and
 ST-A* + judge (sj054), 4/6/8 robots, seeds 0-19.
-Per configuration, summed over all robots of an episode and averaged over the seeds: the planning time (replans and,
-for merit, the bids), the calls, the RL decisions (model.predict), the first plan of reset, the paired difference to
-merit with the sign test, and per plan the mean, 95th percentile and max with the plans over 1 s (the latency the
-simulation assumes).
+Per configuration, summed over all robots of an episode and averaged over the seeds: the planning time (replans
+and, for merit and rr, the bids), the calls, the RL decisions (model.predict), the first plan of reset, the paired
+difference to merit with the sign test, and per plan the mean, 95th percentile and max with the plans over 1 s (the
+latency the simulation assumes).
 
     python -m experiments.plan_timing_table
 """
@@ -16,8 +16,8 @@ import yaml
 
 from experiments.ablation_sweep import ROOT, sign_p
 
-METHODS = ["merit", "rl", "time", "stuck", "distance", "random"]
-NAMES = dict(merit="merit", rl="RL", time="time", stuck="stuck", distance="distance", random="random")
+METHODS = ["merit", "rr", "rl", "time", "stuck", "distance", "random"]
+NAMES = dict(merit="merit", rr="RR", rl="RL", time="time", stuck="stuck", distance="distance", random="random")
 PLANNERS = dict(dj="DWA + TimedDijkstra", sj054="DWA + ST-A* (+ 판정)")
 SEEDS = range(20)
 DIR = os.path.join(ROOT, "plan_timing")
@@ -69,14 +69,14 @@ def main() -> None:
                     less, more = int((d < 0).sum()), int((d > 0).sum())
                     p = sign_p(less, more)
                     diff = f"{d.mean():+.2f} ({less}:{more}, " + ("p<0.001" if p < 0.001 else f"p={p:.3f}") + ")"
-                bid = (f"{mean(ep, 'bid', 0):.0f}번 {mean(ep, 'bid', 1):.2f} s" if m == "merit" else "–")
+                bid = (f"{mean(ep, 'bid', 0):.0f}번 {mean(ep, 'bid', 1):.2f} s" if m in ("merit", "rr") else "–")
                 decide = f"{mean(ep, 'decide', 1):.2f}" if m == "rl" else "–"
                 print(f"| {n} | {NAMES[m]} | {total.mean():.2f} | {total.mean() / n:.2f} "
                       f"| {mean(ep, 'replan', 0):.0f}번 {mean(ep, 'replan', 1):.2f} s | {bid} | {diff} | {decide} "
                       f"| {plans.mean() * 1:.0f} / {np.percentile(plans, 95):.0f} / {plans.max():.0f} "
                       f"| {int((plans > 1000.0).sum())} / {len(plans)} |")
         print()
-    reset = [mean(load(m, f"{p}_speed_n{n}")[0], "reset", 1) / n for m in ("merit",) for p in PLANNERS for n in (4, 6, 8)]
+    reset = [mean(load("merit", f"{p}_speed_n{n}")[0], "reset", 1) / n for p in PLANNERS for n in (4, 6, 8)]
     print(f"reset (first plan) per robot: {min(reset):.3f}-{max(reset):.3f} s")
 
 

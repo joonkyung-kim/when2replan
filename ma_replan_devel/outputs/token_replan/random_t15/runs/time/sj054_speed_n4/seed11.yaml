@@ -1,0 +1,52 @@
+token: time
+mode: sj054
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+scenarios: t15
+seed: 11
+variant: time_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 12.100000000000001
+  replans: 13
+  min_dist: 4.689593641049056
+- robot: 1
+  outcome: goal
+  time: 17.5
+  replans: 19
+  min_dist: 2.5969127308797075
+- robot: 2
+  outcome: goal
+  time: 14.100000000000001
+  replans: 15
+  min_dist: 3.4867104468590377
+- robot: 3
+  outcome: goal
+  time: 13.0
+  replans: 14
+  min_dist: 2.5969127308797075
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 0
+- 0
+- 0
+- 0

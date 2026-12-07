@@ -1,0 +1,219 @@
+token: rr
+mode: sj054
+option: speed
+num_robots: 8
+dwa_rules: all
+dijkstra: timed
+seed: 8
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 21.8
+  replans: 2
+  min_dist: 3.195401834487555
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.02
+      cpu_ms: 14.02
+      max_wall_ms: 10.36
+    bid:
+      calls: 21
+      wall_ms: 957.43
+      cpu_ms: 957.34
+      max_wall_ms: 232.23
+    replan:
+      calls: 1
+      wall_ms: 104.57
+      cpu_ms: 104.57
+      max_wall_ms: 104.57
+- robot: 1
+  outcome: goal
+  time: 25.0
+  replans: 2
+  min_dist: 2.8886124237589517
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.94
+      cpu_ms: 14.94
+      max_wall_ms: 10.89
+    bid:
+      calls: 24
+      wall_ms: 865.19
+      cpu_ms: 865.16
+      max_wall_ms: 135.91
+    replan:
+      calls: 1
+      wall_ms: 135.82
+      cpu_ms: 135.82
+      max_wall_ms: 135.82
+- robot: 2
+  outcome: goal
+  time: 34.300000000000004
+  replans: 5
+  min_dist: 2.082271920198271
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 19.49
+      cpu_ms: 15.37
+      max_wall_ms: 15.25
+    bid:
+      calls: 34
+      wall_ms: 1902.03
+      cpu_ms: 1901.95
+      max_wall_ms: 463.41
+    replan:
+      calls: 4
+      wall_ms: 145.99
+      cpu_ms: 145.99
+      max_wall_ms: 66.72
+- robot: 3
+  outcome: goal
+  time: 27.6
+  replans: 3
+  min_dist: 2.8886124237589517
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.94
+      cpu_ms: 14.94
+      max_wall_ms: 10.87
+    bid:
+      calls: 27
+      wall_ms: 982.37
+      cpu_ms: 982.37
+      max_wall_ms: 100.29
+    replan:
+      calls: 2
+      wall_ms: 100.97
+      cpu_ms: 100.98
+      max_wall_ms: 69.86
+- robot: 4
+  outcome: goal
+  time: 26.6
+  replans: 4
+  min_dist: 2.7687143457456487
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.82
+      cpu_ms: 13.82
+      max_wall_ms: 10.29
+    bid:
+      calls: 26
+      wall_ms: 2316.49
+      cpu_ms: 2315.97
+      max_wall_ms: 414.15
+    replan:
+      calls: 3
+      wall_ms: 106.36
+      cpu_ms: 106.36
+      max_wall_ms: 56.47
+- robot: 5
+  outcome: goal
+  time: 23.400000000000002
+  replans: 3
+  min_dist: 2.5907636518419412
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.12
+      cpu_ms: 14.12
+      max_wall_ms: 10.43
+    bid:
+      calls: 23
+      wall_ms: 5129.89
+      cpu_ms: 5090.64
+      max_wall_ms: 1677.81
+    replan:
+      calls: 2
+      wall_ms: 108.87
+      cpu_ms: 108.87
+      max_wall_ms: 88.83
+- robot: 6
+  outcome: goal
+  time: 35.7
+  replans: 5
+  min_dist: 2.082271920198271
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.09
+      cpu_ms: 14.09
+      max_wall_ms: 10.44
+    bid:
+      calls: 35
+      wall_ms: 2173.19
+      cpu_ms: 2173.15
+      max_wall_ms: 373.14
+    replan:
+      calls: 4
+      wall_ms: 441.78
+      cpu_ms: 441.73
+      max_wall_ms: 240.28
+- robot: 7
+  outcome: goal
+  time: 22.0
+  replans: 3
+  min_dist: 2.9300455748796286
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.89
+      cpu_ms: 13.89
+      max_wall_ms: 10.32
+    bid:
+      calls: 21
+      wall_ms: 1684.69
+      cpu_ms: 1684.64
+      max_wall_ms: 422.14
+    replan:
+      calls: 2
+      wall_ms: 53.79
+      cpu_ms: 53.79
+      max_wall_ms: 36.26
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 6
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 7
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0
+- 0

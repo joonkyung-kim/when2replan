@@ -1,0 +1,227 @@
+token: rr
+mode: dj
+option: speed
+num_robots: 8
+dwa_rules: all
+dijkstra: timed
+seed: 8
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 22.3
+  replans: 4
+  min_dist: 3.7195638613474133
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.91
+      cpu_ms: 13.91
+      max_wall_ms: 10.28
+    bid:
+      calls: 22
+      wall_ms: 563.53
+      cpu_ms: 563.52
+      max_wall_ms: 117.52
+    replan:
+      calls: 3
+      wall_ms: 63.87
+      cpu_ms: 63.87
+      max_wall_ms: 43.02
+- robot: 1
+  outcome: goal
+  time: 24.6
+  replans: 3
+  min_dist: 4.10234009427252
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.91
+      cpu_ms: 14.91
+      max_wall_ms: 10.87
+    bid:
+      calls: 24
+      wall_ms: 619.69
+      cpu_ms: 619.67
+      max_wall_ms: 122.06
+    replan:
+      calls: 2
+      wall_ms: 104.32
+      cpu_ms: 104.31
+      max_wall_ms: 88.09
+- robot: 2
+  outcome: goal
+  time: 39.900000000000006
+  replans: 6
+  min_dist: 2.4845607577480653
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.99
+      cpu_ms: 14.99
+      max_wall_ms: 10.89
+    bid:
+      calls: 39
+      wall_ms: 2914.18
+      cpu_ms: 2911.89
+      max_wall_ms: 910.13
+    replan:
+      calls: 5
+      wall_ms: 274.44
+      cpu_ms: 274.44
+      max_wall_ms: 113.39
+- robot: 3
+  outcome: goal
+  time: 37.6
+  replans: 6
+  min_dist: 1.986532816179139
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.84
+      cpu_ms: 14.83
+      max_wall_ms: 10.77
+    bid:
+      calls: 37
+      wall_ms: 2416.54
+      cpu_ms: 2416.47
+      max_wall_ms: 125.65
+    replan:
+      calls: 5
+      wall_ms: 283.79
+      cpu_ms: 283.79
+      max_wall_ms: 113.46
+- robot: 4
+  outcome: goal
+  time: 26.3
+  replans: 3
+  min_dist: 2.7707022324089663
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.77
+      cpu_ms: 13.76
+      max_wall_ms: 10.27
+    bid:
+      calls: 26
+      wall_ms: 2191.24
+      cpu_ms: 2191.12
+      max_wall_ms: 779.27
+    replan:
+      calls: 2
+      wall_ms: 139.22
+      cpu_ms: 139.21
+      max_wall_ms: 110.09
+- robot: 5
+  outcome: timeout
+  time: 50.0
+  replans: 4
+  min_dist: 1.986532816179139
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.86
+      cpu_ms: 13.86
+      max_wall_ms: 10.28
+    bid:
+      calls: 49
+      wall_ms: 1765.21
+      cpu_ms: 1765.12
+      max_wall_ms: 120.69
+    replan:
+      calls: 3
+      wall_ms: 156.8
+      cpu_ms: 156.8
+      max_wall_ms: 110.46
+- robot: 6
+  outcome: goal
+  time: 24.0
+  replans: 4
+  min_dist: 3.032203310635328
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.15
+      cpu_ms: 14.15
+      max_wall_ms: 10.51
+    bid:
+      calls: 23
+      wall_ms: 1287.33
+      cpu_ms: 1287.31
+      max_wall_ms: 120.76
+    replan:
+      calls: 3
+      wall_ms: 119.1
+      cpu_ms: 119.08
+      max_wall_ms: 110.61
+- robot: 7
+  outcome: goal
+  time: 19.6
+  replans: 3
+  min_dist: 2.7707022324089663
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.81
+      cpu_ms: 13.81
+      max_wall_ms: 10.25
+    bid:
+      calls: 19
+      wall_ms: 804.01
+      cpu_ms: 803.99
+      max_wall_ms: 122.74
+    replan:
+      calls: 2
+      wall_ms: 8.63
+      cpu_ms: 8.62
+      max_wall_ms: 4.49
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts:
+  - robot: 5
+    start: 28.2
+    end: 28.4
+    min_dist: 1.987
+- robot: 4
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 5
+  outcome: timeout
+  collision: null
+  robot_contacts:
+  - robot: 3
+    start: 28.2
+    end: 28.4
+    min_dist: 1.987
+- robot: 6
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 7
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 40
+- 45
+- 175
+- 212
+- 124
+- 141
+- 103
+- 57

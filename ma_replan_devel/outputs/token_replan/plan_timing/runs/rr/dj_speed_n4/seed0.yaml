@@ -1,0 +1,115 @@
+token: rr
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 0
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.200000000000003
+  replans: 2
+  min_dist: 3.7106866460184347
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.15
+      cpu_ms: 14.15
+      max_wall_ms: 10.53
+    bid:
+      calls: 20
+      wall_ms: 226.63
+      cpu_ms: 226.62
+      max_wall_ms: 42.07
+    replan:
+      calls: 1
+      wall_ms: 28.52
+      cpu_ms: 28.52
+      max_wall_ms: 28.52
+- robot: 1
+  outcome: goal
+  time: 22.6
+  replans: 4
+  min_dist: 3.7106866460184347
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.03
+      cpu_ms: 15.03
+      max_wall_ms: 11.02
+    bid:
+      calls: 22
+      wall_ms: 747.28
+      cpu_ms: 747.05
+      max_wall_ms: 384.81
+    replan:
+      calls: 3
+      wall_ms: 62.87
+      cpu_ms: 62.87
+      max_wall_ms: 43.3
+- robot: 2
+  outcome: goal
+  time: 20.700000000000003
+  replans: 3
+  min_dist: 5.225996081953461
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.05
+      cpu_ms: 15.05
+      max_wall_ms: 10.96
+    bid:
+      calls: 20
+      wall_ms: 356.94
+      cpu_ms: 356.9
+      max_wall_ms: 48.87
+    replan:
+      calls: 2
+      wall_ms: 45.38
+      cpu_ms: 45.38
+      max_wall_ms: 28.47
+- robot: 3
+  outcome: goal
+  time: 20.3
+  replans: 4
+  min_dist: 4.338773210960229
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 18.03
+      cpu_ms: 15.03
+      max_wall_ms: 10.97
+    bid:
+      calls: 20
+      wall_ms: 192.07
+      cpu_ms: 191.91
+      max_wall_ms: 29.57
+    replan:
+      calls: 3
+      wall_ms: 24.82
+      cpu_ms: 24.67
+      max_wall_ms: 16.73
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 14
+- 28
+- 22
+- 10

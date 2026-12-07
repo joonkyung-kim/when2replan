@@ -1,0 +1,115 @@
+token: rr
+mode: sj054
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 17
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.1
+  replans: 3
+  min_dist: 3.097040504090139
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.26
+      cpu_ms: 14.26
+      max_wall_ms: 10.57
+    bid:
+      calls: 20
+      wall_ms: 525.68
+      cpu_ms: 523.84
+      max_wall_ms: 76.35
+    replan:
+      calls: 2
+      wall_ms: 102.69
+      cpu_ms: 102.69
+      max_wall_ms: 63.94
+- robot: 1
+  outcome: goal
+  time: 21.5
+  replans: 3
+  min_dist: 3.73326019139548
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.89
+      cpu_ms: 14.89
+      max_wall_ms: 10.88
+    bid:
+      calls: 21
+      wall_ms: 509.47
+      cpu_ms: 509.46
+      max_wall_ms: 95.46
+    replan:
+      calls: 2
+      wall_ms: 98.87
+      cpu_ms: 98.87
+      max_wall_ms: 87.06
+- robot: 2
+  outcome: goal
+  time: 24.6
+  replans: 5
+  min_dist: 3.097040504090139
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.16
+      cpu_ms: 15.16
+      max_wall_ms: 10.96
+    bid:
+      calls: 24
+      wall_ms: 777.61
+      cpu_ms: 775.6
+      max_wall_ms: 178.72
+    replan:
+      calls: 4
+      wall_ms: 121.92
+      cpu_ms: 121.92
+      max_wall_ms: 64.3
+- robot: 3
+  outcome: goal
+  time: 19.400000000000002
+  replans: 3
+  min_dist: 4.207884345968828
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.01
+      cpu_ms: 15.01
+      max_wall_ms: 10.93
+    bid:
+      calls: 19
+      wall_ms: 293.14
+      cpu_ms: 293.13
+      max_wall_ms: 80.73
+    replan:
+      calls: 2
+      wall_ms: 22.12
+      cpu_ms: 22.12
+      max_wall_ms: 11.09
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 0
+- 0
+- 0
+- 0

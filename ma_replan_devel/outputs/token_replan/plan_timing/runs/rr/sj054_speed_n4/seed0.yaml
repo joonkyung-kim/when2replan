@@ -1,0 +1,115 @@
+token: rr
+mode: sj054
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 0
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.1
+  replans: 3
+  min_dist: 3.1024698260800987
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.06
+      cpu_ms: 14.06
+      max_wall_ms: 10.41
+    bid:
+      calls: 20
+      wall_ms: 519.1
+      cpu_ms: 519.11
+      max_wall_ms: 76.82
+    replan:
+      calls: 2
+      wall_ms: 102.71
+      cpu_ms: 102.71
+      max_wall_ms: 63.99
+- robot: 1
+  outcome: goal
+  time: 21.8
+  replans: 3
+  min_dist: 3.7443708943657406
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.9
+      cpu_ms: 14.9
+      max_wall_ms: 10.86
+    bid:
+      calls: 21
+      wall_ms: 618.6
+      cpu_ms: 618.59
+      max_wall_ms: 125.59
+    replan:
+      calls: 2
+      wall_ms: 96.65
+      cpu_ms: 96.65
+      max_wall_ms: 84.58
+- robot: 2
+  outcome: goal
+  time: 24.6
+  replans: 5
+  min_dist: 3.1024698260800987
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 17.05
+      cpu_ms: 14.94
+      max_wall_ms: 12.99
+    bid:
+      calls: 24
+      wall_ms: 598.31
+      cpu_ms: 598.2
+      max_wall_ms: 109.56
+    replan:
+      calls: 4
+      wall_ms: 120.3
+      cpu_ms: 120.3
+      max_wall_ms: 64.09
+- robot: 3
+  outcome: goal
+  time: 19.6
+  replans: 3
+  min_dist: 4.19213812699031
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.82
+      cpu_ms: 14.82
+      max_wall_ms: 10.79
+    bid:
+      calls: 19
+      wall_ms: 426.06
+      cpu_ms: 424.54
+      max_wall_ms: 142.03
+    replan:
+      calls: 2
+      wall_ms: 22.01
+      cpu_ms: 22.01
+      max_wall_ms: 11.03
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 0
+- 0
+- 0
+- 0

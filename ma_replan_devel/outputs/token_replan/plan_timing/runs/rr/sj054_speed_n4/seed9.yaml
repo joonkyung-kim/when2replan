@@ -1,0 +1,115 @@
+token: rr
+mode: sj054
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 9
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 22.400000000000002
+  replans: 5
+  min_dist: 3.081303796726405
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.14
+      cpu_ms: 14.14
+      max_wall_ms: 10.45
+    bid:
+      calls: 22
+      wall_ms: 535.68
+      cpu_ms: 535.63
+      max_wall_ms: 76.79
+    replan:
+      calls: 4
+      wall_ms: 137.93
+      cpu_ms: 137.92
+      max_wall_ms: 64.2
+- robot: 1
+  outcome: goal
+  time: 22.700000000000003
+  replans: 2
+  min_dist: 6.755203294278142
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.02
+      cpu_ms: 15.02
+      max_wall_ms: 10.93
+    bid:
+      calls: 22
+      wall_ms: 551.07
+      cpu_ms: 551.05
+      max_wall_ms: 121.68
+    replan:
+      calls: 1
+      wall_ms: 85.39
+      cpu_ms: 85.39
+      max_wall_ms: 85.39
+- robot: 2
+  outcome: goal
+  time: 20.400000000000002
+  replans: 3
+  min_dist: 4.186284581624698
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.95
+      cpu_ms: 14.95
+      max_wall_ms: 10.78
+    bid:
+      calls: 20
+      wall_ms: 1286.29
+      cpu_ms: 1286.25
+      max_wall_ms: 837.26
+    replan:
+      calls: 2
+      wall_ms: 75.28
+      cpu_ms: 75.28
+      max_wall_ms: 61.9
+- robot: 3
+  outcome: goal
+  time: 19.6
+  replans: 3
+  min_dist: 3.081303796726405
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.96
+      cpu_ms: 14.96
+      max_wall_ms: 10.87
+    bid:
+      calls: 19
+      wall_ms: 1209.06
+      cpu_ms: 1209.0
+      max_wall_ms: 910.36
+    replan:
+      calls: 2
+      wall_ms: 21.92
+      cpu_ms: 21.92
+      max_wall_ms: 11.02
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 0
+- 0
+- 0
+- 0

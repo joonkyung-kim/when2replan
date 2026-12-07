@@ -1,0 +1,115 @@
+token: rr
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 4
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.200000000000003
+  replans: 2
+  min_dist: 3.724800086768719
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.9
+      cpu_ms: 13.9
+      max_wall_ms: 10.27
+    bid:
+      calls: 20
+      wall_ms: 238.77
+      cpu_ms: 235.76
+      max_wall_ms: 41.17
+    replan:
+      calls: 1
+      wall_ms: 28.19
+      cpu_ms: 28.2
+      max_wall_ms: 28.19
+- robot: 1
+  outcome: goal
+  time: 22.6
+  replans: 4
+  min_dist: 3.724800086768719
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.86
+      cpu_ms: 14.86
+      max_wall_ms: 10.83
+    bid:
+      calls: 22
+      wall_ms: 387.43
+      cpu_ms: 387.39
+      max_wall_ms: 55.32
+    replan:
+      calls: 3
+      wall_ms: 62.07
+      cpu_ms: 62.06
+      max_wall_ms: 42.81
+- robot: 2
+  outcome: goal
+  time: 20.3
+  replans: 3
+  min_dist: 4.295476004498776
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.81
+      cpu_ms: 14.81
+      max_wall_ms: 10.74
+    bid:
+      calls: 20
+      wall_ms: 224.72
+      cpu_ms: 224.71
+      max_wall_ms: 47.37
+    replan:
+      calls: 2
+      wall_ms: 224.72
+      cpu_ms: 224.68
+      max_wall_ms: 220.81
+- robot: 3
+  outcome: goal
+  time: 18.6
+  replans: 4
+  min_dist: 4.295476004498776
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.79
+      cpu_ms: 14.79
+      max_wall_ms: 10.76
+    bid:
+      calls: 18
+      wall_ms: 189.46
+      cpu_ms: 189.46
+      max_wall_ms: 46.23
+    replan:
+      calls: 3
+      wall_ms: 12.4
+      cpu_ms: 12.4
+      max_wall_ms: 4.43
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 15
+- 28
+- 9
+- 6

@@ -1,12 +1,14 @@
 """
-Markdown tables of docs/results/replan_rules.md (section 7): distance, time, RL, merit and rr replanning with TimedDijkstra (dj)
-and ST-A* + judge (sj054), 4/6/8 robots, seeds 0-19 of the replan_rules study (merit and rr from planner_compare).
+Markdown tables of docs/results/replan_rules.md (sections 7 and 9): distance, time, RL, merit and rr replanning with
+TimedDijkstra (dj) and ST-A* + judge (sj054), 4/6/8 robots, seeds 0-19 of the replan_rules study (merit and rr from
+planner_compare), or of random_t15 / random_t20 (random start/goal set k for seed k, section 9).
 Per configuration: arrival, robots stopped by a robot-robot and by a robot-wall collision, contacts (centers < 2.0 m
 without a stop), replans per episode, makespan (last arrival, a robot that does not arrive counts as 50 s), the paired
 difference to merit with the sign test, and the number of distinct runs among the 20 seeds.
 
-    python -m experiments.method_table > tables.md
+    python -m experiments.method_table [--study random_t15]
 """
+import argparse
 import os
 
 import numpy as np
@@ -20,8 +22,9 @@ PLANNERS = dict(dj="DWA + TimedDijkstra", sj054="DWA + ST-A* (+ 판정)")
 SEEDS = range(20)
 
 
-def load(method: str, cfg: str) -> list:
-    study = "planner_compare" if method in ("merit", "rr") else "replan_rules"
+def load(study: str, method: str, cfg: str) -> list:
+    if study == "replan_rules" and method in ("merit", "rr"):
+        study = "planner_compare"
     runs = []
     for s in SEEDS:
         with open(os.path.join(ROOT, study, "runs", method, cfg, f"seed{s}.yaml")) as f:
@@ -64,6 +67,9 @@ def row(n: int, runs: list, base: list) -> dict:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--study", default="replan_rules", choices=("replan_rules", "random_t15", "random_t20"))
+    args = parser.parse_args()
     for planner, title in PLANNERS.items():
         print(f"#### {title}\n")
         print("| 로봇 | 방법 | 도달 (전원 도착) | 로봇–로봇 / 벽 멈춤 | 접촉 실행/건 | replan (로봇당) | makespan [s] "
@@ -71,7 +77,7 @@ def main() -> None:
         print("|---|---|---|---|---|---|---|---|---|")
         for n in (4, 6, 8):
             cfg = f"{planner}_speed_n{n}"
-            data = {m: load(m, cfg) for m in METHODS}
+            data = {m: load(args.study, m, cfg) for m in METHODS}
             for m in METHODS:
                 r = row(n, data[m], None if m == "merit" else data["merit"])
                 print(f"| {n} | {NAMES[m]} | {r['goal']} | {r['stops']} | {r['contact']} | {r['replans']} | {r['ms']} "

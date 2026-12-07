@@ -1,0 +1,115 @@
+token: rr
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 1
+variant: rr_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.200000000000003
+  replans: 2
+  min_dist: 3.7800479258992086
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.03
+      cpu_ms: 13.98
+      max_wall_ms: 10.42
+    bid:
+      calls: 20
+      wall_ms: 433.11
+      cpu_ms: 433.1
+      max_wall_ms: 211.31
+    replan:
+      calls: 1
+      wall_ms: 28.16
+      cpu_ms: 28.16
+      max_wall_ms: 28.16
+- robot: 1
+  outcome: goal
+  time: 22.700000000000003
+  replans: 4
+  min_dist: 3.7800479258992086
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.9
+      cpu_ms: 14.9
+      max_wall_ms: 10.87
+    bid:
+      calls: 22
+      wall_ms: 379.17
+      cpu_ms: 379.16
+      max_wall_ms: 55.27
+    replan:
+      calls: 3
+      wall_ms: 50.58
+      cpu_ms: 50.58
+      max_wall_ms: 42.48
+- robot: 2
+  outcome: goal
+  time: 20.8
+  replans: 3
+  min_dist: 5.027838709193759
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.92
+      cpu_ms: 14.92
+      max_wall_ms: 10.83
+    bid:
+      calls: 20
+      wall_ms: 401.22
+      cpu_ms: 401.22
+      max_wall_ms: 55.91
+    replan:
+      calls: 2
+      wall_ms: 44.33
+      cpu_ms: 44.33
+      max_wall_ms: 27.59
+- robot: 3
+  outcome: goal
+  time: 20.700000000000003
+  replans: 3
+  min_dist: 5.027838709193759
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.86
+      cpu_ms: 14.86
+      max_wall_ms: 10.8
+    bid:
+      calls: 20
+      wall_ms: 189.77
+      cpu_ms: 189.76
+      max_wall_ms: 29.61
+    replan:
+      calls: 2
+      wall_ms: 20.56
+      cpu_ms: 20.56
+      max_wall_ms: 16.26
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 15
+- 26
+- 22
+- 10

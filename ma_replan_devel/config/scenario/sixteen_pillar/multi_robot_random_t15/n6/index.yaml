@@ -1,0 +1,501 @@
+# 6 robots, 20 random start/goal sets, min travel 15 m (experiments/make_random_scenarios.py)
+set00:
+- robot: 0
+  start: [13.27, 5.06]
+  goal: [19.61, 19.5]
+  travel: 15.77
+- robot: 1
+  start: [6.84, 19.66]
+  goal: [16.85, 5.81]
+  travel: 17.1
+- robot: 2
+  start: [5.82, 4.12]
+  goal: [18.2, 15.97]
+  travel: 17.13
+- robot: 3
+  start: [6.74, 14.15]
+  goal: [23.4, 19.31]
+  travel: 17.44
+- robot: 4
+  start: [3.0, 6.52]
+  goal: [23.6, 11.87]
+  travel: 21.28
+- robot: 5
+  start: [18.84, 3.32]
+  goal: [10.95, 18.86]
+  travel: 17.43
+set01:
+- robot: 0
+  start: [5.89, 14.02]
+  goal: [20.64, 18.66]
+  travel: 15.46
+- robot: 1
+  start: [12.52, 4.81]
+  goal: [12.61, 22.86]
+  travel: 18.05
+- robot: 2
+  start: [19.26, 9.5]
+  goal: [1.35, 12.79]
+  travel: 18.21
+- robot: 3
+  start: [7.82, 6.07]
+  goal: [6.5, 22.55]
+  travel: 16.53
+- robot: 4
+  start: [4.0, 6.07]
+  goal: [19.25, 4.6]
+  travel: 15.32
+- robot: 5
+  start: [11.38, 12.69]
+  goal: [23.65, 1.1]
+  travel: 16.88
+set02:
+- robot: 0
+  start: [20.48, 6.83]
+  goal: [6.19, 1.14]
+  travel: 15.38
+- robot: 1
+  start: [23.88, 19.09]
+  goal: [6.13, 6.14]
+  travel: 21.98
+- robot: 2
+  start: [12.11, 5.43]
+  goal: [18.15, 21.75]
+  travel: 17.4
+- robot: 3
+  start: [17.26, 18.17]
+  goal: [1.62, 5.91]
+  travel: 19.87
+- robot: 4
+  start: [18.5, 4.04]
+  goal: [6.85, 15.77]
+  travel: 16.53
+- robot: 5
+  start: [18.08, 8.83]
+  goal: [3.49, 18.76]
+  travel: 17.65
+set03:
+- robot: 0
+  start: [12.24, 23.26]
+  goal: [1.58, 11.95]
+  travel: 15.54
+- robot: 1
+  start: [6.99, 23.72]
+  goal: [3.29, 6.69]
+  travel: 17.43
+- robot: 2
+  start: [12.62, 18.66]
+  goal: [22.47, 6.43]
+  travel: 15.7
+- robot: 3
+  start: [1.15, 18.95]
+  goal: [18.02, 20.38]
+  travel: 16.93
+- robot: 4
+  start: [17.97, 23.97]
+  goal: [16.07, 6.53]
+  travel: 17.53
+- robot: 5
+  start: [18.82, 4.08]
+  goal: [5.82, 20.08]
+  travel: 20.62
+set04:
+- robot: 0
+  start: [6.16, 16.66]
+  goal: [22.5, 6.05]
+  travel: 19.48
+- robot: 1
+  start: [6.63, 21.19]
+  goal: [9.99, 6.29]
+  travel: 15.27
+- robot: 2
+  start: [21.61, 11.91]
+  goal: [6.21, 1.61]
+  travel: 18.52
+- robot: 3
+  start: [12.73, 3.2]
+  goal: [12.32, 23.56]
+  travel: 20.37
+- robot: 4
+  start: [17.97, 23.95]
+  goal: [4.0, 12.17]
+  travel: 18.27
+- robot: 5
+  start: [19.21, 2.59]
+  goal: [11.75, 18.82]
+  travel: 17.86
+set05:
+- robot: 0
+  start: [13.25, 1.46]
+  goal: [18.03, 16.29]
+  travel: 15.59
+- robot: 1
+  start: [12.15, 21.0]
+  goal: [5.6, 6.32]
+  travel: 16.08
+- robot: 2
+  start: [2.56, 18.78]
+  goal: [5.78, 1.78]
+  travel: 17.3
+- robot: 3
+  start: [18.43, 1.43]
+  goal: [21.71, 18.54]
+  travel: 17.42
+- robot: 4
+  start: [6.82, 23.39]
+  goal: [23.25, 6.01]
+  travel: 23.91
+- robot: 5
+  start: [19.19, 22.12]
+  goal: [6.72, 9.19]
+  travel: 17.96
+set06:
+- robot: 0
+  start: [16.59, 18.91]
+  goal: [5.82, 3.12]
+  travel: 19.11
+- robot: 1
+  start: [23.63, 5.7]
+  goal: [11.82, 19.25]
+  travel: 17.98
+- robot: 2
+  start: [17.72, 5.82]
+  goal: [6.63, 16.37]
+  travel: 15.3
+- robot: 3
+  start: [21.53, 12.58]
+  goal: [3.54, 19.38]
+  travel: 19.24
+- robot: 4
+  start: [22.71, 18.63]
+  goal: [12.82, 2.51]
+  travel: 18.91
+- robot: 5
+  start: [18.49, 21.53]
+  goal: [7.14, 6.07]
+  travel: 19.18
+set07:
+- robot: 0
+  start: [6.78, 4.95]
+  goal: [15.88, 18.66]
+  travel: 16.45
+- robot: 1
+  start: [12.76, 1.34]
+  goal: [8.17, 18.25]
+  travel: 17.52
+- robot: 2
+  start: [12.19, 22.57]
+  goal: [19.03, 6.1]
+  travel: 17.84
+- robot: 3
+  start: [18.31, 23.27]
+  goal: [11.11, 5.99]
+  travel: 18.71
+- robot: 4
+  start: [1.83, 11.95]
+  goal: [19.06, 13.55]
+  travel: 17.31
+- robot: 5
+  start: [18.94, 16.95]
+  goal: [18.06, 1.33]
+  travel: 15.64
+set08:
+- robot: 0
+  start: [2.55, 18.42]
+  goal: [17.73, 18.56]
+  travel: 15.18
+- robot: 1
+  start: [5.74, 1.98]
+  goal: [21.53, 12.0]
+  travel: 18.71
+- robot: 2
+  start: [20.23, 5.83]
+  goal: [5.71, 15.44]
+  travel: 17.42
+- robot: 3
+  start: [5.68, 6.84]
+  goal: [23.31, 19.0]
+  travel: 21.41
+- robot: 4
+  start: [11.92, 5.74]
+  goal: [6.65, 21.28]
+  travel: 16.4
+- robot: 5
+  start: [19.19, 22.51]
+  goal: [18.4, 3.41]
+  travel: 19.12
+set09:
+- robot: 0
+  start: [16.22, 19.18]
+  goal: [1.5, 12.82]
+  travel: 16.04
+- robot: 1
+  start: [2.57, 6.14]
+  goal: [11.95, 23.44]
+  travel: 19.67
+- robot: 2
+  start: [22.92, 18.63]
+  goal: [6.89, 16.46]
+  travel: 16.18
+- robot: 3
+  start: [18.42, 10.49]
+  goal: [6.29, 19.92]
+  travel: 15.36
+- robot: 4
+  start: [18.78, 22.18]
+  goal: [5.87, 3.92]
+  travel: 22.36
+- robot: 5
+  start: [3.06, 19.23]
+  goal: [17.0, 6.16]
+  travel: 19.11
+set10:
+- robot: 0
+  start: [16.21, 18.87]
+  goal: [1.21, 6.06]
+  travel: 19.74
+- robot: 1
+  start: [19.37, 1.42]
+  goal: [12.79, 23.38]
+  travel: 22.93
+- robot: 2
+  start: [5.73, 14.27]
+  goal: [19.78, 6.64]
+  travel: 15.99
+- robot: 3
+  start: [18.32, 12.46]
+  goal: [4.59, 19.11]
+  travel: 15.26
+- robot: 4
+  start: [1.1, 13.17]
+  goal: [18.97, 20.87]
+  travel: 19.46
+- robot: 5
+  start: [22.64, 12.78]
+  goal: [8.14, 19.21]
+  travel: 15.86
+set11:
+- robot: 0
+  start: [1.45, 19.4]
+  goal: [18.64, 16.98]
+  travel: 17.36
+- robot: 1
+  start: [22.22, 12.19]
+  goal: [7.37, 19.28]
+  travel: 16.45
+- robot: 2
+  start: [12.41, 21.29]
+  goal: [6.61, 6.1]
+  travel: 16.26
+- robot: 3
+  start: [16.68, 12.2]
+  goal: [2.13, 6.87]
+  travel: 15.5
+- robot: 4
+  start: [22.89, 6.95]
+  goal: [23.87, 23.93]
+  travel: 17.01
+- robot: 5
+  start: [17.42, 6.3]
+  goal: [5.79, 16.34]
+  travel: 15.36
+set12:
+- robot: 0
+  start: [12.91, 3.47]
+  goal: [12.89, 21.44]
+  travel: 17.97
+- robot: 1
+  start: [5.37, 1.1]
+  goal: [9.84, 18.59]
+  travel: 18.05
+- robot: 2
+  start: [3.97, 12.19]
+  goal: [23.38, 18.21]
+  travel: 20.32
+- robot: 3
+  start: [18.13, 16.12]
+  goal: [2.5, 6.88]
+  travel: 18.17
+- robot: 4
+  start: [9.68, 5.8]
+  goal: [19.6, 19.3]
+  travel: 16.75
+- robot: 5
+  start: [20.48, 5.85]
+  goal: [4.85, 19.29]
+  travel: 20.62
+set13:
+- robot: 0
+  start: [6.1, 11.41]
+  goal: [18.88, 1.22]
+  travel: 16.35
+- robot: 1
+  start: [23.27, 18.27]
+  goal: [6.78, 20.06]
+  travel: 16.59
+- robot: 2
+  start: [13.03, 22.17]
+  goal: [8.16, 5.85]
+  travel: 17.03
+- robot: 3
+  start: [12.17, 3.03]
+  goal: [18.96, 17.19]
+  travel: 15.7
+- robot: 4
+  start: [1.14, 13.26]
+  goal: [17.62, 11.52]
+  travel: 16.57
+- robot: 5
+  start: [20.92, 6.65]
+  goal: [10.46, 19.18]
+  travel: 16.32
+set14:
+- robot: 0
+  start: [17.83, 19.18]
+  goal: [19.09, 2.19]
+  travel: 17.04
+- robot: 1
+  start: [20.59, 12.73]
+  goal: [6.52, 23.32]
+  travel: 17.61
+- robot: 2
+  start: [23.15, 18.23]
+  goal: [5.35, 7.23]
+  travel: 20.92
+- robot: 3
+  start: [23.77, 12.46]
+  goal: [4.17, 19.28]
+  travel: 20.76
+- robot: 4
+  start: [22.36, 6.07]
+  goal: [5.47, 11.69]
+  travel: 17.8
+- robot: 5
+  start: [13.0, 1.65]
+  goal: [18.69, 23.9]
+  travel: 22.97
+set15:
+- robot: 0
+  start: [9.91, 18.82]
+  goal: [18.08, 3.66]
+  travel: 17.22
+- robot: 1
+  start: [23.87, 18.07]
+  goal: [3.7, 12.52]
+  travel: 20.93
+- robot: 2
+  start: [6.46, 22.09]
+  goal: [12.16, 7.5]
+  travel: 15.67
+- robot: 3
+  start: [22.8, 12.84]
+  goal: [4.77, 19.29]
+  travel: 19.15
+- robot: 4
+  start: [12.93, 22.85]
+  goal: [13.01, 2.34]
+  travel: 20.51
+- robot: 5
+  start: [1.04, 1.1]
+  goal: [16.08, 12.52]
+  travel: 18.89
+set16:
+- robot: 0
+  start: [11.53, 17.98]
+  goal: [12.76, 2.5]
+  travel: 15.53
+- robot: 1
+  start: [5.61, 6.64]
+  goal: [6.02, 21.71]
+  travel: 15.07
+- robot: 2
+  start: [6.58, 18.0]
+  goal: [19.06, 6.73]
+  travel: 16.82
+- robot: 3
+  start: [2.79, 12.64]
+  goal: [19.08, 18.49]
+  travel: 17.31
+- robot: 4
+  start: [1.39, 6.64]
+  goal: [19.99, 12.16]
+  travel: 19.41
+- robot: 5
+  start: [12.39, 5.7]
+  goal: [12.96, 23.79]
+  travel: 18.1
+set17:
+- robot: 0
+  start: [1.44, 6.06]
+  goal: [12.94, 17.6]
+  travel: 16.28
+- robot: 1
+  start: [21.37, 18.44]
+  goal: [13.09, 2.32]
+  travel: 18.12
+- robot: 2
+  start: [6.81, 23.98]
+  goal: [21.56, 12.64]
+  travel: 18.61
+- robot: 3
+  start: [5.13, 12.7]
+  goal: [18.67, 20.8]
+  travel: 15.78
+- robot: 4
+  start: [18.4, 13.83]
+  goal: [2.93, 19.14]
+  travel: 16.36
+- robot: 5
+  start: [21.87, 6.4]
+  goal: [1.92, 12.41]
+  travel: 20.84
+set18:
+- robot: 0
+  start: [6.11, 9.5]
+  goal: [22.47, 19.2]
+  travel: 19.02
+- robot: 1
+  start: [20.49, 6.18]
+  goal: [12.75, 23.82]
+  travel: 19.26
+- robot: 2
+  start: [6.9, 19.11]
+  goal: [7.34, 1.08]
+  travel: 18.04
+- robot: 3
+  start: [17.71, 19.5]
+  goal: [7.17, 5.25]
+  travel: 17.73
+- robot: 4
+  start: [3.41, 12.04]
+  goal: [18.33, 9.72]
+  travel: 15.09
+- robot: 5
+  start: [6.55, 22.69]
+  goal: [19.19, 13.42]
+  travel: 15.68
+set19:
+- robot: 0
+  start: [9.27, 18.83]
+  goal: [5.8, 3.49]
+  travel: 15.73
+- robot: 1
+  start: [6.57, 16.68]
+  goal: [19.16, 6.23]
+  travel: 16.36
+- robot: 2
+  start: [5.16, 6.46]
+  goal: [6.63, 21.64]
+  travel: 15.25
+- robot: 3
+  start: [4.36, 19.38]
+  goal: [19.61, 12.77]
+  travel: 16.62
+- robot: 4
+  start: [18.16, 9.57]
+  goal: [1.61, 6.06]
+  travel: 16.92
+- robot: 5
+  start: [12.52, 17.33]
+  goal: [12.43, 1.96]
+  travel: 15.38
