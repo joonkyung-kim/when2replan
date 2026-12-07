@@ -1,0 +1,115 @@
+token: merit
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 19
+variant: merit_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.200000000000003
+  replans: 2
+  min_dist: 2.9459052144912037
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.04
+      cpu_ms: 14.04
+      max_wall_ms: 10.38
+    bid:
+      calls: 20
+      wall_ms: 267.27
+      cpu_ms: 264.25
+      max_wall_ms: 82.46
+    replan:
+      calls: 1
+      wall_ms: 28.13
+      cpu_ms: 28.13
+      max_wall_ms: 28.13
+- robot: 1
+  outcome: goal
+  time: 25.0
+  replans: 4
+  min_dist: 4.8419388155236085
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.93
+      cpu_ms: 14.93
+      max_wall_ms: 10.91
+    bid:
+      calls: 24
+      wall_ms: 545.65
+      cpu_ms: 545.55
+      max_wall_ms: 112.09
+    replan:
+      calls: 3
+      wall_ms: 77.83
+      cpu_ms: 77.83
+      max_wall_ms: 69.89
+- robot: 2
+  outcome: goal
+  time: 29.0
+  replans: 8
+  min_dist: 2.9459052144912037
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.83
+      cpu_ms: 14.83
+      max_wall_ms: 10.73
+    bid:
+      calls: 28
+      wall_ms: 586.26
+      cpu_ms: 586.24
+      max_wall_ms: 116.11
+    replan:
+      calls: 7
+      wall_ms: 113.88
+      cpu_ms: 113.88
+      max_wall_ms: 53.11
+- robot: 3
+  outcome: goal
+  time: 18.400000000000002
+  replans: 5
+  min_dist: 4.818929208441139
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.77
+      cpu_ms: 14.76
+      max_wall_ms: 10.72
+    bid:
+      calls: 18
+      wall_ms: 162.83
+      cpu_ms: 160.98
+      max_wall_ms: 42.42
+    replan:
+      calls: 4
+      wall_ms: 17.35
+      cpu_ms: 17.34
+      max_wall_ms: 4.7
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 17
+- 38
+- 45
+- 7

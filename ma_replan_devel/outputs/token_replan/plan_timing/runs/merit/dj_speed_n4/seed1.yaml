@@ -1,0 +1,115 @@
+token: merit
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 1
+variant: merit_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.200000000000003
+  replans: 2
+  min_dist: 4.500583646783054
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.96
+      cpu_ms: 13.96
+      max_wall_ms: 10.32
+    bid:
+      calls: 20
+      wall_ms: 376.56
+      cpu_ms: 376.51
+      max_wall_ms: 128.2
+    replan:
+      calls: 1
+      wall_ms: 28.21
+      cpu_ms: 28.21
+      max_wall_ms: 28.21
+- robot: 1
+  outcome: goal
+  time: 21.5
+  replans: 6
+  min_dist: 3.9472285270480363
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.91
+      cpu_ms: 14.91
+      max_wall_ms: 10.9
+    bid:
+      calls: 21
+      wall_ms: 305.51
+      cpu_ms: 305.5
+      max_wall_ms: 54.91
+    replan:
+      calls: 5
+      wall_ms: 108.13
+      cpu_ms: 108.12
+      max_wall_ms: 55.1
+- robot: 2
+  outcome: goal
+  time: 23.700000000000003
+  replans: 4
+  min_dist: 4.500583646783054
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.81
+      cpu_ms: 14.81
+      max_wall_ms: 10.72
+    bid:
+      calls: 23
+      wall_ms: 315.81
+      cpu_ms: 315.74
+      max_wall_ms: 114.52
+    replan:
+      calls: 3
+      wall_ms: 49.54
+      cpu_ms: 49.54
+      max_wall_ms: 29.22
+- robot: 3
+  outcome: goal
+  time: 18.8
+  replans: 5
+  min_dist: 3.7860161983235665
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.77
+      cpu_ms: 14.77
+      max_wall_ms: 10.75
+    bid:
+      calls: 18
+      wall_ms: 362.72
+      cpu_ms: 361.56
+      max_wall_ms: 117.25
+    replan:
+      calls: 4
+      wall_ms: 16.76
+      cpu_ms: 16.76
+      max_wall_ms: 4.45
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 17
+- 25
+- 21
+- 16

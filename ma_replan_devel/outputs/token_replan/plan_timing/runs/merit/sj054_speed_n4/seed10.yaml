@@ -1,0 +1,115 @@
+token: merit
+mode: sj054
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 10
+variant: merit_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 20.1
+  replans: 2
+  min_dist: 4.685947503924543
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.1
+      cpu_ms: 14.1
+      max_wall_ms: 10.45
+    bid:
+      calls: 20
+      wall_ms: 461.94
+      cpu_ms: 461.94
+      max_wall_ms: 65.91
+    replan:
+      calls: 1
+      wall_ms: 72.15
+      cpu_ms: 66.15
+      max_wall_ms: 72.15
+- robot: 1
+  outcome: goal
+  time: 27.6
+  replans: 7
+  min_dist: 4.53533074059665
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.14
+      cpu_ms: 15.14
+      max_wall_ms: 11.02
+    bid:
+      calls: 27
+      wall_ms: 707.58
+      cpu_ms: 707.56
+      max_wall_ms: 97.33
+    replan:
+      calls: 6
+      wall_ms: 196.25
+      cpu_ms: 196.25
+      max_wall_ms: 85.39
+- robot: 2
+  outcome: goal
+  time: 23.700000000000003
+  replans: 5
+  min_dist: 2.7070447989629822
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 20.82
+      cpu_ms: 15.25
+      max_wall_ms: 11.19
+    bid:
+      calls: 23
+      wall_ms: 610.36
+      cpu_ms: 610.34
+      max_wall_ms: 114.35
+    replan:
+      calls: 4
+      wall_ms: 123.93
+      cpu_ms: 123.93
+      max_wall_ms: 50.82
+- robot: 3
+  outcome: goal
+  time: 19.5
+  replans: 2
+  min_dist: 2.7070447989629822
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.96
+      cpu_ms: 14.96
+      max_wall_ms: 10.88
+    bid:
+      calls: 19
+      wall_ms: 321.44
+      cpu_ms: 321.42
+      max_wall_ms: 81.49
+    replan:
+      calls: 1
+      wall_ms: 25.69
+      cpu_ms: 25.69
+      max_wall_ms: 25.69
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 0
+- 0
+- 0
+- 0

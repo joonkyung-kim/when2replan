@@ -1,0 +1,115 @@
+token: merit
+mode: dj
+option: speed
+num_robots: 4
+dwa_rules: all
+dijkstra: timed
+seed: 15
+variant: merit_shared
+robots:
+- robot: 0
+  outcome: goal
+  time: 28.8
+  replans: 4
+  min_dist: 4.036382577152387
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 13.94
+      cpu_ms: 13.94
+      max_wall_ms: 10.29
+    bid:
+      calls: 28
+      wall_ms: 588.78
+      cpu_ms: 588.6
+      max_wall_ms: 212.36
+    replan:
+      calls: 3
+      wall_ms: 47.54
+      cpu_ms: 47.53
+      max_wall_ms: 28.36
+- robot: 1
+  outcome: goal
+  time: 18.3
+  replans: 5
+  min_dist: 4.3783133207390605
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.85
+      cpu_ms: 14.84
+      max_wall_ms: 10.81
+    bid:
+      calls: 18
+      wall_ms: 148.86
+      cpu_ms: 148.85
+      max_wall_ms: 42.62
+    replan:
+      calls: 4
+      wall_ms: 17.14
+      cpu_ms: 17.14
+      max_wall_ms: 4.62
+- robot: 2
+  outcome: goal
+  time: 24.6
+  replans: 5
+  min_dist: 4.208828906703796
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 15.05
+      cpu_ms: 14.93
+      max_wall_ms: 10.94
+    bid:
+      calls: 24
+      wall_ms: 267.27
+      cpu_ms: 267.26
+      max_wall_ms: 49.56
+    replan:
+      calls: 4
+      wall_ms: 53.18
+      cpu_ms: 53.18
+      max_wall_ms: 29.56
+- robot: 3
+  outcome: goal
+  time: 25.8
+  replans: 5
+  min_dist: 4.036382577152387
+  plan_timing:
+    reset:
+      calls: 2
+      wall_ms: 14.92
+      cpu_ms: 14.92
+      max_wall_ms: 10.84
+    bid:
+      calls: 25
+      wall_ms: 825.2
+      cpu_ms: 824.95
+      max_wall_ms: 207.83
+    replan:
+      calls: 4
+      wall_ms: 94.45
+      cpu_ms: 94.45
+      max_wall_ms: 43.18
+collisions:
+- robot: 0
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 1
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 2
+  outcome: goal
+  collision: null
+  robot_contacts: []
+- robot: 3
+  outcome: goal
+  collision: null
+  robot_contacts: []
+repairs:
+- 27
+- 6
+- 13
+- 47
