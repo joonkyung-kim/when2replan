@@ -498,7 +498,7 @@ def build_step1(col, turn: float = 0.0, show_start: bool = True) -> Svg:
     if show_start:
         q = P(*A_START_C, 0.0)
         s.add(f'<circle cx="{q[0]:.1f}" cy="{q[1]:.1f}" r="6" fill="{rgb(GREEN)}" stroke="white" stroke-width="2"/>')
-        s.text(q[0], q[1] - 34, "start: (cell, 0 s), bin 0", size=18, color=DARKGREEN, anchor="middle", weight="bold")
+        s.text(q[0], q[1] - 34, "start state: (A's start cell, t = 0 s)", size=18, color=DARKGREEN, anchor="middle", weight="bold")
     legend3(s, [("dot", GREEN, "start state of A"), ("dash", INK, "one cell over time"), ("robot", GREEN, "robot A"),
                 ("robot", PURPLE, "robot B"), ("dots", PURPLE, "shared path of B")])
     return s

@@ -123,8 +123,8 @@
 <text x="434.8" y="256.3" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">one cell over time</text>
 <text x="434.8" y="256.3" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="normal" text-anchor="middle" fill="rgb(31,42,68)">one cell over time</text>
 <circle cx="287.2" cy="627.7" r="6" fill="rgb(44,150,44)" stroke="white" stroke-width="2"/>
-<text x="287.2" y="593.7" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">start: (cell, 0 s), bin 0</text>
-<text x="287.2" y="593.7" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="rgb(20,90,20)">start: (cell, 0 s), bin 0</text>
+<text x="287.2" y="593.7" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round" opacity="0.9">start state: (A's start cell, t = 0 s)</text>
+<text x="287.2" y="593.7" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="rgb(20,90,20)">start state: (A's start cell, t = 0 s)</text>
 <g transform="translate(0,36.0)">
 <circle cx="45" cy="805.0" r="6" fill="rgb(44,150,44)"/>
 <text x="64.0" y="812.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="rgb(31,42,68)">start state of A</text>
