@@ -11,7 +11,7 @@
        element as Replay.draw, in the same 1400 x 1400 px coordinates)
     --grid (4 out_dirs): also <save_dir>/grid_seed<S>_final.png, the four in a 2 x 2 grid in the given order, with
        "(a) <method>" ... "(d) <method>" under them and "Time | Replans" centered over them (larger than the stamp),
-       and grid_seed<S>_final.svg with the same layout
+       and grid_seed<S>_final.svg with the same layout; with --cols 4 the four in one row (grid_seed<S>_final_row.png/.svg)
 """
 
 from __future__ import annotations
@@ -248,45 +248,69 @@ if not os.path.exists(FONT):
                         "DejaVuSans-Bold.ttf")
 
 
-def grid(panels, variants, out: str) -> None:
+def crop_rows(ims):
     """
-    panels: (stamp-less frame, header parts) of render, in a 2 x 2 grid row by row: the header centered over each,
-    the caption "(a) <method>" under it
+    (top, bottom) px: the white rows over and under the drawing cut to the drawn rows of all the images, MAP_MARGIN kept
+    """
+    from PIL import Image
+
+    boxes = [Image.eval(im, lambda v: 255 - v).getbbox() for im in ims]
+    return (max(0, min(b[1] for b in boxes) - MAP_MARGIN),
+            min(ims[0].size[1], max(b[3] for b in boxes) + MAP_MARGIN))
+
+
+def compose(ims, heads, captions, cols: int, top: int, bottom: int, svg=None, bodies=None):
+    """
+    The panels (stamp-less frames) cut to rows top..bottom in a grid of `cols` columns, row by row: the header parts
+    centered over each, the caption under it. With svg (a list), the same layout is appended to it as SVG elements
+    (bodies: the SVG elements of each panel).
     """
     from PIL import Image, ImageDraw, ImageFont
 
-    ims = [p[0] for p in panels]
-    w = ims[0].size[0]
-    # the white rows over and under the drawing: cut to the drawn rows of the four (the same for all)
-    boxes = [Image.eval(im, lambda v: 255 - v).getbbox() for im in ims]
-    top = max(0, min(b[1] for b in boxes) - MAP_MARGIN)
-    bottom = min(ims[0].size[1], max(b[3] for b in boxes) + MAP_MARGIN)
-    ims = [im.crop((0, top, w, bottom)) for im in ims]
-    h = bottom - top
+    w, h = ims[0].size[0], bottom - top
+    rows = -(-len(ims) // cols)
     cell_h = HEAD_H + h + CAPTION_H
-    canvas = Image.new("RGB", (2 * w + GRID_GAP + 2 * GRID_PAD, 2 * cell_h + GRID_GAP + 2 * GRID_PAD), "white")
+    canvas = Image.new("RGB", (cols * w + (cols - 1) * GRID_GAP + 2 * GRID_PAD,
+                               rows * cell_h + (rows - 1) * GRID_GAP + 2 * GRID_PAD), "white")
     draw = ImageDraw.Draw(canvas)
     font = ImageFont.truetype(FONT, TEXT_SIZE)
-    svg = []
     asc, desc = font.getmetrics()
     mid = (asc - desc) / 2  # baseline below the middle of the text (PIL's anchor "m"), for the SVG
-    for k, ((_, parts, body), im, v) in enumerate(zip(panels, ims, variants)):
-        x = GRID_PAD + (k % 2) * (w + GRID_GAP)
-        y = GRID_PAD + (k // 2) * (cell_h + GRID_GAP)
-        canvas.paste(im, (x, y + HEAD_H))
-        svg.append(f'<clipPath id="panel{k}"><rect x="0" y="{top}" width="{w}" height="{h}"/></clipPath>')
-        svg.append(f'<g transform="translate({x},{y + HEAD_H - top})" clip-path="url(#panel{k})">')
-        svg += body
-        svg.append("</g>")
+    for k, (im, parts, caption) in enumerate(zip(ims, heads, captions)):
+        x = GRID_PAD + (k % cols) * (w + GRID_GAP)
+        y = GRID_PAD + (k // cols) * (cell_h + GRID_GAP)
+        canvas.paste(im.crop((0, top, w, bottom)), (x, y + HEAD_H))
+        if svg is not None:
+            svg.append(f'<clipPath id="panel{k}"><rect x="0" y="{top}" width="{w}" height="{h}"/></clipPath>')
+            svg.append(f'<g transform="translate({x},{y + HEAD_H - top})" clip-path="url(#panel{k})">')
+            svg += bodies[k]
+            svg.append("</g>")
         widths = [font.getlength(p) for p in parts]
         tx = x + (w - sum(widths) - HEAD_GAP * (len(parts) - 1)) / 2
         for part, pw in zip(parts, widths):
             draw.text((tx, y + HEAD_H / 2), part, fill="black", font=font, anchor="lm")
-            svg.append(svg_text(tx, y + HEAD_H / 2 + mid, part, TEXT_SIZE))
+            if svg is not None:
+                svg.append(svg_text(tx, y + HEAD_H / 2 + mid, part, TEXT_SIZE))
             tx += pw + HEAD_GAP
-        caption = f"({'abcd'[k]}) {NAMES.get(v.split('_')[0], v)}"
         draw.text((x + w / 2, y + HEAD_H + h + CAPTION_H / 2), caption, fill="black", font=font, anchor="mm")
-        svg.append(svg_text(x + w / 2, y + HEAD_H + h + CAPTION_H / 2 + mid, caption, TEXT_SIZE, anchor="middle"))
+        if svg is not None:
+            svg.append(svg_text(x + w / 2, y + HEAD_H + h + CAPTION_H / 2 + mid, caption, TEXT_SIZE, anchor="middle"))
+    return canvas
+
+
+def captions_of(variants):
+    return [f"({'abcdefgh'[k]}) {NAMES.get(v.split('_')[0], v)}" for k, v in enumerate(variants)]
+
+
+def grid(panels, variants, out: str, cols: int = 2) -> None:
+    """
+    panels: (stamp-less frame, header parts, SVG elements) of render, in a grid of `cols` columns row by row: the
+    header centered over each, the caption "(a) <method>" under it
+    """
+    ims = [p[0] for p in panels]
+    top, bottom = crop_rows(ims)
+    svg = []
+    canvas = compose(ims, [p[1] for p in panels], captions_of(variants), cols, top, bottom, svg, [p[2] for p in panels])
     canvas.save(out)
     save_svg(out[:-4] + ".svg", canvas.size[0], canvas.size[1], svg)
 
@@ -297,6 +321,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=8)
     parser.add_argument("--save_dir", default=None)
     parser.add_argument("--grid", action="store_true", help="also the four PNGs in a 2 x 2 grid (4 out_dirs)")
+    parser.add_argument("--cols", type=int, default=2, help="columns of the --grid: 4 for one row (grid_seed<S>_final_row)")
     args = parser.parse_args()
     made = []
     for d in args.out_dirs:
@@ -319,8 +344,9 @@ def main() -> None:
     if args.grid:
         if len(made) != 4:
             raise SystemExit(f"--grid needs 4 images, got {len(made)}")
-        out = os.path.join(args.save_dir or args.out_dirs[0], f"grid_seed{args.seed}_final.png")
-        grid([p for p, _ in made], [v for _, v in made], out)
+        suffix = "_row" if args.cols == len(made) else ("" if args.cols == 2 else f"_cols{args.cols}")
+        out = os.path.join(args.save_dir or args.out_dirs[0], f"grid_seed{args.seed}_final{suffix}.png")
+        grid([p for p, _ in made], [v for _, v in made], out, args.cols)
         print(f"grid -> {out}")
 
 
