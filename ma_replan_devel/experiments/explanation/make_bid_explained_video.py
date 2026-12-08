@@ -13,7 +13,8 @@
     Input: the runs in plots/mutual_wait/data and what each bid looked at (record_bid_details.py) in plots/bid/data.
 
     python3 -m experiments.explanation.make_bid_explained_video [--stills DIR]
-    -> ../plots/bid/video/bid_explained.mp4
+    -> ../plots/bid/video/bid_explained.mp4, and each of the scenes 1-5 as a video of its own: bid_1_conflict.mp4,
+       bid_2_blocked.mp4, bid_3_shorter.mp4, bid_4_penalty.mp4, bid_5_token.mp4 (--only full / split)
 """
 
 from __future__ import annotations
@@ -207,6 +208,7 @@ class Writer:
         self.last = None
 
     def frame(self, parts: List[str], n: int = 1) -> None:
+        self.last_parts = parts
         img = self.raster(svg(parts))
         for _ in range(n):
             self.proc.stdin.write(img.tobytes())
@@ -499,33 +501,52 @@ def outro(v: Writer) -> None:
     v.hold(p, 7.0)
 
 
+def scenes(runs, bids, polygons) -> List[Tuple[str, Callable[[Writer], None]]]:
+    """
+    (file name of the scene's own video, the scene)
+    """
+    return [
+        ("bid_1_conflict", lambda v: case_scene(
+            v, runs, bids, polygons, "a", 0, 1, "① Conflict: the current path meets a shared plan",
+            "Robot 0 at 1 s (run (a): conflict + blocked)",
+            ["Remaining path of robot 0: its length is the base cost",
+             conflict_note(bids["a"][(0, 1)]["conflict"], 0),
+             "New path from p̂ (where DWA puts it at the end of the cycle)"])),
+        ("bid_2_blocked", lambda v: case_scene(
+            v, runs, bids, polygons, "a", 2, 9, "② Blocked: another robot is on the current path",
+            "Robot 2 at 9 s (run (a))",
+            ["Remaining path of robot 2", "Robot 0 stands on it (seen by the lidar): +100", "New path around robot 0"],
+            other=0)),
+        ("bid_3_shorter", lambda v: case_scene(
+            v, runs, bids, polygons, "a", 3, 4, "③ Only shorter: no penalty, the bid is the length saved",
+            "Robot 3 at 4 s (run (a))",
+            ["Remaining path of robot 3: no conflict, not blocked", "New path: 8.9 m shorter"])),
+        ("bid_4_penalty", lambda v: compare_scene(v, runs, bids, polygons)),
+        ("bid_5_token", lambda v: token_scene(v, runs, polygons)),
+    ]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--stills", default=None)
     parser.add_argument("--out", default=OUT)
+    parser.add_argument("--only", choices=["all", "full", "split"], default="all",
+                        help="full: the whole video; split: each of the scenes 1-5 as a video of its own")
     args = parser.parse_args()
     runs, bids, polygons = load()
-    v = Writer(args.out, args.stills)
-    intro(v)
-    case_scene(v, runs, bids, polygons, "a", 0, 1, "① Conflict: the current path meets a shared plan",
-               "Robot 0 at 1 s (run (a): conflict + blocked)",
-               ["Remaining path of robot 0: its length is the base cost",
-                conflict_note(bids["a"][(0, 1)]["conflict"], 0),
-                "New path from p̂ (where DWA puts it at the end of the cycle)"])
-    case_scene(v, runs, bids, polygons, "a", 2, 9, "② Blocked: another robot is on the current path",
-               "Robot 2 at 9 s (run (a))",
-               ["Remaining path of robot 2",
-                "Robot 0 stands on it (seen by the lidar): +100",
-                "New path around robot 0"], other=0)
-    case_scene(v, runs, bids, polygons, "a", 3, 4, "③ Only shorter: no penalty, the bid is the length saved",
-               "Robot 3 at 4 s (run (a))",
-               ["Remaining path of robot 3: no conflict, not blocked",
-                "New path: 8.9 m shorter"])
-    compare_scene(v, runs, bids, polygons)
-    token_scene(v, runs, polygons)
-    outro(v)
-    v.close()
-
+    if args.only in ("all", "full"):
+        v = Writer(args.out, args.stills)
+        intro(v)
+        for _, scene in scenes(runs, bids, polygons):
+            scene(v)
+        outro(v)
+        v.close()
+    if args.only in ("all", "split"):
+        for name, scene in scenes(runs, bids, polygons):
+            v = Writer(os.path.join(os.path.dirname(args.out), name + ".mp4"), None)
+            scene(v)
+            v.hold(v.last_parts, 1.0)  # 1 s on the last frame
+            v.close()
 
 if __name__ == "__main__":
     main()
