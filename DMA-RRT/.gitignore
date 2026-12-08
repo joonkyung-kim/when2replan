@@ -5,3 +5,8 @@
 *.mp4
 *.png
 *.pkl
+
+# implementation/outputs: results, videos and figures are committed;
+# the visualizer's replay pkl files (~1 GB in all, up to ~90 MB each) stay local
+!implementation/outputs/**/*.mp4
+!implementation/outputs/**/*.png

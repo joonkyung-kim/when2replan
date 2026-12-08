@@ -83,9 +83,9 @@ def waiting_since(run, r: int, k: int) -> Optional[float]:
     return since if k * run["dt"] - since >= STILL_T else None
 
 
-def draw_run(parts: List[str], ox: float, oy: float, run, polygons, k: int) -> None:
+def draw_run(parts: List[str], ox: float, oy: float, run, polygons, k: int, marks: bool = True) -> None:
     """
-    the map at step k (t = k dt)
+    the map at step k (t = k dt); marks: the replan marks (off for a still that explains the replan first)
     """
     pn = pm.Panel(parts, ox, oy)
     pm.draw_map(pn, polygons)
@@ -129,7 +129,7 @@ def draw_run(parts: List[str], ox: float, oy: float, run, polygons, k: int) -> N
         below = bool(others) and np.mean(others) < run["positions"][r][now[r]][1]
         labels[r] = {below: (f"waiting {t - since:.1f} s", WAIT)}
     for r in range(n):  # a robot that replanned within REPLAN_MARK: a ring that spreads and fades, and a label
-        if arrived(run, r, k):
+        if not marks or arrived(run, r, k):
             continue
         ages = [t - c["cycle"] for c in run["cycles"][str(r)] if c["replan"] and 0.0 <= t - c["cycle"] < REPLAN_MARK]
         if not ages:
