@@ -35,6 +35,8 @@ AMBER = (230, 160, 0)  # the waits (darker than the video's replan amber, to rea
 AXIS_TEXT = 1.0  # scale of the axis numbers and labels (the grid of make_st_astar_grid.py sets it larger)
 LABEL_TEXT = 1.0  # scale of the labels in the figures of steps 3 and 5, same use
 COMPACT = False  # shorter labels placed for large text (the grid)
+ONE_WAIT = False  # draw A's waits as one amber line, from the first wait's start to the last wait's end along the path
+                  # (with the one-cell step between them); make_st_astar_panel_videos.py sets it
 
 
 def ax(size: float, scale: Optional[float] = None) -> float:
@@ -604,6 +606,14 @@ def build_step5_3d(rd) -> Svg:
     return s
 
 
+def wait_span(path, times, t0: float, t1: float) -> List[Tuple[Tuple[float, float], float]]:
+    """
+    (point, time) along the path from t0 to t1, the ends interpolated
+    """
+    inner = [(p, t) for p, t in zip(path, times) if t0 < t < t1]
+    return [(at(path, times, t0), t0)] + inner + [(at(path, times, t1), t1)]
+
+
 def build_step5_row(rd, tau: Optional[float] = None, example: bool = True) -> Svg:
     """
     after step 4, before the 3D path: the 2d stack cut along A's row (y of A's start) as an x-t diagram, the blocked
@@ -667,7 +677,11 @@ def build_step5_row(rd, tau: Optional[float] = None, example: bool = True) -> Sv
     done = tau >= rd["times"][-1]
     pts = " ".join(f"{X(p[0]):.1f},{T(t):.1f}" for p, t in zip(path, times))
     s.add(f'<polyline points="{pts}" fill="none" stroke="{rgb(GREEN)}" stroke-width="4" stroke-linejoin="round"/>')
-    for w in rd["waits"]:
+    if ONE_WAIT and tau > rd["waits"][0]["start"]:
+        span = wait_span(rd["path"], rd["times"], rd["waits"][0]["start"], min(rd["waits"][-1]["to"], tau))
+        s.add(f'<polyline points="{" ".join(f"{X(p[0]):.1f},{T(t):.1f}" for p, t in span)}" fill="none" '
+              f'stroke="{rgb(AMBER)}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')
+    for w in ([] if ONE_WAIT else rd["waits"]):
         if tau > w["start"]:
             s.add(f'<line x1="{X(w["p"][0]):.1f}" y1="{T(w["start"]):.1f}" x2="{X(w["p"][0]):.1f}" '
                   f'y2="{T(min(w["to"], tau)):.1f}" stroke="{rgb(AMBER)}" stroke-width="7" stroke-linecap="round"/>')

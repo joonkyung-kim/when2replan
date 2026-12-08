@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1404" height="80" viewBox="0 0 1404 80">
+<rect width="100%" height="100%" fill="white"/>
+<rect x="2" y="2" width="1399.5" height="75.6" rx="8" fill="white" stroke="rgb(150,155,170)" stroke-width="2"/>
+<circle cx="38.0" cy="39.8" r="16.8" fill="none" stroke="rgb(20,24,36)" stroke-width="6.6"/>
+<text x="71.6" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">robot</text>
+<circle cx="208.3" cy="39.8" r="15.6" fill="none" stroke="rgb(20,24,36)" stroke-width="3.6"/>
+<text x="241.9" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">goal</text>
+<circle cx="349.5" cy="39.8" r="4.1" fill="rgb(44,150,44)" stroke="none" stroke-width="0.0"/>
+<circle cx="354.3" cy="39.8" r="4.1" fill="rgb(44,150,44)" stroke="none" stroke-width="0.0"/>
+<circle cx="359.1" cy="39.8" r="4.1" fill="rgb(140,86,75)" stroke="none" stroke-width="0.0"/>
+<circle cx="363.9" cy="39.8" r="4.1" fill="rgb(140,86,75)" stroke="none" stroke-width="0.0"/>
+<circle cx="368.7" cy="39.8" r="4.1" fill="rgb(227,119,194)" stroke="none" stroke-width="0.0"/>
+<circle cx="373.5" cy="39.8" r="4.1" fill="rgb(227,119,194)" stroke="none" stroke-width="0.0"/>
+<circle cx="378.3" cy="39.8" r="4.1" fill="rgb(23,190,207)" stroke="none" stroke-width="0.0"/>
+<circle cx="383.1" cy="39.8" r="4.1" fill="rgb(23,190,207)" stroke="none" stroke-width="0.0"/>
+<text x="398.7" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">trajectory</text>
+<circle cx="602.1" cy="39.8" r="10.8" fill="rgb(20,24,36)" stroke="none" stroke-width="0.0"/>
+<text x="635.7" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">replan</text>
+<circle cx="775.0" cy="39.8" r="3.4" fill="rgba(20,24,36,0.70)" stroke="none" stroke-width="0.0"/>
+<circle cx="781.0" cy="39.8" r="3.4" fill="rgba(20,24,36,0.70)" stroke="none" stroke-width="0.0"/>
+<circle cx="787.0" cy="39.8" r="3.4" fill="rgba(20,24,36,0.70)" stroke="none" stroke-width="0.0"/>
+<circle cx="793.0" cy="39.8" r="3.4" fill="rgba(20,24,36,0.70)" stroke="none" stroke-width="0.0"/>
+<circle cx="799.0" cy="39.8" r="3.4" fill="rgba(20,24,36,0.70)" stroke="none" stroke-width="0.0"/>
+<circle cx="805.0" cy="39.8" r="3.4" fill="rgba(20,24,36,0.70)" stroke="none" stroke-width="0.0"/>
+<circle cx="811.0" cy="39.8" r="3.4" fill="rgba(20,24,36,0.70)" stroke="none" stroke-width="0.0"/>
+<text x="824.2" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">current plan</text>
+<circle cx="1069.1" cy="39.8" r="16.8" fill="rgba(20,24,36,0.10)" stroke="rgb(20,24,36)" stroke-width="4.2" stroke-dasharray="7.2 4.8"/>
+<text x="1102.7" y="52.8" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="normal" text-anchor="start" fill="rgb(20,24,36)">expected 1 s later</text>
+</svg>
